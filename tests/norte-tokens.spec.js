@@ -19,7 +19,30 @@ for (const name of FLAT) {
   });
 }
 
-test('opening the Reveal loads the 3D Tokens\' own code (compass, coin stack)', async ({ page }) => {
+// The 3D Tokens built so far: each its own module, following the createToken contract
+const SOLID = DESTINATIONS.norte.tokens.filter((t) => t.kind === 'model' && t.src.endsWith('.js'));
+
+test('the 3D Tokens built in code are the coin stack, compass and rocket', () => {
+  expect(SOLID.map((t) => t.name).sort()).toEqual(['coin stack', 'compass', 'rocket']);
+});
+
+for (const { name, src } of SOLID) {
+  test(`the ${name} 3D Token fits its 1-unit box and cleans up after itself`, async () => {
+    const THREE = await import('three');
+    const path = new URL(`../public/portals/tokens/norte/${src.split('/').pop()}`, import.meta.url);
+    const { createToken } = await import(path.href);
+    const token = createToken(THREE);
+    const box = new THREE.Box3().setFromObject(token.object);
+    // About 0.5 each way; a little slack for small bits sticking out (the compass's ring)
+    for (const axis of ['x', 'y', 'z']) {
+      expect(Math.max(-box.min[axis], box.max[axis])).toBeLessThanOrEqual(0.55);
+    }
+    token.update?.(16, { target: null, turn: 0 });
+    expect(() => token.dispose()).not.toThrow();
+  });
+}
+
+test('opening the Reveal loads the 3D Tokens\' own code (compass, coin stack, rocket)', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) errors.push(m.text()); });
@@ -29,6 +52,6 @@ test('opening the Reveal loads the 3D Tokens\' own code (compass, coin stack)', 
   await page.locator('.title a[href="vc-map/"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-reveal-phase', 'open');
   await expect(page.locator('canvas')).toHaveCount(1); // the 3D Reveal, not the simple one
-  expect(loaded.sort()).toEqual(['coin-stack.js', 'compass.js']);
+  expect(loaded.sort()).toEqual(SOLID.map((t) => t.src.split('/').pop()).sort());
   expect(errors).toEqual([]);
 });

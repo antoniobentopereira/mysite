@@ -19,6 +19,8 @@ const THREE_PARTS = [
   'MeshPhysicalMaterial', 'PMREMGenerator', 'BoxGeometry', 'SphereGeometry', 'BackSide',
   // 3D Tokens: coins and the compass case (cylinders), rims and rings (tori)
   'CylinderGeometry', 'TorusGeometry',
+  // The rocket's smooth body: a profile turned round its axis
+  'LatheGeometry',
 ];
 
 await mkdir(OUT, { recursive: true });

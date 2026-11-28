@@ -25,7 +25,7 @@ export const DESTINATIONS = {
       { name: 'star mascot', kind: 'model', src: art('tokens/norte/star-mascot.svg') },
       { name: 'rising arrow', kind: 'sticker', src: art('tokens/norte/rising-arrow.svg') },
       { name: 'coin stack', kind: 'model', src: art('tokens/norte/coin-stack.js') },
-      { name: 'rocket', kind: 'model', src: art('tokens/norte/rocket.svg') },
+      { name: 'rocket', kind: 'model', src: art('tokens/norte/rocket.js') },
       { name: 'São Paulo flag', kind: 'sticker', src: art('tokens/norte/sao-paulo-flag.svg') },
       { name: 'term sheet', kind: 'sticker', src: art('tokens/norte/term-sheet.svg') },
       { name: 'lightbulb', kind: 'sticker', src: art('tokens/norte/lightbulb.svg') },

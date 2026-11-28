@@ -69,6 +69,7 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 - 2026-11-27: Norte ticket 07 built (3D N Hero, pluggable Hero module, launch); notes above.
 - 2026-11-27: Norte Hero realism pass (clear-coat paint, studio reflections in the shared scene, seams, rivets).
 - 2026-11-27: Norte Hero spins once landed (tunable delay and speed); Hero hitbox removed.
+- 2026-11-27: Norte ticket 10 built (rocket 3D Token); notes in the ticket 09 section.
 - 2026-11-27: Norte Hero: flat top-left corner, long arrow, Hero module exports BOX, lean back is a tuning value (heroTilt).
 
 ## Built in Norte ticket 08 (reuse for About)
@@ -80,3 +81,4 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 
 - 3D Tokens: a `kind: 'model'` Token whose `src` is a `.js` module exporting `createToken(THREE)` → `{ object, update?(dt, aim), dispose() }`, built in a box 1 unit wide facing the visitor (contract written at the top of `public/portals/tokens/norte/compass.js`). The scene does the rest for any Destination: flip in from the letter, slow tumble while floating, ease to face the visitor when grabbed, flip back on close, same physics as stickers. A `model` Token whose code isn't written yet can point at a stand-in `.svg`. The Hermeto bobblehead can follow it (a model file would need a loader added to `scripts/vendor.js`).
 - `update(dt, aim)` gets `aim.target`, the screen angle from the Token to the lever's ball (Norte's compass needle points at it with `public/portals/needle.js`, a spring-damped pointer). About's Enter control is a ribbon, so anything About wants to aim at it would need the scene to look for the ribbon instead of `.lever-ball`.
+- Ticket 10 (rocket): round bodies can be turned from an outline with `LatheGeometry` (now in the trimmed Three.js). A 3D Token can animate itself in `update(dt)` (the rocket's flame flickers). `tests/norte-tokens.spec.js` checks every code-built Token fits its box and cleans up; About can copy it.
