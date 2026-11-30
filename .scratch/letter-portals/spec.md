@@ -1,6 +1,6 @@
 # Spec: Norte letter portal (phase 1 of letter portals)
 
-Status: ready-for-agent
+Status: done (all 11 tickets built and checked, 2026-11-30)
 
 Context: `GLOSSARY.md`, ADR 0001 (JS + vendored physics on the homepage), ADR 0002 (the Reveal is one Three.js scene with an HTML card on top). Visual reference: Norte images in `docs/reference/norte/`. Feel reference: the P1 prototype (Zero-g / Toy box) in the prototypes folder. Follow-up phase: the About Reveal, see `.scratch/about-reveal/handoff.md`.
 

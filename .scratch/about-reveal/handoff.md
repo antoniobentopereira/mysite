@@ -1,6 +1,6 @@
 # Handoff: About Reveal (grill later)
 
-Status: waiting (grill after the Norte portal ships)
+Status: ready to grill (the Norte portal is done, 2026-11-30)
 
 Starting point for a future `/mattpocock-skills:grill-with-docs` session on the **About Reveal** (the "A" Portal letter). Keep this file updated during the Norte work whenever a decision there affects About.
 
@@ -70,6 +70,7 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 - 2026-11-27: Norte Hero realism pass (clear-coat paint, studio reflections in the shared scene, seams, rivets).
 - 2026-11-27: Norte Hero spins once landed (tunable delay and speed); Hero hitbox removed.
 - 2026-11-27: Norte ticket 10 built (rocket 3D Token); notes in the ticket 09 section.
+- 2026-11-30: Norte phase done (all 11 tickets checked by Antonio). About is next: grill from this file.
 - 2026-11-30: Norte ticket 11 built (star mascot 3D Token); notes in the ticket 09 section.
 - 2026-11-27: Norte Hero: flat top-left corner, long arrow, Hero module exports BOX, lean back is a tuning value (heroTilt).
 
