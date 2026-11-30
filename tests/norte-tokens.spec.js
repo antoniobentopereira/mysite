@@ -22,8 +22,8 @@ for (const name of FLAT) {
 // The 3D Tokens built so far: each its own module, following the createToken contract
 const SOLID = DESTINATIONS.norte.tokens.filter((t) => t.kind === 'model' && t.src.endsWith('.js'));
 
-test('the 3D Tokens built in code are the coin stack, compass and rocket', () => {
-  expect(SOLID.map((t) => t.name).sort()).toEqual(['coin stack', 'compass', 'rocket']);
+test('the 3D Tokens built in code are the coin stack, compass, rocket and star mascot', () => {
+  expect(SOLID.map((t) => t.name).sort()).toEqual(['coin stack', 'compass', 'rocket', 'star mascot']);
 });
 
 for (const { name, src } of SOLID) {
@@ -42,7 +42,7 @@ for (const { name, src } of SOLID) {
   });
 }
 
-test('opening the Reveal loads the 3D Tokens\' own code (compass, coin stack, rocket)', async ({ page }) => {
+test('opening the Reveal loads the 3D Tokens\' own code (compass, coin stack, rocket, star mascot)', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) errors.push(m.text()); });

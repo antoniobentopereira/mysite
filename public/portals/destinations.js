@@ -22,7 +22,7 @@ export const DESTINATIONS = {
     tokens: [
       { name: 'folded map', kind: 'sticker', src: art('tokens/norte/folded-map.svg') },
       { name: 'compass', kind: 'model', src: art('tokens/norte/compass.js') },
-      { name: 'star mascot', kind: 'model', src: art('tokens/norte/star-mascot.svg') },
+      { name: 'star mascot', kind: 'model', src: art('tokens/norte/star-mascot.js') },
       { name: 'rising arrow', kind: 'sticker', src: art('tokens/norte/rising-arrow.svg') },
       { name: 'coin stack', kind: 'model', src: art('tokens/norte/coin-stack.js') },
       { name: 'rocket', kind: 'model', src: art('tokens/norte/rocket.js') },
