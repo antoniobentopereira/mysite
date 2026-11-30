@@ -6,7 +6,7 @@ Spec: `.scratch/letter-portals/spec.md`. Visual reference: Norte's illustrations
 
 **Blocked by:** 09
 
-**Status:** ready-for-human
+**Status:** done
 
 - [x] Star mascot is a 3D object that is recognisably Norte's mascot, readable at Token size.
 - [x] Flips in, tumbles and turns to face when grabbed like other 3D Tokens.
@@ -18,10 +18,10 @@ Built in code (`public/portals/tokens/norte/star-mascot.js`, no model file): a p
 
 ## Antonio's checks (Chrome, `npm run serve`, then open http://localhost:8417/)
 
-- [ ] Click the N: the star flips in from its letter (the second N) like the other Tokens.
-- [ ] Look: it reads as Norte's mascot at Token size: spiky yellow star, dot eyes, happy grin with a pink tongue.
-- [ ] Floating, it tumbles slowly so you see its thickness and rounded edge. Does the side view look OK?
-- [ ] Watch it a few seconds: it blinks now and then.
-- [ ] Grab it: it turns to face you. Let go and it tumbles on.
-- [ ] Close (✕ / Esc): it flips back into its letter.
-- [ ] Happy with "head only, happy grin"? (Alternative: a tiny noodle body.)
+- [x] Click the N: the star flips in from its letter (the second N) like the other Tokens.
+- [x] Look: it reads as Norte's mascot at Token size: spiky yellow star, dot eyes, happy grin with a pink tongue.
+- [x] Floating, it tumbles slowly so you see its thickness and rounded edge. Does the side view look OK?
+- [x] Watch it a few seconds: it blinks now and then.
+- [x] Grab it: it turns to face you. Let go and it tumbles on.
+- [x] Close (✕ / Esc): it flips back into its letter.
+- [x] Happy with "head only, happy grin"? (Alternative: a tiny noodle body.)
