@@ -1,6 +1,6 @@
 // Norte Token: Norte's spiky yellow star mascot, built in code (no model file).
 // A puffy star with uneven spikes, like in Norte's drawings, glossy like a vinyl
-// toy (same yellow as the compass), with dot eyes and an open pink mouth on the front. It blinks now and then.
+// toy (same yellow as the compass), with dot eyes and a happy open grin on the front. It blinks now and then.
 // Follows the 3D Token contract described in compass.js.
 
 // The spikes, going round from the top: [angle in degrees, length]. Uneven on
@@ -53,12 +53,18 @@ export function createToken(THREE) {
   const eyes = new THREE.Group();
   eyes.position.set(0, 0.05, FRONT - 0.005);
   object.add(eyes);
-  const eye = keep(new THREE.SphereGeometry(0.04, 20, 14));
-  for (const x of [-0.085, 0.085]) add(eyes, eye, ink, [x, 0, 0], [0.85, 1.15, 0.45]);
+  const eye = keep(new THREE.SphereGeometry(0.03, 20, 14));
+  for (const x of [-0.07, 0.07]) add(eyes, eye, ink, [x, 0, 0], [0.9, 1.1, 0.45]);
 
-  // Open mouth: a dark oval with a pink tongue filling its lower part
-  add(object, new THREE.SphereGeometry(0.078, 24, 16), ink, [0, -0.07, FRONT - 0.008], [1, 0.8, 0.35]);
-  add(object, new THREE.SphereGeometry(0.064, 24, 16), pink, [0, -0.09, FRONT - 0.002], [1, 0.62, 0.35]);
+  // A happy open grin: flat on top, round below, a pink tongue at the bottom
+  const flat = (shape) => new THREE.ExtrudeGeometry(shape, { depth: 0.008, bevelEnabled: false, curveSegments: 24 });
+  const W = 0.075; // half the grin's width
+  const grin = new THREE.Shape();
+  grin.moveTo(-W, 0); grin.lineTo(W, 0); grin.absarc(0, 0, W, 0, Math.PI, true);
+  add(object, flat(grin), ink, [0, -0.03, FRONT - 0.002]);
+  const tongue = new THREE.Shape();
+  tongue.absellipse(0, -0.045, 0.045, 0.022, 0, Math.PI * 2);
+  add(object, flat(tongue), pink, [0, -0.03, FRONT + 0.001]);
 
   // The uneven spikes reach further up than down: shift everything so the star
   // sits centred in its box, as the scene expects
