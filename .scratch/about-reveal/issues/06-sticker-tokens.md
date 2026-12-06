@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (manual checks below)
+**Status:** done
 
 - [x] Five sticker SVGs following the recipe
 - [x] Flamengo sticker uses the official crest, undistorted
@@ -14,5 +14,5 @@
 
 ## Manual checks (Antonio)
 
-- [ ] Each sticker is recognisable at Token size
-- [ ] The Flamengo crest looks right next to the drawn Tokens
+- [x] Each sticker is recognisable at Token size
+- [x] The Flamengo crest looks right next to the drawn Tokens
