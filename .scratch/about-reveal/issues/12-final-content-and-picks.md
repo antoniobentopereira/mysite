@@ -4,7 +4,7 @@
 
 **Blocked by:** 11
 
-**Status:** ready-for-human
+**Status:** done
 
 - [x] All placeholders replaced with Antonio's text
 - [x] Chosen colours, layouts, tilt and paper saved as the About defaults
@@ -15,5 +15,5 @@
 
 - [x] Fill in the blanks in `.scratch/about-reveal/content.md`
 - [x] Tell Claude my winning colours and layouts
-- [ ] Read every spread on the live site and approve the text
-- [ ] Full run in Chrome: open, read, turn pages, play both songs, pull the ribbon, close
+- [x] Read every spread on the live site and approve the text
+- [x] Full run in Chrome: open, read, turn pages, play both songs, pull the ribbon, close
