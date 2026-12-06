@@ -208,6 +208,61 @@ body:has(.sr-nav a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
   to   { opacity: 1; transform: none; }
 }
 
+/* Handwritten notes over the first line, pointing at the Portal letters.
+   The first line is as wide as ANTONIO, so % positions follow the letters
+   on any screen. They don't catch the mouse, so hovering the letters still works. */
+.line:first-child {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 500 clamp(0.85rem, 0.12em, 2rem) / 1.05 "Caveat", cursive;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--red);
+  animation: note-in 0.8s ease 0.9s backwards;
+}
+.note i { display: block; font-style: normal; text-align: center; }
+.note svg {
+  width: 1.6em;
+  height: 2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* About me: up and to the left of the A, arrow curling into its side */
+.note-a { right: 99%; bottom: 40%; transform: rotate(-6deg); }
+.note-a svg { align-self: flex-end; margin-right: -1.2em; }
+/* VC Map: right above the N, with the "Veio da Norte?" question on top */
+.note-n { left: 24%; bottom: 96%; transform: translateX(-50%); }
+.note-n .hello { font-size: 1.15em; transform: rotate(-5deg) translateX(-30%); margin-bottom: 0.5em; }
+/* The Case: above and right of the T, arrow pointing down-left */
+.note-t { left: 38%; bottom: 96%; flex-direction: row; align-items: flex-start; transform: rotate(4deg); }
+.note-t svg { margin-top: 0.8em; }
+
+/* Short, wide screens: no room above, so the question sits to the left */
+@media (min-width: 601px) and (max-height: 720px) {
+  .note-n .hello { position: absolute; right: 100%; top: -0.4em; margin: 0; transform: rotate(-8deg); }
+}
+
+@keyframes note-in {
+  from { opacity: 0; }
+}
+
 /* Narrow screens: bottom corners stack, paragraph above the links */
 @media (max-width: 600px) {
   .page {
@@ -235,7 +290,8 @@ body:has(.sr-nav a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
     transform: none;
   }
   .title .portal a,
-  .bottom-left .hint {
+  .bottom-left .hint,
+  .note {
     animation: none !important;
   }
 }

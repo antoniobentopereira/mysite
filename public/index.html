@@ -17,7 +17,7 @@
   <!-- Font: Bricolage Grotesque from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portals/reveal.css">
@@ -42,6 +42,13 @@
     <h1 class="title" aria-label="Antonio Bento">
       <span class="line" aria-hidden="true">
         <span style="--i:0" class="portal" data-dest="about"><a href="https://www.linkedin.com/in/antonio-bento-pereira/" target="_blank" rel="noopener" tabindex="-1">A</a></span><span style="--i:1" class="portal" data-dest="norte"><a href="vc-map/" tabindex="-1">N</a></span><span style="--i:2" class="portal" data-dest="case"><a href="bash/" tabindex="-1">T</a></span><span style="--i:3">O</span><span style="--i:4">N</span><span style="--i:5">I</span><span style="--i:6">O</span>
+        <!-- Handwritten notes pointing at the Portal letters (for the Norte Compass judges).
+             Not spans on purpose: the 3D scene reads every span in the line as a letter. -->
+        <i class="notes">
+          <i class="note note-a">About me<svg viewBox="0 0 40 50"><path d="M8 2C3 18 6 34 30 42M21 45l10-3-5-9"/></svg></i>
+          <i class="note note-n"><i class="hello">Veio da Norte?</i><i>VC Map</i><i>(um estudo sobre a Norte)</i><svg viewBox="0 0 30 40"><path d="M15 2c-3 12 3 20 0 34M8 29l7 8 6-9"/></svg></i>
+          <i class="note note-t"><svg viewBox="0 0 40 40"><path d="M36 4C26 8 14 18 6 34M4 24l1 11 10-2"/></svg><i>The Case<br>(Norte Compass)</i></i>
+        </i>
       </span>
       <span class="line" aria-hidden="true">
         <span style="--i:7">B</span><span style="--i:8">E</span><span style="--i:9">N</span><span style="--i:10">T</span><span style="--i:11">O</span>
