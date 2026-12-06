@@ -27,6 +27,8 @@ const THREE_PARTS = [
   'TubeGeometry', 'CatmullRomCurve3',
   // The Djavan vinyl's sleeve: the real album covers as image textures
   'Texture',
+  // The Case's heading: letter outlines (with holes, like the e) turned into solid shapes
+  'ShapePath',
 ];
 
 await mkdir(OUT, { recursive: true });

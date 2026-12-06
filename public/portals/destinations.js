@@ -145,8 +145,9 @@ export const DESTINATIONS = {
       { name: 'Sugarloaf', kind: 'sticker', src: art('tokens/norte/sao-paulo-flag.svg') },
       { name: 'tennis trophy', kind: 'sticker', src: art('tokens/about/speargun.svg') },
     ],
-    // Hero: a plain solid T for now ("The case." in 3D letters comes later). Tilts, no spin.
-    hero: { src: art('heroes/case-t.js'), spin: false },
+    // Hero: "The case." in black 3D letters. The T flies in, the rest types in;
+    // landed, it sways gently (no spin) and Tokens bump into it.
+    hero: { src: art('heroes/case-heading.js'), spin: false },
     // The black "YOUR MOVE" card
     card: {
       kicker: 'Your move',

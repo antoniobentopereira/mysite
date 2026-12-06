@@ -73,8 +73,10 @@ function buildStudio(THREE, renderer, color) {
  *   tokens: [{ name, src, model }] for the other letters, in title order; model:
  *     a 3D Token's module ({ createToken }, see tokens/norte/compass.js), else null
  *   hero: the Hero's module ({ createHero, letterBounds, BOX, TILT, ARROW_DIR },
- *     see heroes/norte-3d.js); its objects are built in a square box BOX.size wide
- *   heroColor: its colour; heroSpins: false keeps it still once landed
+ *     see heroes/norte-3d.js); its objects are built in a square box BOX.size wide.
+ *     Optional: SWAY (sways gently instead of spinning), SOLID (a hitbox once
+ *     landed), GROW_MS, LANDING; see heroes/case-heading.js, heroes/about-book.js
+ *   heroColor: its colour; heroSpins: false keeps it still once landed (or swaying)
  *   stage: the Reveal's HTML layer (over the canvas): Tokens are grabbed on it,
  *     its Hero slot (or a book's spread slot) is where the Hero lands (and then
  *     spins), and its word, card (or spread) and lever become solid once it has
@@ -320,7 +322,10 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   // A book is shaped like its slot, so open it fills it exactly.
   const heroEndNow = () => {
     const b = spreadSlot ? spreadBox() : layoutBox(heroSlot);
-    const size = hero3d.fit ? hero3d.fit({ width: b.w, height: b.h, upward: notepad(), look: bookLook(), dpr: renderer.getPixelRatio() }) : Math.min(b.w, b.h);
+    // (A book also gets how it opens and the HTML spread's look; a wide Hero, The
+    // Case's heading, only its slot's size.)
+    const book = spreadSlot ? { upward: notepad(), look: bookLook() } : {};
+    const size = hero3d.fit ? hero3d.fit({ width: b.w, height: b.h, ...book, dpr: renderer.getPixelRatio() }) : Math.min(b.w, b.h);
     return { x: b.x + b.w / 2, y: b.y + b.h / 2, size, rz: 0 };
   };
   // The spread exactly (to the fraction of a pixel, without its float), snapped to
@@ -365,12 +370,16 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   // shading and highlights change as it turns.
   let spinFrom = null; // intro time (ms) the spin starts at; null: not yet
   const SPIN_EASE_MS = 1200;
+  // A Hero that doesn't spin can sway gently instead (its SWAY: { amp, period }),
+  // like The Case's heading; a book stays facing the visitor.
+  const sway = heroSpins ? null : heroModule.SWAY;
   function spinFrame(t, dt) {
-    if (!heroSpins) return; // a book Hero stays facing the visitor
+    if (!heroSpins && !sway) return;
     if (spinFrom === null && t >= tl.spinAt) spinFrom = t;
     if (spinFrom === null || t < spinFrom || launchAt) return;
     const ease = easeInOut(clamp01((t - spinFrom) / SPIN_EASE_MS));
-    hero.spin += P.spinSpeed * DEG * (dt / 1000) * ease;
+    if (sway) hero.spin = sway.amp * Math.sin((2 * Math.PI * (t - spinFrom)) / sway.period) * ease;
+    else hero.spin += P.spinSpeed * DEG * (dt / 1000) * ease;
   }
   // The Hero's spin as drawn: launching, it turns back to face front first
   function spinNow(now) {
@@ -443,8 +452,10 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     return { x, y, w: el.offsetWidth, h: el.offsetHeight };
   }
   // Once the Hero has landed, the word, the lever and the card are solid, each
-  // with a hitbox shaped like what you see. (The Hero has none: it spins, and
-  // Tokens drift behind it, where they can still be grabbed.)
+  // with a hitbox shaped like what you see. (A spinning Hero has none: Tokens
+  // drift behind it, where they can still be grabbed.)
+  //   hero   a SOLID Hero (The Case's heading): one box round the landed
+  //          heading, shrunk by the hitbox tightness like the card
   //   word   one box per letter
   //   lever  its box, stick and round ball (as it stands upright), and its label
   //   card   its rounded box, shrunk by the hitbox tightness (P.solidInset): the
@@ -456,6 +467,13 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     stage.querySelectorAll('.reveal-word .w').forEach((el) => shapes.push(layoutBox(el)));
     const part = (sel) => stage.querySelector(sel);
     const inset = P.solidInset;
+    if (heroModule.SOLID) {
+      const b = hero3d.bounds(), k = heroEnd.size / HERO_BOX.size;
+      const x = heroEnd.x + (b.left - HERO_BOX.cx) * k, y = heroEnd.y + (b.top - HERO_BOX.cy) * k;
+      const w = (b.right - b.left) * k, h = (b.bottom - b.top) * k;
+      const i = Math.min(inset, h * 0.12); // a small heading (phones) is never shrunk to a sliver
+      shapes.push({ x: x + i, y: y + i, w: w - 2 * i, h: h - 2 * i });
+    }
     if (part('.lever')) {
       // The box reaches down into the card's hitbox, so no Token wedges between them
       const box = part('.lever-box');

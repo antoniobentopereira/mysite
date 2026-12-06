@@ -592,6 +592,14 @@
   70% { opacity: 1; transform: scale(0.9) rotate(3deg); }
   to { opacity: 1; transform: none; }
 }
+/* The 3D Reveal: the heading is the Hero, a wide one-line slot on top (the scene
+   fits "The case." into it), the card under it */
+.reveal.is-3d[data-dest="case"] .reveal-hero { justify-self: stretch; aspect-ratio: auto; }
+@media (min-width: 761px) {
+  .reveal.is-3d[data-dest="case"] { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto 1fr; }
+  .reveal.is-3d[data-dest="case"] .reveal-hero { grid-row: 1; grid-column: 1; align-self: end; height: min(15vw, 26dvh); margin-bottom: 2rem; }
+  .reveal.is-3d[data-dest="case"] .reveal-card { grid-row: 2; grid-column: 1; justify-self: center; align-self: start; max-width: 36rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .progress-fill { transition: none; }
   .progress-case.is-ticked .progress-check { animation: none; opacity: 1; }
