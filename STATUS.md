@@ -21,6 +21,6 @@ _Last updated: 2026-12-06_
 
 ## Open items
 - Note: the 3D Token / music tests can fail in the full parallel run (GPU contention) but pass with `--workers=1`.
-- **In progress: The Case (T Reveal into Bash).** Tickets 01-02 done 2026-12-06 (stand-in stickers; the progress bar is the Enter control, manual checks done). 03 done 2026-12-06 (Hero "The case." in 3D letters, manual checks done). 04 done 2026-12-06 (two lines on phones, manual checks done). 05 done 2026-12-06 (the seven sticker Tokens, manual checks done). 06 done 2026-12-06 (3D disco ball and event ticket, manual checks done). 07 built 2026-12-06 (3D agent robot and wedding cake; waiting for manual checks); next: 08 (tuning, Case colours). Spec: `.scratch/t-portal/spec.md`.
+- **In progress: The Case (T Reveal into Bash).** Tickets 01-02 done 2026-12-06 (stand-in stickers; the progress bar is the Enter control, manual checks done). 03 done 2026-12-06 (Hero "The case." in 3D letters, manual checks done). 04 done 2026-12-06 (two lines on phones, manual checks done). 05 done 2026-12-06 (the seven sticker Tokens, manual checks done). 06 done 2026-12-06 (3D disco ball and event ticket, manual checks done). 07 done 2026-12-06 (3D agent robot and wedding cake, manual checks done); next: 08 (tuning, Case colours). Spec: `.scratch/t-portal/spec.md`.
 - Prototype (P1: Pile / Zero-g / Toy box) lives in `prototypes/portals/`, not deployed.
 - Full About page: deferred ("under construction"); the About Reveal is the About for now.

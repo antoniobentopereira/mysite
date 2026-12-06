@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (built; waiting for Antonio's manual checks)
+**Status:** done
 
 - [x] Both fit their 1-unit box, tumble and can be grabbed and flung
 - [x] Both clean up on dispose
@@ -12,8 +12,8 @@
 
 ## Manual checks (Antonio)
 
-- [ ] The robot reads as an AI agent and feels friendly
-- [ ] The cake reads as a wedding cake
+- [x] The robot reads as an AI agent and feels friendly
+- [x] The cake reads as a wedding cake
 
 ## Notes (agent, 2026-12-06)
 
