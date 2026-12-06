@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-human (manual checks below)
+**Status:** done
 
 - [x] Sleeve shows the exact front and back art as it tumbles
 - [x] Disc peeks out of one side
@@ -18,5 +18,5 @@ Budget: the covers took the first About Reveal to ~492 KB compressed, so its lim
 
 ## Manual checks (Antonio)
 
-- [ ] The cover art is exact and sharp enough
-- [ ] It reads as a vinyl record at Token size
+- [x] The cover art is exact and sharp enough
+- [x] It reads as a vinyl record at Token size
