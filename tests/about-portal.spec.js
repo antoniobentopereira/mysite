@@ -437,7 +437,7 @@ test.describe('reduced motion', () => {
     await openAbout(page);
     await expect(revealState(page)).toHaveAttribute('data-reveal-fallback', 'true');
     await expect(page.locator('canvas')).toHaveCount(0);
-    await expect(page.locator('.reveal')).toHaveCSS('background-color', 'rgb(183, 154, 230)'); // --lilac
+    await expect(page.locator('.reveal')).toHaveCSS('background-color', 'rgb(20, 128, 60)'); // --green
     await expect(page.getByText('ABOUT', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: "Hi, I'm Antonio." })).toBeVisible();
     const newTab = context.waitForEvent('page');

@@ -292,7 +292,8 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Trading-card stat block */
-.stats { margin: 0; border: 3px solid var(--k); border-radius: 8px; overflow: hidden; }
+.stats { margin: 0; border: 3px solid var(--k); border-radius: 8px; overflow: hidden; background: var(--paper); } /* solid: paper lines never show through */
+.book-page:has(> .stats) { display: grid; align-content: center; } /* the stat card sits in the middle of its page */
 .stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.4rem 0.7rem; }
 .stats div + div { border-top: 2px solid var(--k); }
 .stats div:nth-child(odd) { background: color-mix(in srgb, var(--reveal-bg) 30%, var(--paper)); }
@@ -343,7 +344,8 @@
 .facts li::marker { font-weight: 800; color: var(--reveal-accent); }
 .facts a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; background: color-mix(in srgb, var(--blue) 12%, transparent); border-radius: 3px; padding: 0 0.15em; }
 .facts a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-[data-facts="notes"] .facts { list-style: none; padding: 0; display: grid; gap: 0.8em; }
+[data-facts="notes"] .facts { list-style: none; padding: 0; display: grid; gap: 0.55em; } /* phones: closer, so the notepad fits */
+@media (min-width: 761px) { [data-facts="notes"] .facts { gap: 0.8em; } }
 [data-facts="notes"] .facts li { margin: 0; padding: 0.5em 0.8em; font-style: italic; font-weight: 600; background: color-mix(in srgb, var(--reveal-accent) 14%, var(--paper)); border-left: 4px solid var(--reveal-accent); box-shadow: 1px 2px 0 color-mix(in srgb, var(--k) 25%, transparent); rotate: calc(-1.2deg * var(--photo-tilt, 1)); }
 [data-facts="notes"] .facts li:nth-child(even) { rotate: calc(1deg * var(--photo-tilt, 1)); translate: 0.6em 0; }
 
@@ -351,7 +353,15 @@
    Drawn behind each page's ink, so in the 3D Reveal it shows with the ink after the handoff. */
 .book-page { position: relative; isolation: isolate; }
 .book-page::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-[data-paper="lined"] .book-page::before { background: repeating-linear-gradient(transparent 0 23px, color-mix(in srgb, var(--blue) 25%, transparent) 23px 24px); }
+/* Lined: a rule every --rule px from the page's top. The Hi text keeps to it:
+   the page starts one rule down, the title takes two, and each paragraph line
+   takes one, nudged down (--sit) so the letters stand on the rule. */
+.reveal-spread { --rule: 24px; --sit: 6px; --sit-title: -10px; } /* measured: baselines on the rule */
+[data-paper="lined"] .book-page::before { background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), color-mix(in srgb, var(--blue) 25%, transparent) calc(var(--rule) - 1px) var(--rule)); }
+[data-paper="lined"] .book-page { padding-top: var(--rule); }
+[data-paper="lined"] .book-page:has(> .stats) { padding-bottom: var(--rule); } /* even, so the card is truly centred */
+[data-paper="lined"] .book-page h2 { margin: 0; line-height: calc(2 * var(--rule)); translate: 0 var(--sit-title); }
+[data-paper="lined"] .book-page p { line-height: var(--rule); translate: 0 var(--sit); }
 [data-paper="dotted"] .book-page::before { background: radial-gradient(circle, color-mix(in srgb, var(--k) 22%, transparent) 1px, transparent 1.5px) 0 0 / 18px 18px; }
 
 /* The ribbon: a bookmark ribbon sewn into the book, hanging below it. The button

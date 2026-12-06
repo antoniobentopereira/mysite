@@ -7,13 +7,13 @@
 **Status:** ready-for-agent
 
 - [ ] All placeholders replaced with Antonio's text
-- [ ] Chosen colours, layouts, tilt and paper saved as the About defaults
+- [x] Chosen colours, layouts, tilt and paper saved as the About defaults
 - [ ] Full test suite passes; budget test passes
 - [ ] STATUS.md and the handoff updated
 
 ## Manual checks (Antonio)
 
 - [ ] Fill in the blanks in `.scratch/about-reveal/content.md`
-- [ ] Tell Claude my winning colours and layouts
+- [x] Tell Claude my winning colours and layouts
 - [ ] Read every spread on the live site and approve the text
 - [ ] Full run in Chrome: open, read, turn pages, play both songs, pull the ribbon, close
