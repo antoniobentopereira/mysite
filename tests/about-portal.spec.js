@@ -259,6 +259,49 @@ test.describe('spreads and page turning', () => {
     await spreadIs(page, 'hi');
   });
 
+  test('Photos: four taped, tilted photos with alt text, two per page', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await openAbout(page);
+      await page.keyboard.press('ArrowRight');
+      await spreadIs(page, 'photos');
+      const photos = dialog(page).locator('.spread[data-spread="photos"] img');
+      await expect(photos).toHaveCount(4);
+      for (const img of await photos.all()) {
+        await expect(img).toBeVisible();
+        expect((await img.getAttribute('alt')).length).toBeGreaterThan(15);
+        expect(await img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true); // loaded
+        expect(await img.getAttribute('src')).toMatch(/\.webp$/);
+      }
+      for (const pageSide of ['left', 'right']) {
+        await expect(dialog(page).locator(`.spread[data-spread="photos"] .page-${pageSide} .photo-spot`)).toHaveCount(2);
+      }
+      const spots = dialog(page).locator('.spread[data-spread="photos"] .photo-spot');
+      const tilts = [];
+      for (const spot of await spots.all()) {
+        await expect(spot.locator('.tape')).toHaveCount(4); // one strip per corner
+        tilts.push(await spot.evaluate((s) => getComputedStyle(s).rotate));
+      }
+      for (const t of tilts) expect(Math.abs(parseFloat(t))).toBeGreaterThan(0); // slightly tilted...
+      for (const t of tilts) expect(Math.abs(parseFloat(t))).toBeLessThanOrEqual(6); // ...not wonky
+      expect(new Set(tilts).size).toBeGreaterThan(1); // not all the same way
+      await page.keyboard.press('Escape');
+      await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+    }
+  });
+
+  test('a photo caption shows when there is one, nothing when blank', async ({ page }) => {
+    await page.goto('./');
+    const captions = await page.evaluate(async () => {
+      const { buildBook } = await import('./portals/book.js');
+      const { DESTINATIONS } = await import('./portals/destinations.js');
+      const content = structuredClone(DESTINATIONS.about.spread);
+      content.photos[1].caption = 'On the boat';
+      return [...buildBook(content).el.querySelectorAll('.photo-spot')].map((s) => s.querySelector('figcaption')?.textContent ?? null);
+    });
+    expect(captions).toEqual([null, 'On the boat', null, null]);
+  });
+
   test('the controls stay on screen and clear of the ribbon', async ({ page }) => {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
@@ -304,6 +347,24 @@ test.describe('reduced motion', () => {
     await expect(await newTab).toHaveURL(LINKEDIN);
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
   });
+});
+
+test('the first About Reveal downloads under ~450 KB compressed, songs not counted', async ({ page, baseURL }) => {
+  const { gzipSync } = await import('node:zlib');
+  const bodies = []; // everything from our site but songs: the homepage, then the Reveal with its photos
+  page.on('response', (r) => {
+    if (r.url().startsWith(baseURL) && !r.url().endsWith('.mp3')) bodies.push(r.body().catch(() => Buffer.alloc(0)));
+  });
+  await page.goto('./');
+  await portalA(page).click();
+  await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
+  await expect(page.locator('canvas')).toHaveCount(1);
+  // The photos load when the Reveal opens, before their spread is turned to
+  await expect.poll(() => page.locator('.reveal-spread img').evaluateAll((imgs) => imgs.length === 4 && imgs.every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+  // Our test server doesn't compress; Cloudflare does (gzip or better)
+  const total = (await Promise.all(bodies)).reduce((sum, b) => sum + gzipSync(b).length, 0);
+  console.log(`first About Reveal: ${(total / 1024).toFixed(0)} KB compressed`);
+  expect(total).toBeLessThanOrEqual(450 * 1024);
 });
 
 test('Ctrl-click on A is left to the browser (a new tab), and the homepage stays at rest', async ({ page }) => {

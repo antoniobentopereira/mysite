@@ -43,8 +43,14 @@ function pagesFor(content) {
     ['Weight', hi.weight],
     ['Lives in', hi.livesIn],
   ].map(([t, v]) => make('div', {}, make('dt', { textContent: t }), make('dd', { textContent: v }))));
-  // Photo spots (ticket 03 fills them with the taped photos)
-  const spot = (p) => make('figure', { className: 'photo-spot' }, make('div', { className: 'photo-frame' }), ...(p.caption ? [make('figcaption', { textContent: p.caption })] : []));
+  // A photo taped in: a print with a strip of tape on each corner (its tilt is CSS).
+  // Built when the Reveal opens, so the photos load then, not with the homepage.
+  const tape = (corner) => make('span', { className: `tape tape-${corner}` });
+  const spot = (p) => make('figure', { className: 'photo-spot' },
+    make('div', { className: 'photo-frame' },
+      make('img', { src: p.src, alt: p.alt, decoding: 'async', draggable: false }),
+      ...['tl', 'tr', 'bl', 'br'].map(tape)),
+    ...(p.caption ? [make('figcaption', { textContent: p.caption })] : []));
   return {
     hi: [
       page('left', stats),

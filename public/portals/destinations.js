@@ -88,8 +88,14 @@ export const DESTINATIONS = {
         hello: "Hi, I'm Antonio.",
         paragraph: "I'm endlessly curious and hungry to experience great things, whether it's a live solo, a perfect plate of fish, or a place I haven't been yet. The moments that make me feel completely present are usually rare, like the three-pointer that goes in, a small miracle for a big man. I spend my time looking for more of those, and for ways to make them common instead of rare.",
       },
-      // Four photos, two per page (ticket 03 adds the pictures). Captions are optional.
-      photos: [{ caption: '' }, { caption: '' }, { caption: '' }, { caption: '' }],
+      // Four photos, two per page, taped in (WebP, about 40–60 KB each). They load
+      // when the Reveal opens. Captions are optional: blank shows nothing.
+      photos: [
+        { src: art('tokens/about/photo-1.webp'), alt: 'Antonio taking a sunny selfie on a boat, with friends and family squeezed in behind him.', caption: '' },
+        { src: art('tokens/about/photo-2.webp'), alt: 'A kitesurfer riding choppy green sea under a huge blue sky.', caption: '' },
+        { src: art('tokens/about/photo-3.webp'), alt: 'Spearfishing day: the catch, the sea off Rio, Antonio in a red wetsuit holding a fish, and a speargun on the boat.', caption: '' },
+        { src: art('tokens/about/photo-4.webp'), alt: 'A Brazilian flag on a bamboo pole on an empty white-sand beach under a deep blue sky.', caption: '' },
+      ],
       // Five one-line cool facts
       facts: [
         'Placeholder: cool fact one.',
