@@ -130,14 +130,14 @@ export const DESTINATIONS = {
     // No spelled-out word: the Hero is the word. The heading is also real text
     // (visually hidden in the 3D Reveal, shown in the simple version).
     heading: 'The case.',
-    // Tokens in title-letter order (A N O N I O B E N T O). The 3D slots still
-    // hold stand-in stickers until their own tickets.
+    // Tokens in title-letter order (A N O N I O B E N T O). The robot and cake
+    // slots still hold stand-in stickers until their own ticket.
     tokens: [
       { name: 'neon "bash" sign', kind: 'sticker', src: art('tokens/case/neon-sign.svg') },
       { name: 'agent robot', kind: 'model', src: art('tokens/about/laptop.svg') },
       { name: 'voice note', kind: 'sticker', src: art('tokens/case/voice-note.svg') },
-      { name: 'disco ball', kind: 'model', src: art('tokens/about/portal-swirl.svg') },
-      { name: 'event ticket', kind: 'model', src: art('tokens/norte/rising-arrow.svg') },
+      { name: 'disco ball', kind: 'model', src: art('tokens/case/disco-ball.js') },
+      { name: 'event ticket', kind: 'model', src: art('tokens/case/ticket.js') },
       { name: 'wedding cake', kind: 'model', src: art('tokens/norte/unicorn.svg') },
       { name: 'venue floor plan', kind: 'sticker', src: art('tokens/case/floor-plan.svg') },
       { name: 'Guardian headset', kind: 'sticker', src: art('tokens/case/headset.svg') },

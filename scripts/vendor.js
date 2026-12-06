@@ -29,6 +29,8 @@ const THREE_PARTS = [
   'Texture',
   // The Case's heading: letter outlines (with holes, like the e) turned into solid shapes
   'ShapePath',
+  // The disco ball's mirror tiles: hundreds of little flat tiles built as one shape
+  'BufferGeometry', 'Float32BufferAttribute',
 ];
 
 await mkdir(OUT, { recursive: true });
