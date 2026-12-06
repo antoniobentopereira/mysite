@@ -4,7 +4,7 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-human (built; waiting for Antonio's manual checks)
+**Status:** done
 
 - [x] Two lines on narrow screens, one line on wide ones; resize switches cleanly
 - [x] Hitbox matches the layout in use
@@ -13,8 +13,8 @@
 
 ## Manual checks (Antonio)
 
-- [ ] On a narrow window (phone size) the two lines are big and readable
-- [ ] The card and progress bar still fit under the heading on a phone-sized window
+- [x] On a narrow window (phone size) the two lines are big and readable
+- [x] The card and progress bar still fit under the heading on a phone-sized window
 
 ## Notes (agent, 2026-12-06)
 
