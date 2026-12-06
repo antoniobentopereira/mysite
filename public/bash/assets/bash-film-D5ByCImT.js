@@ -1,0 +1,1 @@
+var e=new URL(`bash-film-Bpo5Ixee.mp4`,import.meta.url).href;export{e as default};
