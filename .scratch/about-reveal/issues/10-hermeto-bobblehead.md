@@ -4,7 +4,7 @@
 
 **Blocked by:** 09
 
-**Status:** ready-for-human (manual checks below)
+**Status:** done
 
 - [x] Built in code, soft realistic look, recognisable as Hermeto
 - [x] Head wobbles while playing and settles after (spring-like)
@@ -12,5 +12,5 @@
 
 ## Manual checks (Antonio)
 
-- [ ] It looks like Hermeto, and it's cute
-- [ ] The wobble feels like it's dancing to the song
+- [x] It looks like Hermeto, and it's cute
+- [x] The wobble feels like it's dancing to the song
