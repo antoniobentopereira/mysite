@@ -10,6 +10,7 @@
 // The About section tries out About's colours and book layout, live on the open
 // About Reveal. Those choices stay in this browser only (Save leaves them alone):
 // the winners are written into the About block in destinations.js by hand.
+// The Case section does the same for The Case's colours (background, card, Hero).
 import { TIMINGS } from './choreography.js';
 import { DESTINATIONS } from './destinations.js';
 import { LOOK_OPTIONS } from './book.js';
@@ -17,6 +18,7 @@ import * as reveal from './reveal.js';
 
 const SAVED = 'portal-tune'; // the values (JSON)
 const SAVED_ABOUT = 'portal-tune-about'; // About's colours and layout (JSON)
+const SAVED_CASE = 'portal-tune-case'; // The Case's colours (JSON)
 const HIDDEN = 'portal-tune-hidden'; // '1' when T hid the panel
 
 const SLIDERS = [
@@ -73,23 +75,30 @@ const saveAbout = () => {
   write(SAVED_ABOUT, JSON.stringify({ color, accent, shade, look }));
 };
 
+// One colour picker for a Destination's colour: editing it calls changed()
+function colourRow(dest, k, label, changed) {
+  const row = document.createElement('label');
+  row.className = 'tune-colour';
+  row.innerHTML = '<span></span><input type="color">';
+  row.querySelector('span').textContent = label;
+  const input = row.querySelector('input');
+  input.value = dest[k];
+  input.addEventListener('input', () => { dest[k] = input.value; changed(); });
+  return row;
+}
+
 // The About section's controls. Each change edits the About block, saves it here
 // and shows it on the open Reveal at once.
 function aboutSection() {
   const box = document.createElement('fieldset');
-  box.className = 'tune-about';
+  box.className = 'tune-section';
   box.innerHTML = '<legend>About</legend><small>Colours and layout, live on the open About. Kept in this browser only.</small><div class="tune-presets"></div>';
   const changed = () => { saveAbout(); reveal.restyle(); };
 
   const pickers = {};
   for (const [k, label] of COLOURS) {
-    const row = document.createElement('label');
-    row.className = 'tune-colour';
-    row.innerHTML = '<span></span><input type="color">';
-    row.querySelector('span').textContent = label;
-    const input = pickers[k] = row.querySelector('input');
-    input.value = ABOUT[k];
-    input.addEventListener('input', () => { ABOUT[k] = input.value; changed(); });
+    const row = colourRow(ABOUT, k, label, changed);
+    pickers[k] = row.querySelector('input');
     box.append(row);
   }
   const presets = box.querySelector('.tune-presets');
@@ -127,6 +136,28 @@ function aboutSection() {
   return box;
 }
 
+// ---------- The Case: colours ----------
+const CASE = DESTINATIONS.case;
+// Lime background (and burst), the black card, the black 3D heading
+const CASE_COLOURS = [['color', 'Background'], ['shade', 'Card'], ['accent', 'Hero']];
+try {
+  const saved = JSON.parse(read(SAVED_CASE) || '{}');
+  for (const [k] of CASE_COLOURS) if (isHex(saved[k])) CASE[k] = saved[k];
+} catch {}
+
+// The Case section: three pickers, live on the open Case, kept in this browser
+function caseSection() {
+  const box = document.createElement('fieldset');
+  box.className = 'tune-section';
+  box.innerHTML = '<legend>The Case</legend><small>Colours, live on the open Case. Kept in this browser only.</small>';
+  const changed = () => {
+    write(SAVED_CASE, JSON.stringify(Object.fromEntries(CASE_COLOURS.map(([k]) => [k, CASE[k]]))));
+    reveal.restyle();
+  };
+  for (const [k, label] of CASE_COLOURS) box.append(colourRow(CASE, k, label, changed));
+  return box;
+}
+
 /** Build the panel. */
 export function start() {
   const css = document.createElement('link');
@@ -156,7 +187,7 @@ export function start() {
     });
     body.append(row);
   }
-  body.append(aboutSection());
+  body.append(aboutSection(), caseSection());
 
   panel.addEventListener('click', (e) => {
     const button = e.target.closest('[data-act]');
@@ -164,7 +195,7 @@ export function start() {
     const act = button.dataset.act;
     if (act === 'replay') replay();
     if (act === 'save') save(button);
-    if (act === 'reset') { write(SAVED, null); write(SAVED_ABOUT, null); location.reload(); }
+    if (act === 'reset') { write(SAVED, null); write(SAVED_ABOUT, null); write(SAVED_CASE, null); location.reload(); }
   });
   document.body.append(panel);
 
@@ -179,7 +210,7 @@ export function start() {
   });
 }
 
-// Play the open Reveal (Norte or About) again from the start; at rest, open Norte (as a visitor would)
+// Play the open Reveal (Norte, About or The Case) again from the start; at rest, open Norte (as a visitor would)
 function replay() {
   if (reveal.replay()) return;
   if (reveal.getPhase() === 'rest') document.querySelector('.sr-nav a[data-dest]')?.click();
