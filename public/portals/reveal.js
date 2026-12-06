@@ -19,6 +19,7 @@
 import { destinationFor } from './destinations.js';
 import { buildLever, wireLever } from './lever.js';
 import { buildRibbon, wireRibbon } from './ribbon.js';
+import { buildProgress, wireProgress } from './progress.js';
 import { TIMINGS, timeline, CLOSE_MS } from './choreography.js';
 import { loadLibs } from './libs.js';
 import { buildBook } from './book.js';
@@ -41,7 +42,7 @@ let scene = null; // the 3D scene, once it is running
 let fallback = false; // using the simple Reveal
 let timers = [];
 let closing = null; // promise while closing
-let enterControl = null; // the open Reveal's Enter control (the lever, or a book's ribbon)
+let enterControl = null; // the open Reveal's Enter control (the lever, a book's ribbon, or The Case's progress bar)
 let book = null; // a book Destination's open pages (book.js)
 let music = null; // the open Reveal's songs (held Tokens play theirs)
 let onClose = () => {}; // the open Reveal's close-button handler (kept for replay)
@@ -255,6 +256,7 @@ function teardown() {
   root.classList.remove('reveal-live');
   stage.remove();
   stage = null;
+  enterControl?.reset(); // drop a tick still waiting to launch
   enterControl = null;
   book = null;
   music?.stop();
@@ -327,15 +329,11 @@ function buildStage(name, dest, onRequestClose) {
     el.querySelector('.reveal-spread').append(button, hint);
     enterControl = wireRibbon(button, launch);
   }
-  // A plain button as the Enter control, inside the card (The Case's stand-in until its progress bar)
-  if (dest.enter?.kind === 'button') {
-    const button = document.createElement('button');
-    button.className = 'reveal-enter';
-    button.type = 'button';
-    button.textContent = dest.enter.label;
-    button.addEventListener('click', launch);
-    el.querySelector('.reveal-card').append(button);
-    enterControl = { reset() {} };
+  // The progress bar sits in the card, under its text (tick the Case step to enter)
+  if (dest.enter?.kind === 'progress') {
+    const control = buildProgress(dest.enter, dest.url);
+    el.querySelector('.reveal-card').append(control);
+    enterControl = wireProgress(control, launch);
   }
   // A Destination whose Hero is its word (The Case) has a real heading instead:
   // visually hidden while the 3D Hero shows it, plain text in the simple version

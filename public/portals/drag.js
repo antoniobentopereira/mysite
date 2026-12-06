@@ -1,10 +1,10 @@
-// The drag-or-tap pattern shared by the Enter controls: the lever (lever.js) and
-// the ribbon (ribbon.js).
+// The drag-or-tap pattern shared by the Enter controls: the lever (lever.js), the
+// ribbon (ribbon.js) and The Case's progress bar (progress.js).
 
 const TAP_PX = 6; // moving less than this counts as a tap
 
 /**
- * Wire a real <button>. progress(dx, dy) turns a drag into a share of the full
+ * Wire a real <button> (or a link: progress.js adds Space itself). progress(dx, dy) turns a drag into a share of the full
  * pull (1 = far enough); show(amount) draws it; fire() is called once per press.
  * A tap (barely moving) fires; letting go early springs back (show(0)).
  * fireMidDrag: fire the moment the pull reaches 1, else only when let go there.

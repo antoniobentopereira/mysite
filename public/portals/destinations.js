@@ -153,8 +153,15 @@ export const DESTINATIONS = {
       title: 'Bash, 2035.',
       summary: 'Invent a company for 2035. Mine is where AI agents and people build real events. A person answers for every one.',
     },
-    // Enter control: a plain button for now (the progress bar comes later). Same tab.
-    enter: { kind: 'button', label: 'Enter Bash' },
+    // Enter control: the application's progress bar. Ticking the Case step opens Bash (same tab).
+    enter: {
+      kind: 'progress',
+      steps: ['Questions', 'Case', 'Interview 1', 'Interview 2', 'Results'],
+      current: 1, // the Case step (Questions is already ticked; the rest are inert)
+      label: 'Case: enter Bash', // includes the visible "Case"
+      hint: 'tick the case →',
+      opening: 'Opening Bash…',
+    },
     url: 'bash/',
   },
 };

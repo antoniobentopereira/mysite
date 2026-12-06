@@ -4,16 +4,18 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (agent work done; manual checks left)
 
-- [ ] Five steps shown; only Case is focusable and operable
-- [ ] Drag, tap, Enter and Space all fire it
-- [ ] Stamp, solid line and "Opening Bash…" play before leaving; Bash opens in the same tab
-- [ ] Reduced motion and simple version go straight to Bash
-- [ ] Case portal test still passes
+- [x] Five steps shown; only Case is focusable and operable
+- [x] Drag, tap, Enter and Space all fire it
+- [x] Stamp, solid line and "Opening Bash…" play before leaving; Bash opens in the same tab
+- [x] Reduced motion and simple version go straight to Bash
+- [x] Case portal test still passes
 
 ## Manual checks (Antonio)
 
 - [ ] The drag feels playful and the stamp satisfying
 - [ ] The bar looks like the application's progress steps, without copying them exactly
 - [ ] "tick the case →" makes it obvious what to do
+- [ ] At rest the line from Questions into Case is dashed with a short solid end to drag (it goes fully solid when ticked). Is that right, or should it start solid?
+- [ ] The current step (2) is an outlined box with the number; ticked, it fills with the check. Happy with that?

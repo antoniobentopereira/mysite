@@ -490,21 +490,112 @@
 .reveal[data-dest="case"] .reveal-kicker { color: var(--reveal-bg); font-weight: 800; letter-spacing: 0.18em; }
 .reveal[data-dest="case"] .reveal-card h2 { color: var(--reveal-bg); font-size: 2.4rem; letter-spacing: -0.02em; }
 .reveal[data-dest="case"] .reveal-summary { margin-bottom: 1.1em; }
-.reveal-enter {
-  padding: 0.75em 1.3em;
-  border: 3px solid var(--reveal-bg);
-  border-radius: 10px;
-  background: var(--reveal-bg);
-  color: var(--reveal-shade);
-  font: inherit; /* the page font (Bricolage) */
+/* The progress bar (the Enter control), lime on the black card: Questions ✓,
+   Case ② (the only control), then three dashed, inert steps. Drag the line end
+   into the Case box, or tap it: the check stamps in and the line goes solid. */
+.progress { --lime: var(--reveal-bg); margin-top: 0.2rem; }
+.progress-hint {
+  margin: 0 0 0.55rem;
   font-weight: 800;
-  font-size: 0.85rem;
-  line-height: 1;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  cursor: pointer;
+  letter-spacing: 0.16em;
+  color: var(--lime);
 }
-.reveal-enter:focus-visible { outline: 3px solid var(--reveal-bg); outline-offset: 3px; }
+.progress-bar { display: flex; align-items: flex-start; }
+.progress-step { flex: none; width: 3rem; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.progress-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  box-sizing: border-box;
+  border: 3px solid var(--lime);
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--lime);
+}
+.progress-step.is-done .progress-box { background: var(--lime); color: var(--reveal-shade); }
+.progress-step.is-todo { opacity: 0.5; }
+.progress-step.is-todo .progress-box { border-style: dashed; }
+.progress-label {
+  font-weight: 800;
+  font-size: 0.55rem;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+/* Lines sit at the boxes' middle */
+.progress-line { position: relative; flex: 1 1 0; min-width: 0.4rem; height: 3px; margin-top: calc(0.95rem - 1.5px); }
+.progress-line.is-solid { background: var(--lime); }
+.progress-line:is(.is-dashed, .is-into) { background: repeating-linear-gradient(90deg, var(--lime) 0 5px, transparent 5px 10px); }
+.progress-line.is-dashed { opacity: 0.5; }
+/* The control: the line into Case (it gets the most room) and the Case box */
+.progress-case {
+  flex: 3 1 0;
+  display: flex;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none; /* dragging the line must not scroll the page */
+  -webkit-user-drag: none;
+}
+.progress-case.dragging { cursor: grabbing; }
+/* The simple Reveal: a plain link, nothing to drag */
+.reveal:not(.is-3d) .progress-case { cursor: pointer; touch-action: auto; }
+.reveal:not(.is-3d) .progress-fill::after { display: none; }
+.progress-case:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.progress-line.is-into { margin-left: -0.55rem; } /* starts right at the Questions box */
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--fill, 0.18) * 100%);
+  background: var(--lime);
+  transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); /* springs back if let go early */
+}
+.progress-case.dragging .progress-fill { transition: none; }
+/* The line end to drag: a round knob */
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.progress-case.is-ticked .progress-fill::after { opacity: 0; }
+/* The check stamps into the Case box */
+.progress-check {
+  position: absolute;
+  inset: -3px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--lime);
+  color: var(--reveal-shade);
+  font-size: 1.15rem;
+  opacity: 0;
+}
+.progress-case.is-ticked .progress-check { animation: progress-stamp 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+@keyframes progress-stamp {
+  from { opacity: 0; transform: scale(2.6) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(0.9) rotate(3deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill { transition: none; }
+  .progress-case.is-ticked .progress-check { animation: none; opacity: 1; }
+}
 @media (min-width: 761px) {
   .reveal-heading { grid-row: 1 / -1; grid-column: 1; align-self: center; margin: 0; font-size: min(11vw, 26dvh); }
   .reveal[data-dest="case"] .reveal-card { grid-row: 2 / 4; grid-column: 2; align-self: center; }
