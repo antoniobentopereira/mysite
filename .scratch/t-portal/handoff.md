@@ -1,6 +1,6 @@
 # Handoff: T Reveal (Norte Ventures case study)
 
-Status: closed 2026-12-06 (pending only Antonio's final walkthrough in ticket 09). The Case is built and on the T (spec: `spec.md`, tickets 01-09 in `issues/`).
+Status: closed 2026-12-06. All 9 tickets done. The Case is built and on the T (spec: `spec.md`, tickets 01-09 in `issues/`).
 
 Starting point for a future `/mattpocock-skills:grill-with-docs` session on the **T Reveal**: the "T" of ANTONIO becomes a Portal letter that leads to Antonio's Norte Ventures case study (landing page + working demo platform). Same family as the Norte (N) Reveal and the About (A) Reveal.
 
@@ -62,7 +62,7 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 
 ## Change log
 
-- 2026-12-06: closed. All 9 tickets built; The Case is on the T. Only the final walkthrough (09) is left for Antonio.
+- 2026-12-06: closed. All 9 tickets done (final walkthrough checked by Antonio); The Case is on the T.
 
 - 2026-12-06: grilled; decisions recorded above.
 

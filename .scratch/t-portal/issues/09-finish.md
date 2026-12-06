@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03, 04, 05, 06, 07, 08
 
-**Status:** ready-for-human (built; waiting for Antonio's final walkthrough)
+**Status:** done
 
 - [x] Final colours written into the Case block
 - [x] STATUS.md and the handoff updated
@@ -12,11 +12,11 @@
 
 ## Manual checks (Antonio)
 
-- [ ] Full run: idle glow → click T → burst, flip, explode → "The case." types in → card → tick the case → Bash opens
-- [ ] Back from Bash, ✕, Esc and `#case` work
-- [ ] Simple version (reduced motion) works
-- [ ] Phone-sized window looks right
-- [ ] Overall: clearly inspired by the application page, not a copy
+- [x] Full run: idle glow → click T → burst, flip, explode → "The case." types in → card → tick the case → Bash opens
+- [x] Back from Bash, ✕, Esc and `#case` work
+- [x] Simple version (reduced motion) works
+- [x] Phone-sized window looks right
+- [x] Overall: clearly inspired by the application page, not a copy
 
 ## Notes (agent, 2026-12-06)
 
