@@ -1,6 +1,6 @@
 # Handoff: About Reveal (grill later)
 
-Status: ready to grill (the Norte portal is done, 2026-11-30)
+Status: built (all 12 tickets, 2026-12-06); waiting on Antonio's read-through and full Chrome run (ticket 12)
 
 Starting point for a future `/mattpocock-skills:grill-with-docs` session on the **About Reveal** (the "A" Portal letter). Keep this file updated during the Norte work whenever a decision there affects About.
 
@@ -51,7 +51,7 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 - Idle charge colour for the A: red.
 - The open spread is a solid for the Tokens, like Norte's card: Tokens never go behind it but may clip slightly into its edges.
 - The 3D-to-HTML handoff is recorded in `docs/adr/0003-about-book-hands-off-to-html.md`.
-- Grilling done (2026-12-06). Waiting on Antonio: only the blanks in `content.md` (all art, photos and songs received). Spec written: `.scratch/about-reveal/spec.md` (2026-12-06). 12 tickets written in `.scratch/about-reveal/issues/` (2026-12-06). Next: build ticket 01.
+- Grilling done (2026-12-06). Waiting on Antonio: only the blanks in `content.md` (all art, photos and songs received). Spec written: `.scratch/about-reveal/spec.md` (2026-12-06). 12 tickets written in `.scratch/about-reveal/issues/` (2026-12-06). All 12 built on 2026-12-06; Antonio has passed the manual checks of 01–11. Left: his read-through of every spread and a full Chrome run (ticket 12).
 - The ribbon hangs from the bottom of the book, like a bookmark ribbon sewn into a real book.
 - Simple version (reduced motion / no 3D): lilac background, the book's spreads, the ribbon; no Tokens, no music.
 

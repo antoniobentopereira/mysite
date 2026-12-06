@@ -78,11 +78,11 @@ export const DESTINATIONS = {
       { name: 'hang glider', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
       { name: 'bento box', kind: 'model', src: art('tokens/about/bento-box.js') },
     ],
-    // Hero: the book (a closed stand-in for now). It lands in the spread slot
+    // Hero: the 3D book. It lands in the spread slot
     // and, unlike Norte's, does not spin there.
     hero: { src: art('heroes/about-book.js'), spin: false },
     // The book's pages (in place of a card): three spreads, built by book.js.
-    // Text from .scratch/about-reveal/content.md; placeholders where it is still blank.
+    // Text from .scratch/about-reveal/content.md.
     spread: {
       hi: {
         name: 'Antonio Bento de Rabello Pereira',

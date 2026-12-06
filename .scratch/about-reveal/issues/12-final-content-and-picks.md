@@ -4,16 +4,16 @@
 
 **Blocked by:** 11
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] All placeholders replaced with Antonio's text
+- [x] All placeholders replaced with Antonio's text
 - [x] Chosen colours, layouts, tilt and paper saved as the About defaults
-- [ ] Full test suite passes; budget test passes
-- [ ] STATUS.md and the handoff updated
+- [x] Full test suite passes; budget test passes
+- [x] STATUS.md and the handoff updated
 
 ## Manual checks (Antonio)
 
-- [ ] Fill in the blanks in `.scratch/about-reveal/content.md`
+- [x] Fill in the blanks in `.scratch/about-reveal/content.md`
 - [x] Tell Claude my winning colours and layouts
 - [ ] Read every spread on the live site and approve the text
 - [ ] Full run in Chrome: open, read, turn pages, play both songs, pull the ribbon, close
