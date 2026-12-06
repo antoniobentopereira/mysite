@@ -4,15 +4,18 @@
 
 **Blocked by:** 03, 05
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Colour presets and pickers recolour everything live
-- [ ] Layout variants per spread, tilt amount and paper choice work live
-- [ ] Choices persist locally after reload
-- [ ] Panel absent on a non-local hostname (existing test still passes)
-- [ ] Replay works for About
+- [x] Colour presets and pickers recolour everything live
+- [x] Layout variants per spread, tilt amount and paper choice work live
+- [x] Choices persist locally after reload
+- [x] Panel absent on a non-local hostname (existing test still passes)
+- [x] Replay works for About
 
 ## Manual checks (Antonio)
+
+Run `node tests/serve.js`, open About, unfold Tuning: the About section is at the bottom. Layout choices: Hi (stats left / right), Photos (side by side / overlapping / staggered), Facts (numbered list / handwritten notes), Paper (plain / lined / dotted), Photo tilt (0 = straight, 1 = now). Reset clears the About choices too. Save does not touch them: tell me the winners and I write them into the About block (ticket 12).
+
 
 - [ ] Try the colour presets and pick a winner
 - [ ] Try the layouts and paper and pick winners

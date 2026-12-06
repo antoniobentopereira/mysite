@@ -12,6 +12,15 @@ export const SPREADS = [
   { name: 'photos', label: 'Photos' },
   { name: 'facts', label: 'Cool facts' },
 ];
+// The book's layout choices (the About block's look; the tuning panel offers these).
+// The first of each is what a missing or unknown value falls back to.
+export const LOOK_OPTIONS = {
+  hi: [['stats-left', 'Stats left'], ['stats-right', 'Stats right']],
+  photos: [['pair', 'Side by side'], ['overlap', 'Overlapping'], ['stagger', 'Staggered']],
+  facts: [['list', 'Numbered list'], ['notes', 'Handwritten notes']],
+  paper: [['plain', 'Plain'], ['lined', 'Lined'], ['dotted', 'Dotted']],
+};
+const pick = (key, value) => (LOOK_OPTIONS[key].some(([v]) => v === value) ? value : LOOK_OPTIONS[key][0][0]);
 const labelOf = Object.fromEntries(SPREADS.map((s) => [s.name, s.label]));
 const FLIP_MS = 650;
 const SWIPE_PX = 40;
@@ -33,8 +42,8 @@ const make = (tag, props = {}, ...kids) => {
 const page = (side, ...kids) => make('div', { className: `book-page page-${side}` }, ...kids);
 const factList = (facts, start) => make('ol', { className: 'facts', start }, ...facts.map((f) => make('li', { textContent: f })));
 
-/** The two pages of each spread, from the Destination's spread content. */
-function pagesFor(content) {
+/** The two pages of each spread, from the Destination's spread content and the Hi layout. */
+function pagesFor(content, hiLayout) {
   const { hi, photos, facts } = content;
   const stats = make('dl', { className: 'stats' }, ...[
     ['Name', hi.name],
@@ -52,10 +61,10 @@ function pagesFor(content) {
       ...['tl', 'tr', 'bl', 'br'].map(tape)),
     ...(p.caption ? [make('figcaption', { textContent: p.caption })] : []));
   return {
-    hi: [
-      page('left', stats),
-      page('right', make('h2', { textContent: hi.hello }), make('p', { textContent: hi.paragraph })),
-    ],
+    hi: (() => {
+      const words = [make('h2', { textContent: hi.hello }), make('p', { textContent: hi.paragraph })];
+      return hiLayout === 'stats-right' ? [page('left', ...words), page('right', stats)] : [page('left', stats), page('right', ...words)];
+    })(),
     photos: [
       page('left', make('h2', { className: 'sr-only', textContent: labelOf.photos }),make('div', { className: 'photos' }, ...photos.slice(0, 2).map(spot))),
       page('right', make('div', { className: 'photos' }, ...photos.slice(2, 4).map(spot))),
@@ -68,15 +77,15 @@ function pagesFor(content) {
 }
 
 /**
- * Build the book's spread slot. onTurn(name) is called whenever the current spread
- * changes. Returns { el, current(), turn(delta), go(index) }.
+ * Build the book's spread slot. look: its layout (see LOOK_OPTIONS; tilt is a
+ * number). onTurn(name) is called whenever the current spread changes.
+ * Returns { el, current(), turn(delta), go(index), setLook(look) }.
  */
-export function buildBook(content, { onTurn = () => {} } = {}) {
+export function buildBook(content, { look = {}, onTurn = () => {} } = {}) {
   const el = make('section', { className: 'reveal-spread' });
   const stack = make('div', { className: 'spreads' });
-  const pages = pagesFor(content);
   const spreads = SPREADS.map(({ name, label }) => {
-    const s = make('div', { className: 'spread' }, ...pages[name]);
+    const s = make('div', { className: 'spread' });
     s.dataset.spread = name;
     s.setAttribute('role', 'group');
     s.setAttribute('aria-label', label);
@@ -104,7 +113,23 @@ export function buildBook(content, { onTurn = () => {} } = {}) {
 
   let index = 0;
   let leaf = null; // the page being flipped, while it flips
+  let hiLayout = null; // the Hi layout the pages are built with
+  setLook(look);
   show();
+
+  // The layout: photos, facts and paper are CSS (data attributes, which the
+  // turning leaf's copies also pick up); the Hi layout swaps its pages round
+  function setLook(next = {}) {
+    for (const key of ['photos', 'facts', 'paper']) el.dataset[key] = pick(key, next[key]);
+    const tilt = Number(next.tilt);
+    el.style.setProperty('--photo-tilt', String(Number.isFinite(tilt) ? tilt : 1));
+    const hi = pick('hi', next.hi);
+    if (hi === hiLayout) return;
+    leaf?.finish();
+    hiLayout = hi;
+    const pages = pagesFor(content, hi);
+    spreads.forEach((s, i) => s.replaceChildren(...pages[SPREADS[i].name]));
+  }
 
   // Show the current spread, and the controls to match. Ends don't wrap around:
   // their button stays focusable but does nothing (aria-disabled).
@@ -167,5 +192,5 @@ export function buildBook(content, { onTurn = () => {} } = {}) {
     turn((Math.abs(dx) > Math.abs(dy) ? dx : dy) < 0 ? 1 : -1);
   });
 
-  return { el, current: () => SPREADS[index].name, turn, go };
+  return { el, current: () => SPREADS[index].name, turn, go, setLook };
 }

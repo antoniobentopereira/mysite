@@ -54,6 +54,11 @@ export const DESTINATIONS = {
     color: '#b79ae6', // lilac burst
     accent: '#d6232c', // red book
     shade: '#8e2a9c', // purple
+    // The book's layout (the choices are listed in book.js, LOOK_OPTIONS):
+    // hi: where the stat block sits; photos: how each page's two prints are laid;
+    // facts: a numbered list or handwritten notes; tilt: how much the photos lean
+    // (1 = normal, 0 = straight); paper: plain, lined or dotted
+    look: { hi: 'stats-left', photos: 'pair', facts: 'list', tilt: 1, paper: 'plain' },
     // Read by screen readers as the Reveal's name
     title: 'About Antonio',
     // Tokens in title-letter order (N T O N I O B E N T O). A 3D Token ('model')

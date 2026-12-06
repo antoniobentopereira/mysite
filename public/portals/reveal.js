@@ -282,6 +282,19 @@ export function replay() {
 /** Tuning panel only: a value that works live (e.g. hitbox tightness) changed. */
 export const retune = () => scene?.retune();
 
+/**
+ * Tuning panel only: the open Destination's colours or book layout changed (its
+ * settings block was edited). Shows them at once: the stage, the word, the book's
+ * pages, and in the 3D Reveal the burst and the Hero.
+ */
+export function restyle() {
+  if (!stage || phase === 'closing') return;
+  const dest = destinationFor(current);
+  setColours(stage, dest);
+  book?.setLook(dest.look);
+  scene?.restyle?.({ color: dest.color, heroColor: dest.accent });
+}
+
 // ---------- The HTML stage ----------
 function buildStage(name, dest, onRequestClose) {
   const el = document.createElement('div');
@@ -290,9 +303,7 @@ function buildStage(name, dest, onRequestClose) {
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
   el.setAttribute('aria-label', dest.title);
-  el.style.setProperty('--reveal-bg', dest.color);
-  el.style.setProperty('--reveal-accent', dest.accent);
-  el.style.setProperty('--reveal-shade', dest.shade);
+  setColours(el, dest);
   el.innerHTML = `
     <button class="reveal-close" type="button" aria-label="Close">✕</button>
     <div class="reveal-hero" aria-hidden="true"></div>
@@ -300,7 +311,7 @@ function buildStage(name, dest, onRequestClose) {
   // A card, or (a book Destination) the spread slot: the open book's pages
   if (dest.spread) {
     el.classList.add('is-book');
-    book = buildBook(dest.spread, { onTurn: publish });
+    book = buildBook(dest.spread, { look: dest.look, onTurn: publish });
     el.append(book.el);
     document.addEventListener('keydown', onBookKey);
   } else el.append(buildCard(dest.card));
@@ -349,6 +360,12 @@ function buildStage(name, dest, onRequestClose) {
     skipped = false;
   }, true);
   return el;
+}
+
+function setColours(el, dest) {
+  el.style.setProperty('--reveal-bg', dest.color);
+  el.style.setProperty('--reveal-accent', dest.accent);
+  el.style.setProperty('--reveal-shade', dest.shade);
 }
 
 function buildCard(card) {

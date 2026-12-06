@@ -302,7 +302,8 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   // glossy surfaces reflect: the sharp highlights on the Hero's clear coat.
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(-0.8, 1, 1.4);
-  scene.add(key, new THREE.HemisphereLight(0xffffff, new THREE.Color(color), 1.1));
+  const fill = new THREE.HemisphereLight(0xffffff, new THREE.Color(color), 1.1);
+  scene.add(key, fill);
   const studio = buildStudio(THREE, renderer, color);
   scene.environment = studio.texture;
   let heroLetter = letterTexture(heroSpan);
@@ -613,6 +614,17 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     /** A tuning value changed: rebuild the hitboxes (drag and gravity are read live by the physics). */
     retune() {
       if (solid && !closing) makeSolid();
+    },
+    /**
+     * Tuning only: new colours (the burst's and the Hero's) or a new book layout.
+     * Recolours the burst, the warm fill and the Hero, and refits the book and the
+     * hitboxes to the HTML as it is now. (The studio's reflections keep the old tint.)
+     */
+    restyle({ color: c, heroColor: hc }) {
+      burst.material.color.set(c);
+      fill.groundColor.set(c);
+      hero3d.setColor?.(hc);
+      resized = true;
     },
     /** The Enter control fired: the Hero shoots off-screen along its arrow (LAUNCH_MS). */
     launch() {

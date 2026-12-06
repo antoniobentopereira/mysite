@@ -16,6 +16,7 @@
 //   letterBounds() where the closed book sits (drawing units, y down); a method,
 //                  as it depends on the shape fit() gave it
 //   setGrow(g)     the opening: 0 = closed (centred), 1 = open and flat
+//   setColor(c)    recolour the cover (the tuning panel's book colour)
 //   dispose()
 
 /** The Hero's box, in drawing units: its size and its middle ({ size, cx, cy }). */
@@ -249,6 +250,7 @@ export function createHero(THREE, { color }) {
     object: group,
     fit,
     setGrow,
+    setColor: (c) => cloth.color.set(c),
     letterBounds() {
       const { PA, AL, upward } = shape;
       const [w, h] = upward ? [AL, PA] : [PA, AL];

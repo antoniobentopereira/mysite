@@ -6,10 +6,17 @@
 // the idle charge change live. Save writes them into TIMINGS in choreography.js
 // (through the local server, tests/serve.js), so they become the site's
 // defaults once committed and deployed. Reset drops unsaved changes.
+//
+// The About section tries out About's colours and book layout, live on the open
+// About Reveal. Those choices stay in this browser only (Save leaves them alone):
+// the winners are written into the About block in destinations.js by hand.
 import { TIMINGS } from './choreography.js';
+import { DESTINATIONS } from './destinations.js';
+import { LOOK_OPTIONS } from './book.js';
 import * as reveal from './reveal.js';
 
 const SAVED = 'portal-tune'; // the values (JSON)
+const SAVED_ABOUT = 'portal-tune-about'; // About's colours and layout (JSON)
 const HIDDEN = 'portal-tune-hidden'; // '1' when T hid the panel
 
 const SLIDERS = [
@@ -42,6 +49,84 @@ try {
   for (const k of Object.keys(TIMINGS)) if (typeof saved[k] === 'number') TIMINGS[k] = saved[k];
 } catch {} // broken JSON: keep the defaults
 
+// ---------- About: colours and book layout ----------
+const ABOUT = DESTINATIONS.about;
+// Background (burst), book, shade
+const PRESETS = [
+  ['lilac + red', '#b79ae6', '#d6232c', '#8e2a9c'],
+  ['yellow + blue', '#f2b705', '#0f6f9e', '#3b3b14'],
+  ['green + orange', '#14803c', '#f08a1c', '#3b3b14'],
+  ['blue + yellow', '#0f6f9e', '#f2b705', '#d6232c'],
+  ['purple + lilac', '#8e2a9c', '#b79ae6', '#3b3b14'],
+];
+const COLOURS = [['color', 'Background'], ['accent', 'Book'], ['shade', 'Shade']];
+const LAYOUTS = [['hi', 'Hi spread'], ['photos', 'Photos spread'], ['facts', 'Facts spread'], ['paper', 'Paper']];
+const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+try {
+  const saved = JSON.parse(read(SAVED_ABOUT) || '{}');
+  for (const [k] of COLOURS) if (isHex(saved[k])) ABOUT[k] = saved[k];
+  for (const [k] of LAYOUTS) if (LOOK_OPTIONS[k].some(([v]) => v === saved.look?.[k])) ABOUT.look[k] = saved.look[k];
+  if (typeof saved.look?.tilt === 'number') ABOUT.look.tilt = saved.look.tilt;
+} catch {}
+const saveAbout = () => {
+  const { color, accent, shade, look } = ABOUT;
+  write(SAVED_ABOUT, JSON.stringify({ color, accent, shade, look }));
+};
+
+// The About section's controls. Each change edits the About block, saves it here
+// and shows it on the open Reveal at once.
+function aboutSection() {
+  const box = document.createElement('fieldset');
+  box.className = 'tune-about';
+  box.innerHTML = '<legend>About</legend><small>Colours and layout, live on the open About. Kept in this browser only.</small><div class="tune-presets"></div>';
+  const changed = () => { saveAbout(); reveal.restyle(); };
+
+  const pickers = {};
+  for (const [k, label] of COLOURS) {
+    const row = document.createElement('label');
+    row.className = 'tune-colour';
+    row.innerHTML = '<span></span><input type="color">';
+    row.querySelector('span').textContent = label;
+    const input = pickers[k] = row.querySelector('input');
+    input.value = ABOUT[k];
+    input.addEventListener('input', () => { ABOUT[k] = input.value; changed(); });
+    box.append(row);
+  }
+  const presets = box.querySelector('.tune-presets');
+  for (const [name, ...colours] of PRESETS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    b.style.setProperty('--a', colours[0]);
+    b.style.setProperty('--b', colours[1]);
+    b.addEventListener('click', () => {
+      COLOURS.forEach(([k], i) => { ABOUT[k] = pickers[k].value = colours[i]; });
+      changed();
+    });
+    presets.append(b);
+  }
+
+  for (const [k, label] of LAYOUTS) {
+    const row = document.createElement('label');
+    row.innerHTML = '<span></span><select></select>';
+    row.querySelector('span').textContent = label;
+    const select = row.querySelector('select');
+    for (const [value, text] of LOOK_OPTIONS[k]) select.append(new Option(text, value));
+    select.value = ABOUT.look[k];
+    select.addEventListener('change', () => { ABOUT.look[k] = select.value; changed(); });
+    box.append(row);
+  }
+
+  const tilt = document.createElement('label');
+  tilt.innerHTML = '<span>Photo tilt</span><output></output><input type="range" min="0" max="3" step="0.25"><small>How much the photos (and notes) lean: 1 = normal, 0 = straight.</small>';
+  const range = tilt.querySelector('input'), out = tilt.querySelector('output');
+  range.setAttribute('aria-label', 'Photo tilt');
+  range.value = out.textContent = ABOUT.look.tilt;
+  range.addEventListener('input', () => { ABOUT.look.tilt = Number(range.value); out.textContent = range.value; changed(); });
+  box.append(tilt);
+  return box;
+}
+
 /** Build the panel. */
 export function start() {
   const css = document.createElement('link');
@@ -71,6 +156,7 @@ export function start() {
     });
     body.append(row);
   }
+  body.append(aboutSection());
 
   panel.addEventListener('click', (e) => {
     const button = e.target.closest('[data-act]');
@@ -78,7 +164,7 @@ export function start() {
     const act = button.dataset.act;
     if (act === 'replay') replay();
     if (act === 'save') save(button);
-    if (act === 'reset') { write(SAVED, null); location.reload(); }
+    if (act === 'reset') { write(SAVED, null); write(SAVED_ABOUT, null); location.reload(); }
   });
   document.body.append(panel);
 
@@ -93,7 +179,7 @@ export function start() {
   });
 }
 
-// Play the open Reveal again from the start; at rest, open Norte (as a visitor would)
+// Play the open Reveal (Norte or About) again from the start; at rest, open Norte (as a visitor would)
 function replay() {
   if (reveal.replay()) return;
   if (reveal.getPhase() === 'rest') document.querySelector('.sr-nav a[data-dest]')?.click();

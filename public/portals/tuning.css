@@ -17,3 +17,11 @@
 .tune-actions { display: flex; gap: 0.4rem; padding: 0.7rem 0.8rem 0.8rem; }
 .tune-actions button { font: inherit; flex: 1; padding: 0.45rem 0.3rem; border: 0; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
 .tune-actions button[data-act="replay"] { background: var(--yellow); }
+.tune-about { margin: 0.3rem 0 0; padding: 0.5rem 0 0; border: 0; border-top: 1px solid #6b6b4a; display: grid; gap: 0.55rem; }
+.tune-about legend { padding: 0; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.tune-about > small { color: #b9b9a8; font-size: 0.7rem; }
+.tune-presets { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.tune-presets button { font: inherit; font-size: 0.7rem; padding: 0.3rem 0.5rem; border: 0; border-radius: 999px; cursor: pointer; color: #fff; background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%); text-shadow: 0 1px 2px #000; }
+.tune .tune-colour { grid-template-columns: 1fr auto; align-items: center; }
+.tune .tune-colour input { grid-column: auto; width: 3rem; height: 1.6rem; padding: 0; border: 0; background: none; }
+.tune select { grid-column: 1 / -1; font: inherit; padding: 0.25rem; border-radius: 6px; }
