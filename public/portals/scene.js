@@ -80,17 +80,23 @@ function buildStudio(THREE, renderer, color) {
  *     spins), and its word, card (or spread) and lever become solid once it has
  *   atEnd: skip the intro (direct #norte links, Back from the Destination)
  *   onFirstFrame: called once the scene covers the title (time to hide it)
+ *   onHandoff(open): a book Hero (About) lies open and flat (true): the HTML spread
+ *     shows in its place and the 3D book hides; false: closing, the 3D book is back (ADR 0003)
  * Returns { canvas, launchMs, finish(), launch(), land(), close() -> Promise, destroy() },
  * or null without WebGL.
  *
  * Resizing the window (or rotating a phone) re-lays everything out to the new
  * screen. While the tab is hidden the scene and its physics are paused.
  */
-export function createScene(libs, { color, letters, heroIndex, tokens: tokenList, hero: heroModule, heroColor, heroSpins = true, stage, P, mode, atEnd, onFirstFrame }) {
+export function createScene(libs, { color, letters, heroIndex, tokens: tokenList, hero: heroModule, heroColor, heroSpins = true, stage, P, mode, atEnd, onFirstFrame, onHandoff }) {
   const { THREE, Matter } = libs;
   const { createHero, letterBounds, BOX: HERO_BOX, TILT: HERO_TILT, ARROW_DIR } = heroModule;
-  // Where the Hero lands: the Hero slot, or a book's spread slot (About)
-  const heroSlot = stage.querySelector('.reveal-spread') ?? stage.querySelector('.reveal-hero');
+  // How it lands (a book: spins in, ends facing the visitor), else it lands turned
+  const landing = heroModule.LANDING ?? null;
+  // Where the Hero lands: the Hero slot, or a book's spread slot (About). A book
+  // hands off to the HTML spread once open (ADR 0003).
+  const spreadSlot = stage.querySelector('.reveal-spread');
+  const heroSlot = spreadSlot ?? stage.querySelector('.reveal-hero');
   let W = innerWidth, H = innerHeight;
   const S = Math.max(54, Math.min(112, Math.min(W, H) * 0.14)); // Token size, px
   const tl = timeline(P, tokenList.length);
@@ -297,18 +303,51 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   const studio = buildStudio(THREE, renderer, color);
   scene.environment = studio.texture;
   let heroLetter = letterTexture(heroSpan);
-  // In the letter's spot, the Hero's N covers the letter's ink: same height, same left edge
-  const fit = letterBounds();
+  const hero3d = createHero(THREE, { color: heroColor });
+  // In the letter's spot, the Hero's N (or the closed book) covers the letter's ink:
+  // same height, same left edge
   const heroStartFor = (l) => {
+    const fit = (hero3d.letterBounds ?? letterBounds)();
     const top = l.y - l.h / 2 + l.ink.top, bottom = l.y - l.h / 2 + l.ink.bottom, left = l.x - l.w / 2 + l.ink.left;
     const k = (bottom - top) / (fit.bottom - fit.top), size = HERO_BOX.size * k;
     return { x: left + (HERO_BOX.cx - fit.left) * k, y: top + (HERO_BOX.cy - fit.top) * k, size, rz: 0 };
   };
-  const heroEndNow = () => { const slot = heroSlot.getBoundingClientRect(); return { ...centre(slot), size: Math.min(slot.width, slot.height), rz: 0 }; };
-  let heroStart = heroStartFor(heroLetter), heroEnd = heroEndNow();
+  // Where it lands: the middle of its slot (as laid out, without the spread's float).
+  // A book is shaped like its slot, so open it fills it exactly.
+  const heroEndNow = () => {
+    const b = spreadSlot ? spreadBox() : layoutBox(heroSlot);
+    const size = hero3d.fit ? hero3d.fit({ width: b.w, height: b.h, upward: notepad(), look: bookLook(), dpr: renderer.getPixelRatio() }) : Math.min(b.w, b.h);
+    return { x: b.x + b.w / 2, y: b.y + b.h / 2, size, rz: 0 };
+  };
+  // The spread exactly (to the fraction of a pixel, without its float), snapped to
+  // whole device pixels the way Chrome draws its edges
+  function spreadBox() {
+    const r = spreadSlot.getBoundingClientRect();
+    const [tx = 0, ty = 0] = (getComputedStyle(spreadSlot).translate.match(/-?[\d.]+/g) ?? []).map(Number);
+    const snap = (v) => Math.round(v * devicePixelRatio) / devicePixelRatio;
+    const x = snap(r.left - tx), y = snap(r.top - ty);
+    return { x, y, w: snap(r.right - tx) - x, h: snap(r.bottom - ty) - y };
+  }
+  // Phones: the spread's two pages are stacked (a notepad), so the book opens upward
+  const notepad = () => {
+    const [a, b] = heroSlot.querySelectorAll('.spread.is-current .book-page');
+    return !!b && b.offsetTop > a.offsetTop;
+  };
+  // The HTML spread's look, so the open 3D pages match it exactly
+  function bookLook() {
+    const cs = getComputedStyle(heroSlot), fold = getComputedStyle(heroSlot.querySelector('.spreads'), '::after');
+    const side = notepad() ? 'Top' : 'Left'; // the fold's line, or the spine's
+    const [shadowColor, sx, sy] = cs.boxShadow.match(/^(rgba?\([^)]*\)|#\w+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px/)?.slice(1) ?? ['#1d1a10', 0, 0];
+    return {
+      paper: cs.backgroundColor, border: parseFloat(cs.borderTopWidth), borderColor: cs.borderTopColor,
+      radius: parseFloat(cs.borderTopLeftRadius), font: cs.fontFamily,
+      shadow: { color: shadowColor, x: +sx, y: +sy },
+      fold: { width: parseFloat(fold[`border${side}Width`]), style: fold[`border${side}Style`], color: fold[`border${side}Color`] },
+    };
+  }
+  let heroEnd = heroEndNow(), heroStart = heroStartFor(heroLetter);
   // spin: its turn around its upright axis once it has landed (radians, keeps growing)
   const hero = { pose: { ...heroStart, ry: 0, s: 1, back: false, turn: HERO_TURN_START }, grow: 0, spin: 0 };
-  const hero3d = createHero(THREE, { color: heroColor });
   const heroObj = hero3d.object, heroTilt = new THREE.Group();
   heroObj.rotation.set(0, HERO_TILT.y, 0, 'YXZ'); // posed every frame (poseHero)
   heroTilt.add(heroObj);
@@ -365,9 +404,17 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     heroObj.rotation.x = P.heroTilt * DEG * turn; // leaning back (tuning value, read live)
     heroObj.rotation.y = HERO_TILT.y * turn + spin; // around the upright axis (outermost)
   }
+  // The handoff (ADR 0003): a book lying open and flat hides, and the HTML spread
+  // shows in exactly its place; closing, it comes back
+  let handed = false;
+  function setHanded(on) {
+    if (on === handed) return;
+    handed = on;
+    onHandoff?.(on);
+  }
   function showHero(now) {
     const p = hero.pose;
-    heroTilt.visible = p.back;
+    heroTilt.visible = p.back && !handed;
     heroLetterMesh.visible = !p.back;
     if (p.back) {
       hero3d.setGrow(hero.grow);
@@ -435,10 +482,13 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     Object.assign(hero.pose, {
       x: lerp(heroStart.x, heroEnd.x, p), y: lerp(heroStart.y, heroEnd.y, p),
       size: lerp(heroStart.size, heroEnd.size * big, p), rz: tilt * DEG,
-      turn: lerp(HERO_TURN_START, 1, p),
+      turn: lerp(HERO_TURN_START, landing?.faceFront ? 0 : 1, p),
     });
-    // On landing, its tail grows up into the rising arrow
+    // A book spins in (whole turns round its upright axis) on its way
+    if (landing?.spinIn) hero.spin = 2 * Math.PI * landing.spinIn * p;
+    // On landing, its tail grows up into the rising arrow (a book opens)
     hero.grow = easeInOut(clamp01((t - (tl.arriveAt - 150)) / HERO_GROW_MS));
+    if (spreadSlot) setHanded(hero.grow >= 1);
 
     if (!exploded && t >= tl.explodeAt) explode();
     if (!solid && t >= tl.arriveAt) makeSolid();
@@ -474,7 +524,9 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     // The Hero: the tail shrinks back, it flies home, then flips back into the N
     const h = closeFrom.hero, m = easeInOut(clamp01((t - 300) / 600));
     hero.grow = h.grow * (1 - easeInOut(clamp01(t / 300)));
-    hero.spin = h.spin * (1 - easeInOut(clamp01(t / 500))); // unwinds to face front
+    hero.spin = landing?.spinIn
+      ? lerp(h.spin, 0, m) - 2 * Math.PI * landing.spinIn * m // a book spins back home: its entrance backwards
+      : h.spin * (1 - easeInOut(clamp01(t / 500))); // unwinds to face front
     hero.pose = { x: lerp(h.x, heroStart.x, m), y: lerp(h.y, heroStart.y, m), size: lerp(h.size, heroStart.size, m), rz: lerp(h.rz, 0, m), s: 1, turn: lerp(h.turn, HERO_TURN_START, m) };
     if (h.back) {
       const u = t - 900;
@@ -504,8 +556,8 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     drop(heroLetter.tex);
     heroLetter = letterTexture(heroSpan);
     heroLetterMesh.material.map = heroLetter.tex;
+    heroEnd = heroEndNow(); // (refits a book to its slot first)
     heroStart = heroStartFor(heroLetter);
-    heroEnd = heroEndNow();
     if (solid && !closing) makeSolid();
   }
   let resized = false;
@@ -572,6 +624,13 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
       // Closed mid-launch: the Hero comes home from where it is, not from its spot
       const p = hero.pose, l = launchOffset(performance.now());
       launchAt = 0;
+      // A book handed off: it reappears open exactly where the HTML spread is now
+      // (mid-float), and the spread hides
+      if (handed) {
+        const r = centre(spreadSlot.getBoundingClientRect());
+        l.dx += r.x - p.x; l.dy += r.y - p.y;
+      }
+      setHanded(false);
       closeFrom = {
         tokens: tokens.map((tk) => ({ ...tk.pose, rz: normAngle(tk.pose.rz), k: tk.k, turn: tk.solid ? { x: normAngle(tk.solid.turn.x), y: normAngle(tk.solid.turn.y) } : null })),
         hero: { ...p, x: p.x + l.dx, y: p.y + l.dy, size: p.size * l.s, grow: hero.grow, spin: normAngle(spinNow(performance.now())) },

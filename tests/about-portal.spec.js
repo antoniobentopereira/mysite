@@ -139,6 +139,45 @@ test.describe('opening the About Reveal', () => {
   });
 });
 
+test.describe('the 3D book hands off to the HTML spread (ADR 0003)', () => {
+  const floats = (page) => spread(page).evaluate((s) => s.getAnimations().some((a) => a.animationName === 'book-float'));
+
+  test('the HTML spread stays hidden while the 3D book flies in and opens, then takes over and floats', async ({ page }) => {
+    await page.goto('./');
+    await portalA(page).click();
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'intro');
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(spread(page)).toBeHidden(); // the 3D book is what shows
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
+    await expect(spread(page)).toBeVisible();
+    expect(await floats(page)).toBe(true);
+  });
+
+  test('closing hides the HTML spread at once: the 3D book closes and flies back', async ({ page }) => {
+    await openAbout(page);
+    await expect(spread(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'closing');
+    await expect(spread(page)).toBeHidden();
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+  });
+
+  test('resizing while open keeps the spread centred under ABOUT and on screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await openAbout(page);
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1000, height: 700 }]) {
+      await page.setViewportSize(viewport);
+      await expect(spread(page)).toBeVisible();
+      await expect.poll(async () => {
+        const b = await spread(page).boundingBox();
+        return Math.abs(b.x + b.width / 2 - viewport.width / 2) <= 10 && b.y + b.height <= viewport.height;
+      }).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+  });
+});
+
 test.describe('closing the About Reveal', () => {
   const ways = {
     '✕': (page) => page.getByRole('button', { name: 'Close' }).click(),
@@ -228,7 +267,8 @@ test.describe('the ribbon (Enter control)', () => {
     await page.goto('./');
     await portalA(page).click();
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'intro');
-    await ribbon(page).click({ force: true }); // still fading in
+    // Where the ribbon will be: it is still hidden (the 3D book hasn't handed off yet)
+    await page.locator('.ribbon').click({ force: true });
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
     await page.waitForTimeout(500);
     expect(opened).toBe(false);

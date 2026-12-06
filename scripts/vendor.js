@@ -21,6 +21,8 @@ const THREE_PARTS = [
   'CylinderGeometry', 'TorusGeometry',
   // The rocket's smooth body: a profile turned round its axis
   'LatheGeometry',
+  // The About book: its open pages drawn at their size on screen, crisp (no mipmaps)
+  'LinearFilter',
 ];
 
 await mkdir(OUT, { recursive: true });

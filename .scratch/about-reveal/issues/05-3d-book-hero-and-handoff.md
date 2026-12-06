@@ -4,16 +4,16 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Book Hero module built in code, red, ABOUT on the cover, fits its box
-- [ ] Spins in, flies to the spread slot, opens (wide: sideways; phones: upward); no spin once landed
-- [ ] Handoff to the HTML spread at the same size and position; reverse on close
-- [ ] Gentle float on the open spread; none for reduced motion
-- [ ] Spread and word are physics solids; Tokens can't pass behind the book
-- [ ] Resize while open keeps the book and the HTML spread lined up
-- [ ] Any new Three.js parts added to the trimmed build and re-vendored
-- [ ] Existing tests pass; no console errors
+- [x] Book Hero module built in code, red, ABOUT on the cover, fits its box
+- [x] Spins in, flies to the spread slot, opens (wide: sideways; phones: upward); no spin once landed
+- [x] Handoff to the HTML spread at the same size and position; reverse on close
+- [x] Gentle float on the open spread; none for reduced motion
+- [x] Spread and word are physics solids; Tokens can't pass behind the book
+- [x] Resize while open keeps the book and the HTML spread lined up
+- [x] Any new Three.js parts added to the trimmed build and re-vendored
+- [x] Existing tests pass; no console errors
 
 ## Manual checks (Antonio)
 

@@ -141,6 +141,8 @@ function createSceneFor(libs, dest, letters) {
       root.classList.add('reveal-live'); // the scene now draws the title: hide the HTML one
       stage?.classList.remove('has-backdrop');
     },
+    // A book: the HTML spread takes over from the open 3D book, or (closing) hands back
+    onHandoff: (open) => stage?.classList.toggle('is-handed', open),
   });
 }
 
