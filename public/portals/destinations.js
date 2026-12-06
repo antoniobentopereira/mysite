@@ -101,13 +101,17 @@ export const DESTINATIONS = {
         { src: art('tokens/about/photo-3.webp'), alt: 'Spearfishing day: the catch, the sea off Rio, Antonio in a red wetsuit holding a fish, and a speargun on the boat.', caption: 'Hunting my lunch.' },
         { src: art('tokens/about/photo-4.webp'), alt: 'A Brazilian flag on a bamboo pole on an empty white-sand beach under a deep blue sky.', caption: 'The most beautiful place on earth, São Conrado.' },
       ],
-      // Five one-line cool facts
+      // Five cool facts. A fact can link one of its words: { text, link: { word, href } }
+      // (opens in a new tab).
       facts: [
-        'Placeholder: cool fact one.',
-        'Placeholder: cool fact two.',
-        'Placeholder: cool fact three.',
-        'Placeholder: cool fact four.',
-        'Placeholder: cool fact five.',
+        'When I was 12 I won some tennis federation tournaments in Rio, but now my backhand is nonexistent.',
+        'I got my logic-driven thinking from my sudoku sessions with my father at age 5.',
+        {
+          text: 'One of my proudest works is my MPB playlist "A Nata do Nato" on Spotify. I want to start a cult around it.',
+          link: { word: 'Spotify', href: 'https://open.spotify.com/playlist/4fR910m1L2gzxhmt4of5h8' },
+        },
+        "Never saw Flamengo lose at Maracanã when wearing my lucky shirt. Unfortunately I couldn't find it in time when getting ready to go to the Libertadores 2026 semifinal :(",
+        "I'm a bit afraid of getting near the edge of high places. I keep thinking my centre of gravity is much higher than average, and railings are not designed for tall people like me.",
       ],
     },
     // Enter control: the bookmark ribbon. It opens the URL in a new tab and the

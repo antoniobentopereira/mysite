@@ -282,6 +282,17 @@ test.describe('spreads and page turning', () => {
   const prev = (page) => dialog(page).getByRole('button', { name: 'Previous page' });
   const dot = (page, name) => dialog(page).getByRole('button', { name, exact: true });
 
+  test('the Spotify playlist in the third cool fact is a link, opening in a new tab', async ({ page }) => {
+    await openAbout(page);
+    await dot(page, 'Cool facts').click();
+    const link = dialog(page).locator('.facts li').nth(2).getByRole('link', { name: 'Spotify' });
+    await expect(link).toHaveAttribute('href', 'https://open.spotify.com/playlist/4fR910m1L2gzxhmt4of5h8');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener/);
+    await expect(link).toHaveCSS('color', 'rgb(15, 111, 158)'); // the site's blue
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  });
+
   test('starts on Hi; › and ‹ move through Photos and Cool facts, without wrapping', async ({ page }) => {
     await openAbout(page);
     await spreadIs(page, 'hi');

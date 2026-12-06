@@ -23,8 +23,10 @@ Fill in the blanks. This repo is public, so everything here will be public, just
 
 ## Spread 3: Cool facts (5, one line each)
 
-1. 
-2. 
-3. 
-4. 
-5. 
+1. When I was 12 I won some tennis federation tournaments in Rio, but now my backhand is inexistent.
+2. I got my logic-driven thinking from my sudoku sessions with my father at age 5
+3. One of my proudest works is my MPB playlist "A Nata do Nato" on spotify. I want to start a cult around it. 
+
+Put the link on the work spotify, highlight it and make it blue and underlined so users can see its a link. <https://open.spotify.com/playlist/4fR910m1L2gzxhmt4of5h8?si=58bbd000fbba4a30>
+4. Never saw Flamengo lose at Maracanâ when wearing my lucky shirt. Unfortunatly I couldn't find it in time when getting ready to go to Libertadores 2026 semifinal :( .
+5. Im a bit afraid of gettin near the edge of high places. I keep thinking my center of gravity is much heigher than average and railing are not designed for tall people like me.

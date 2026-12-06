@@ -40,7 +40,15 @@ const make = (tag, props = {}, ...kids) => {
   return el;
 };
 const page = (side, ...kids) => make('div', { className: `book-page page-${side}` }, ...kids);
-const factList = (facts, start) => make('ol', { className: 'facts', start }, ...facts.map((f) => make('li', { textContent: f })));
+// A fact is a string, or { text, link: { word, href } }: that word links out (new tab)
+function fact(f) {
+  if (typeof f === 'string') return make('li', { textContent: f });
+  const at = f.text.indexOf(f.link.word);
+  if (at < 0) return make('li', { textContent: f.text });
+  const a = make('a', { href: f.link.href, target: '_blank', rel: 'noopener', textContent: f.link.word });
+  return make('li', {}, f.text.slice(0, at), a, f.text.slice(at + f.link.word.length));
+}
+const factList = (facts, start) => make('ol', { className: 'facts', start }, ...facts.map(fact));
 
 /** The two pages of each spread, from the Destination's spread content and the Hi layout. */
 function pagesFor(content, hiLayout) {
