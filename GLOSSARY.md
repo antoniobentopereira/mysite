@@ -13,19 +13,27 @@ A letter of the homepage title that leads to a Destination.
 _Avoid_: Active letter, link letter
 
 **Destination**:
-The page or experiment a Portal letter leads to (e.g. About, Norte). For now, About's Destination is Antonio's LinkedIn profile, opened in a new tab; the About Reveal itself is the About.
+The page or experiment a Portal letter leads to (e.g. About, Norte, Bash). For now, About's Destination is Antonio's LinkedIn profile, opened in a new tab; the About Reveal itself is the About.
 _Avoid_: Target, project page
 
 **Reveal**:
 The full-screen moment after a Portal letter is chosen, where that letter becomes the hero and a preview card offers the way into the Destination.
 _Avoid_: Portal page, takeover, modal
 
+**The Case**:
+The T's Reveal: the moment before entering Bash, styled after the job-application step where Antonio received the case. Its Destination is Bash.
+_Avoid_: Bash Reveal, case study page
+
+**Bash**:
+Antonio's answer to the case: an imagined 2035 company where AI agents and people build real events. The Destination behind the T.
+_Avoid_: The case, Norte case study
+
 **Hero**:
-The chosen Portal letter in its transformed form during a Reveal (e.g. the book for About, the rising arrow for Norte).
+The chosen Portal letter in its transformed form during a Reveal (e.g. the book for About, the rising arrow for Norte, the words "The case." for The Case).
 _Avoid_: Main object, anchor
 
 **Enter control**:
-The playful control inside a Reveal that takes the visitor into the Destination (e.g. the ribbon for About, the lever for Norte).
+The playful control inside a Reveal that takes the visitor into the Destination (e.g. the ribbon for About, the lever for Norte, the progress bar for The Case).
 _Avoid_: CTA, enter button
 
 **Gravity mode**:
