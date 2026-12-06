@@ -27,6 +27,9 @@ export const TILT = { y: -0.35 };
 /** It spins in (whole turns during its flight) and lands facing the visitor; it never spins once landed. */
 export const LANDING = { faceFront: true, spinIn: 1 };
 
+/** How long the book takes to open once it lands (ms); the scene's default is quicker. */
+export const GROW_MS = 1000;
+
 /** Unused by the book (its Enter control does not launch it); kept for the contract. */
 export const ARROW_DIR = { x: 0, y: -1 };
 

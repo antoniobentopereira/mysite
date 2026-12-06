@@ -9,7 +9,7 @@ import { timeline, CLOSE_MS } from './choreography.js';
 import { createWorld } from './physics.js';
 
 const FOV = 30; // degrees; small, so flips and tilts get a gentle perspective
-const HERO_GROW_MS = 650; // the Hero's tail growing into the rising arrow
+const HERO_GROW_MS = 650; // the Hero's tail growing into the rising arrow (a Hero can set its own GROW_MS)
 const HERO_TURN_START = 0.5; // in the letter's spot the Hero is turned half its own tilt
 const LAUNCH_MS = 650; // the launch: the Hero shoots off-screen along its arrow
 const DEG = Math.PI / 180;
@@ -487,7 +487,7 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     // A book spins in (whole turns round its upright axis) on its way
     if (landing?.spinIn) hero.spin = 2 * Math.PI * landing.spinIn * p;
     // On landing, its tail grows up into the rising arrow (a book opens)
-    hero.grow = easeInOut(clamp01((t - (tl.arriveAt - 150)) / HERO_GROW_MS));
+    hero.grow = easeInOut(clamp01((t - (tl.arriveAt - 150)) / (heroModule.GROW_MS ?? HERO_GROW_MS)));
     if (spreadSlot) setHanded(hero.grow >= 1);
 
     if (!exploded && t >= tl.explodeAt) explode();
