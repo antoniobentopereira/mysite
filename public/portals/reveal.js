@@ -17,6 +17,7 @@
 //           when the 3D one can't run (libraries didn't load, no WebGL).
 import { destinationFor } from './destinations.js';
 import { buildLever, wireLever } from './lever.js';
+import { buildRibbon, wireRibbon } from './ribbon.js';
 import { TIMINGS, timeline, CLOSE_MS } from './choreography.js';
 import { loadLibs } from './libs.js';
 import { buildBook } from './book.js';
@@ -38,7 +39,7 @@ let scene = null; // the 3D scene, once it is running
 let fallback = false; // using the simple Reveal
 let timers = [];
 let closing = null; // promise while closing
-let lever = null; // the open Reveal's Enter control
+let enterControl = null; // the open Reveal's Enter control (the lever, or a book's ribbon)
 let book = null; // a book Destination's open pages (book.js)
 let onClose = () => {}; // the open Reveal's close-button handler (kept for replay)
 
@@ -181,22 +182,32 @@ function leave() {
 /** Fire the Enter control: launch, then go to the Destination. */
 function launch() {
   if (phase === 'leaving') return; // already launching (a second press, key repeat)
-  if (phase !== 'open') { lever?.reset(); return; }
+  if (phase !== 'open') { enterControl?.reset(); return; }
   const { url, enter } = destinationFor(current);
   // "New tab" launch (About): open the Destination next to this page and stay
   // open. Called straight from the press, so popup blockers allow it.
-  if (enter.newTab) { window.open(url, '_blank', 'noopener'); return; }
+  if (enter.newTab) { window.open(url, '_blank', 'noopener'); flutter(); return; } // flutter: only a book has one
   leave();
   // 3D: the Hero shoots off-screen along its arrow first
   scene?.launch();
   later(() => location.assign(url), scene ? scene.launchMs : LAUNCH_MS);
 }
 
+// A book Destination's book gives a small flutter (its ribbon fired). Not for reduced motion.
+function flutter() {
+  const spread = stage?.querySelector('.reveal-spread');
+  if (!spread || reduced.matches) return;
+  spread.classList.remove('is-fluttering');
+  spread.offsetWidth; // restart it if it is still playing
+  spread.classList.add('is-fluttering');
+  spread.addEventListener('animationend', () => spread.classList.remove('is-fluttering'), { once: true });
+}
+
 /** The page came back from the Destination (browser Back): show the Reveal again, no intro. */
 export function resume() {
   if (phase !== 'leaving') return;
   clearTimers(); // restored mid-launch: don't leave again
-  lever?.reset();
+  enterControl?.reset();
   scene?.land();
   phase = 'open';
   publish();
@@ -230,7 +241,7 @@ function teardown() {
   root.classList.remove('reveal-live');
   stage.remove();
   stage = null;
-  lever = null;
+  enterControl = null;
   book = null;
   document.removeEventListener('keydown', onBookKey);
   current = null;
@@ -281,17 +292,13 @@ function buildStage(name, dest, onRequestClose) {
   if (dest.enter?.kind === 'lever') {
     const control = buildLever(dest.enter.label);
     el.append(control);
-    lever = wireLever(control.querySelector('.lever'), launch);
+    enterControl = wireLever(control.querySelector('.lever'), launch);
   }
-  // The ribbon hangs from the bottom of the book (tap, Enter or Space fire it)
+  // The ribbon hangs from the bottom of the book (pull it down, tap, Enter or Space)
   if (dest.enter?.kind === 'ribbon') {
-    const ribbon = document.createElement('button');
-    ribbon.className = 'ribbon';
-    ribbon.type = 'button';
-    ribbon.setAttribute('aria-label', dest.enter.label);
-    ribbon.innerHTML = '<span class="ribbon-tail" aria-hidden="true"></span>';
-    ribbon.addEventListener('click', launch);
-    el.querySelector('.reveal-spread').append(ribbon);
+    const { button, hint } = buildRibbon(dest.enter.label);
+    el.querySelector('.reveal-spread').append(button, hint);
+    enterControl = wireRibbon(button, launch);
   }
   // The word spells out letter by letter (in the 3D Reveal)
   const word = el.querySelector('.reveal-word');

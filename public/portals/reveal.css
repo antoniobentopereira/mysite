@@ -330,27 +330,63 @@
 .facts li::marker { font-weight: 800; color: var(--reveal-accent); }
 
 /* The ribbon: a bookmark ribbon sewn into the book, hanging below it. The button
-   itself is see-through (so its focus ring isn't clipped); its tail is the ribbon. */
+   itself is see-through (so its focus ring isn't clipped); its tail is the ribbon.
+   Pulled down (ribbon.js sets --pull), the tail slides further out of the book;
+   let go, it springs back up. */
+.reveal-spread { --ribbon-right: 22%; }
 .ribbon {
   position: absolute;
   top: 100%;
-  right: 22%;
+  right: var(--ribbon-right);
   width: 30px;
   height: 4rem;
   margin-top: 3px; /* below the book's border */
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none; /* pulling the ribbon must not scroll the page */
   -webkit-tap-highlight-color: transparent;
 }
+.ribbon.dragging { cursor: grabbing; }
 .ribbon-tail {
   position: absolute;
-  inset: 0;
-  background: var(--reveal-accent);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); /* the forked end */
+  inset: 0 0 calc(-1 * var(--pull, 0px)) 0;
+  /* a woven ribbon: a fine sheen down its length, a darker fold at the top where it leaves the book */
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--k) 35%, transparent), transparent 10px),
+    linear-gradient(to right, transparent 0 3px, color-mix(in srgb, #fff 22%, transparent) 3px 5px, transparent 5px calc(100% - 5px), color-mix(in srgb, var(--k) 18%, transparent) calc(100% - 5px)),
+    var(--reveal-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 13px), 0 100%); /* the forked end */
+  transition: bottom 0.5s cubic-bezier(0.34, 1.8, 0.64, 1); /* springs back with a little bounce */
 }
+.ribbon.dragging .ribbon-tail { transition: none; }
 .ribbon:focus-visible { outline: 4px solid var(--reveal-shade); outline-offset: 4px; }
+/* "pull the ribbon ↓", just right of the ribbon */
+.ribbon-hint {
+  position: absolute;
+  top: 100%;
+  left: calc(100% - var(--ribbon-right) + 10px);
+  right: 0;
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--k);
+  pointer-events: none;
+}
+/* The book gives a small flutter when the ribbon fires */
+.reveal-spread.is-fluttering { animation: book-flutter 0.5s ease-out; }
+@keyframes book-flutter {
+  20% { rotate: -1.2deg; translate: 0 -3px; }
+  45% { rotate: 0.9deg; }
+  70% { rotate: -0.4deg; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-tail { transition: none; }
+  .reveal-spread.is-fluttering { animation: none; }
+}
 
 @media (min-width: 761px) {
   .reveal.is-book .reveal-word { font-size: min(9vw, 14dvh); }

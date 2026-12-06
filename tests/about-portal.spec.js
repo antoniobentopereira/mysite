@@ -176,6 +176,52 @@ test.describe('the ribbon (Enter control)', () => {
     });
   }
 
+  // Press the middle of the ribbon, pull it down by dy pixels, let go
+  const pull = async (page, dy) => {
+    const r = await ribbon(page).boundingBox();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2 + dy, { steps: 8 });
+    await page.mouse.up();
+  };
+  const flutters = (page) => spread(page).evaluate((s) => s.getAnimations().some((a) => a.animationName === 'book-flutter'));
+
+  test('pulling it down far enough opens LinkedIn; the book flutters and the ribbon springs back', async ({ page, context }) => {
+    await openAbout(page);
+    const before = await ribbon(page).boundingBox();
+    const newTab = context.waitForEvent('page');
+    await pull(page, 90);
+    await expect(await newTab).toHaveURL(LINKEDIN);
+    expect(await flutters(page)).toBe(true);
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
+    await expect.poll(async () => (await page.locator('.ribbon-tail').boundingBox()).height).toBeCloseTo(before.height, 0);
+  });
+
+  test('a short pull springs back without firing', async ({ page, context }) => {
+    let opened = false;
+    context.on('page', () => { opened = true; });
+    await openAbout(page);
+    await pull(page, 20);
+    await page.waitForTimeout(500);
+    expect(opened).toBe(false);
+    expect(await flutters(page)).toBe(false);
+  });
+
+  test('a hint says to pull it', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await openAbout(page);
+      const hint = page.getByText('pull the ribbon ↓');
+      await expect(hint).toBeVisible();
+      const h = await hint.boundingBox();
+      expect(h.x).toBeGreaterThanOrEqual(0);
+      expect(h.x + h.width).toBeLessThanOrEqual(viewport.width);
+      expect(h.y + h.height).toBeLessThanOrEqual(viewport.height);
+      await page.keyboard.press('Escape');
+      await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+    }
+  });
+
   test('a tap on the ribbon during the intro only skips the intro', async ({ page, context }) => {
     let opened = false;
     context.on('page', () => { opened = true; });
@@ -347,6 +393,7 @@ test.describe('reduced motion', () => {
     await ribbon(page).click();
     await expect(await newTab).toHaveURL(LINKEDIN);
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
+    expect(await page.locator('.reveal-spread').evaluate((s) => s.getAnimations().length)).toBe(0); // no flutter
   });
 });
 
