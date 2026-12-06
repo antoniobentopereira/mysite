@@ -4,11 +4,11 @@
 
 **Blocked by:** 09
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Built in code, soft realistic look, recognisable as Hermeto
-- [ ] Head wobbles while playing and settles after (spring-like)
-- [ ] Fits its box and disposes cleanly (Token contract test)
+- [x] Built in code, soft realistic look, recognisable as Hermeto
+- [x] Head wobbles while playing and settles after (spring-like)
+- [x] Fits its box and disposes cleanly (Token contract test)
 
 ## Manual checks (Antonio)
 

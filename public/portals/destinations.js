@@ -69,7 +69,7 @@ export const DESTINATIONS = {
       { name: 'Flamengo crest', kind: 'sticker', src: art('tokens/about/flamengo-crest.svg') },
       { name: 'laptop', kind: 'sticker', src: art('tokens/about/laptop.svg') },
       { name: 'portal swirl', kind: 'sticker', src: art('tokens/about/portal-swirl.svg') },
-      { name: 'Hermeto bobblehead', kind: 'model', src: art('tokens/about/hermeto-bobblehead.svg'), song: { id: 'hermeto', src: art('tokens/about/hermeto.mp3') } },
+      { name: 'Hermeto bobblehead', kind: 'model', src: art('tokens/about/hermeto-bobblehead.js'), song: { id: 'hermeto', src: art('tokens/about/hermeto.mp3') } },
       { name: 'hang glider', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
       { name: 'bento box', kind: 'model', src: art('tokens/about/bento-box.js') },
     ],

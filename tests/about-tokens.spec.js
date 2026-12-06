@@ -22,25 +22,43 @@ test('each Token has its own art: no two share a file', () => {
   expect(new Set(files).size).toBe(files.length);
 });
 
-// Every sticker file: the flat Tokens, plus stand-ins for 3D Tokens whose code
-// isn't written yet.
-for (const { name, kind, src } of TOKENS.filter((t) => t.src.endsWith('.svg'))) {
+// Every flat sticker Token
+for (const { name, src } of TOKENS.filter((t) => t.src.endsWith('.svg'))) {
   test(`the ${name} sticker is light and in the shared sticker frame`, async () => {
     const svg = await read(fileName(src));
     expect(Buffer.byteLength(svg)).toBeLessThan(30 * 1024);
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 100 100"/);
     expect(svg).toMatch(/class="sticker-edge"/); // the white die-cut border every sticker has
-    // The flat Tokens are final art; only a 3D Token may still show a stand-in
-    if (kind === 'sticker') expect(svg).not.toMatch(/stand-in/i);
   });
 }
 
-// The 3D Tokens built in code so far: each its own module, following the
+// The 3D Tokens built in code: each its own module, following the
 // createToken contract (see tokens/norte/compass.js)
 const SOLID = TOKENS.filter((t) => t.kind === 'model' && t.src.endsWith('.js'));
 
-test('the 3D Tokens built in code include the basketball, tennis ball, beer, bento box and Djavan vinyl', () => {
-  expect(SOLID.map((t) => t.name)).toEqual(expect.arrayContaining(['basketball', 'tennis ball', 'beer', 'bento box', 'Djavan vinyl']));
+test('all six 3D Tokens are built in code: basketball, tennis ball, beer, bento box, Djavan vinyl, Hermeto bobblehead', () => {
+  expect(SOLID.map((t) => t.name).sort()).toEqual(['Djavan vinyl', 'Hermeto bobblehead', 'basketball', 'beer', 'bento box', 'tennis ball']);
+});
+
+test('every sticker is final art: no stand-ins left', async () => {
+  const { readdir } = await import('node:fs/promises');
+  for (const f of (await readdir(file('./'))).filter((f) => f.endsWith('.svg'))) {
+    expect(await read(f), f).not.toMatch(/stand-in/i);
+  }
+});
+
+test('while his song plays Hermeto’s head wobbles on its spring, and it settles after', async () => {
+  const THREE = await import('three');
+  const { createToken } = await import(file('hermeto-bobblehead.js').href);
+  const token = createToken(THREE);
+  const head = token.object.getObjectByName('head');
+  const tilt = () => Math.hypot(head.rotation.x, head.rotation.z);
+  const play = (ms, playing) => { let most = 0; for (let t = 0; t < ms; t += 16) { token.update(16, { target: null, turn: 0, playing }); most = Math.max(most, tilt()); } return most; };
+  expect(play(1000, false)).toBe(0); // silent: he stands still
+  expect(play(2000, true)).toBeGreaterThan(0.08); // dancing
+  play(4000, false);
+  expect(tilt()).toBeLessThan(0.005); // settled
+  token.dispose();
 });
 
 test('the Djavan covers are small WebP textures and the big originals are gone', async () => {
