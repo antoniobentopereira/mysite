@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (built; waiting for Antonio's manual checks)
+**Status:** done
 
 - [x] Glyph data is small and committed; the full font is not shipped to the scene
 - [x] The T flies from its spot and "he case." types in
@@ -16,9 +16,9 @@
 
 ## Manual checks (Antonio)
 
-- [ ] The letters look heavy and solid, clearly Bricolage
-- [ ] The flight and typing-in feel good
-- [ ] The tilt is gentle and the heading is always readable
+- [x] The letters look heavy and solid, clearly Bricolage
+- [x] The flight and typing-in feel good
+- [x] The tilt is gentle and the heading is always readable
 
 ## Notes (agent, 2026-12-06)
 
