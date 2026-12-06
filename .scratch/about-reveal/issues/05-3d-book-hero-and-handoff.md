@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-human (manual checks below)
+**Status:** done
 
 - [x] Book Hero module built in code, red, ABOUT on the cover, fits its box
 - [x] Spins in, flies to the spread slot, opens (wide: sideways; phones: upward); no spin once landed
@@ -17,7 +17,7 @@
 
 ## Manual checks (Antonio)
 
-- [ ] The book's flight and opening feel good
-- [ ] I can't see the switch from 3D to HTML
-- [ ] The close looks like the entrance played backwards
-- [ ] Tokens bump into the book nicely
+- [x] The book's flight and opening feel good
+- [x] I can't see the switch from 3D to HTML
+- [x] The close looks like the entrance played backwards
+- [x] Tokens bump into the book nicely

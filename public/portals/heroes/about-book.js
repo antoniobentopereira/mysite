@@ -28,7 +28,7 @@ export const TILT = { y: -0.35 };
 export const LANDING = { faceFront: true, spinIn: 1 };
 
 /** How long the book takes to open once it lands (ms); the scene's default is quicker. */
-export const GROW_MS = 1000;
+export const GROW_MS = 1250;
 
 /** Unused by the book (its Enter control does not launch it); kept for the contract. */
 export const ARROW_DIR = { x: 0, y: -1 };
