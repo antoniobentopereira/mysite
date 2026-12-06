@@ -315,7 +315,7 @@ function buildStage(name, dest, onRequestClose) {
     el.append(book.el);
     document.addEventListener('keydown', onBookKey);
   } else el.append(buildCard(dest.card));
-  // The Enter control is its own big object next to the card, not inside it
+  // The lever is its own big object next to the card, not inside it
   if (dest.enter?.kind === 'lever') {
     const control = buildLever(dest.enter.label);
     el.append(control);
@@ -327,9 +327,27 @@ function buildStage(name, dest, onRequestClose) {
     el.querySelector('.reveal-spread').append(button, hint);
     enterControl = wireRibbon(button, launch);
   }
+  // A plain button as the Enter control, inside the card (The Case's stand-in until its progress bar)
+  if (dest.enter?.kind === 'button') {
+    const button = document.createElement('button');
+    button.className = 'reveal-enter';
+    button.type = 'button';
+    button.textContent = dest.enter.label;
+    button.addEventListener('click', launch);
+    el.querySelector('.reveal-card').append(button);
+    enterControl = { reset() {} };
+  }
+  // A Destination whose Hero is its word (The Case) has a real heading instead:
+  // visually hidden while the 3D Hero shows it, plain text in the simple version
+  if (dest.heading) {
+    const h = document.createElement('h2');
+    h.className = 'reveal-heading';
+    h.textContent = dest.heading;
+    el.querySelector('.reveal-word').after(h);
+  }
   // The word spells out letter by letter (in the 3D Reveal)
   const word = el.querySelector('.reveal-word');
-  [...dest.word].forEach((c, j) => {
+  [...(dest.word ?? '')].forEach((c, j) => {
     const s = document.createElement('span');
     s.className = 'w';
     s.style.setProperty('--j', j);

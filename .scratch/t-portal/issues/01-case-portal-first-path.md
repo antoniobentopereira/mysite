@@ -4,16 +4,16 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (agent work done; manual checks left)
 
-- [ ] Case Destination block exists (letter index 2, id `case`, lime burst, 11 Token entries in letter order, card content, URL `bash/`)
-- [ ] Without JS, T is a link to `bash/`; a hidden "The Case: Bash" link sits in the screen-reader nav
-- [ ] T shows a focus ring when its link is focused, and its idle charge glows in the site yellow
-- [ ] Clicking T → `open`, destination `case`, hash `#case`; skip works; `/#case` opens directly; Esc, ✕ and Back close it
-- [ ] Opening The Case dismisses the shared hint line for good
-- [ ] The card is a hitbox: Tokens bump into it
-- [ ] Norte and About still work (existing tests pass)
-- [ ] The small Case portal test from the spec (5 checks), modelled on the Norte portal test
+- [x] Case Destination block exists (letter index 2, id `case`, lime burst, 11 Token entries in letter order, card content, URL `bash/`)
+- [x] Without JS, T is a link to `bash/`; a hidden "The Case: Bash" link sits in the screen-reader nav
+- [x] T shows a focus ring when its link is focused, and its idle charge glows in the site yellow
+- [x] Clicking T → `open`, destination `case`, hash `#case`; skip works; `/#case` opens directly; Esc, ✕ and Back close it
+- [x] Opening The Case dismisses the shared hint line for good
+- [x] The card is a hitbox: Tokens bump into it
+- [x] Norte and About still work (existing tests pass)
+- [x] The small Case portal test from the spec (5 checks), modelled on the Norte portal test
 
 ## Manual checks (Antonio)
 

@@ -119,6 +119,44 @@ export const DESTINATIONS = {
     enter: { kind: 'ribbon', newTab: true, label: "Antonio's LinkedIn (opens in a new tab)" },
     url: 'https://www.linkedin.com/in/antonio-bento-pereira/',
   },
+  case: {
+    letterIndex: 2, // the T of ANTONIO
+    // Styled after the job-application page where the case came from (lime, black,
+    // heavy headings), with none of that platform's branding
+    color: '#f4f54b', // lime burst and background
+    accent: '#0b0b0b', // black Hero
+    shade: '#0b0b0b',
+    title: 'The Case: Bash',
+    // No spelled-out word: the Hero is the word. The heading is also real text
+    // (visually hidden in the 3D Reveal, shown in the simple version).
+    heading: 'The case.',
+    // Tokens in title-letter order (A N O N I O B E N T O). Stand-ins for now:
+    // existing stickers, swapped for Bash's own art in later tickets.
+    tokens: [
+      { name: 'neon "bash" sign', kind: 'sticker', src: art('tokens/norte/lightbulb.svg') },
+      { name: 'agent robot', kind: 'model', src: art('tokens/about/laptop.svg') },
+      { name: 'voice note', kind: 'sticker', src: art('tokens/norte/term-sheet.svg') },
+      { name: 'disco ball', kind: 'model', src: art('tokens/about/portal-swirl.svg') },
+      { name: 'event ticket', kind: 'model', src: art('tokens/norte/rising-arrow.svg') },
+      { name: 'wedding cake', kind: 'model', src: art('tokens/norte/unicorn.svg') },
+      { name: 'venue floor plan', kind: 'sticker', src: art('tokens/norte/folded-map.svg') },
+      { name: 'Guardian headset', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
+      { name: 'wallet with padlock', kind: 'sticker', src: art('tokens/norte/founders-graph.svg') },
+      { name: 'Sugarloaf', kind: 'sticker', src: art('tokens/norte/sao-paulo-flag.svg') },
+      { name: 'tennis trophy', kind: 'sticker', src: art('tokens/about/speargun.svg') },
+    ],
+    // Hero: a plain solid T for now ("The case." in 3D letters comes later). Tilts, no spin.
+    hero: { src: art('heroes/case-t.js'), spin: false },
+    // The black "YOUR MOVE" card
+    card: {
+      kicker: 'Your move',
+      title: 'Bash, 2035.',
+      summary: 'Invent a company for 2035. Mine is where AI agents and people build real events. A person answers for every one.',
+    },
+    // Enter control: a plain button for now (the progress bar comes later). Same tab.
+    enter: { kind: 'button', label: 'Enter Bash' },
+    url: 'bash/',
+  },
 };
 
 export const destinationFor = (name) => (Object.hasOwn(DESTINATIONS, name) ? DESTINATIONS[name] : null);

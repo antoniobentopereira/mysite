@@ -36,12 +36,12 @@
 
     <!-- Title: screen readers read the aria-label, the letters are hidden from them.
          --i is the letter's position, used for the staggered pop-in delay.
-         The first A and the first N are Portal letters: without JavaScript plain
-         links (LinkedIn in a new tab, VC Map), with it the About and Norte Reveals.
+         The first A, N and T are Portal letters: without JavaScript plain links
+         (LinkedIn in a new tab, VC Map, Bash), with it the About, Norte and Case Reveals.
          Keyboard users reach them via the hidden nav below. -->
     <h1 class="title" aria-label="Antonio Bento">
       <span class="line" aria-hidden="true">
-        <span style="--i:0" class="portal" data-dest="about"><a href="https://www.linkedin.com/in/antonio-bento-pereira/" target="_blank" rel="noopener" tabindex="-1">A</a></span><span style="--i:1" class="portal" data-dest="norte"><a href="vc-map/" tabindex="-1">N</a></span><span style="--i:2"><a href="bash/" tabindex="-1">T</a></span><span style="--i:3">O</span><span style="--i:4">N</span><span style="--i:5">I</span><span style="--i:6">O</span>
+        <span style="--i:0" class="portal" data-dest="about"><a href="https://www.linkedin.com/in/antonio-bento-pereira/" target="_blank" rel="noopener" tabindex="-1">A</a></span><span style="--i:1" class="portal" data-dest="norte"><a href="vc-map/" tabindex="-1">N</a></span><span style="--i:2" class="portal" data-dest="case"><a href="bash/" tabindex="-1">T</a></span><span style="--i:3">O</span><span style="--i:4">N</span><span style="--i:5">I</span><span style="--i:6">O</span>
       </span>
       <span class="line" aria-hidden="true">
         <span style="--i:7">B</span><span style="--i:8">E</span><span style="--i:9">N</span><span style="--i:10">T</span><span style="--i:11">O</span>
@@ -53,6 +53,7 @@
     <nav class="sr-nav" aria-label="Portals">
       <a href="vc-map/" data-dest="norte">Norte: a VC map</a>
       <a href="https://www.linkedin.com/in/antonio-bento-pereira/" target="_blank" rel="noopener" data-dest="about">About Antonio</a>
+      <a href="bash/" data-dest="case">The Case: Bash</a>
     </nav>
 
     <!-- Bottom-left, with the hint line under it (gone once a portal was opened) -->
