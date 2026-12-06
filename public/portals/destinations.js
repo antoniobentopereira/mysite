@@ -56,13 +56,13 @@ export const DESTINATIONS = {
     shade: '#8e2a9c', // purple
     // Read by screen readers as the Reveal's name
     title: 'About Antonio',
-    // Tokens in title-letter order (N T O N I O B E N T O). The 3D ones ('model')
-    // show a stand-in sticker of the same object until their code is written.
+    // Tokens in title-letter order (N T O N I O B E N T O). A 3D Token ('model')
+    // whose code isn't written yet shows a stand-in sticker of the same object.
     tokens: [
-      { name: 'basketball', kind: 'model', src: art('tokens/about/basketball.svg') },
-      { name: 'tennis ball', kind: 'model', src: art('tokens/about/tennis-ball.svg') },
+      { name: 'basketball', kind: 'model', src: art('tokens/about/basketball.js') },
+      { name: 'tennis ball', kind: 'model', src: art('tokens/about/tennis-ball.js') },
       { name: 'speargun + fish', kind: 'sticker', src: art('tokens/about/speargun.svg') },
-      { name: 'beer', kind: 'model', src: art('tokens/about/beer.svg') },
+      { name: 'beer', kind: 'model', src: art('tokens/about/beer.js') },
       { name: 'Djavan vinyl', kind: 'model', src: art('tokens/about/djavan-vinyl.svg') },
       // The official crest (flamengo.svg) wrapped in the sticker look
       { name: 'Flamengo crest', kind: 'sticker', src: art('tokens/about/flamengo-crest.svg') },
@@ -70,7 +70,7 @@ export const DESTINATIONS = {
       { name: 'portal swirl', kind: 'sticker', src: art('tokens/about/portal-swirl.svg') },
       { name: 'Hermeto bobblehead', kind: 'model', src: art('tokens/about/hermeto-bobblehead.svg') },
       { name: 'hang glider', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
-      { name: 'bento box', kind: 'model', src: art('tokens/about/bento-box.svg') },
+      { name: 'bento box', kind: 'model', src: art('tokens/about/bento-box.js') },
     ],
     // Hero: the book (a closed stand-in for now). It lands in the spread slot
     // and, unlike Norte's, does not spin there.

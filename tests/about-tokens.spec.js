@@ -22,8 +22,8 @@ test('each Token has its own art: no two share a file', () => {
   expect(new Set(files).size).toBe(files.length);
 });
 
-// Every About Token is a sticker for now: the 3D ones show a stand-in sticker of
-// the same object until their code is written.
+// Every sticker file: the flat Tokens, plus stand-ins for 3D Tokens whose code
+// isn't written yet.
 for (const { name, kind, src } of TOKENS.filter((t) => t.src.endsWith('.svg'))) {
   test(`the ${name} sticker is light and in the shared sticker frame`, async () => {
     const svg = await read(fileName(src));
@@ -34,6 +34,43 @@ for (const { name, kind, src } of TOKENS.filter((t) => t.src.endsWith('.svg'))) 
     if (kind === 'sticker') expect(svg).not.toMatch(/stand-in/i);
   });
 }
+
+// The 3D Tokens built in code so far: each its own module, following the
+// createToken contract (see tokens/norte/compass.js)
+const SOLID = TOKENS.filter((t) => t.kind === 'model' && t.src.endsWith('.js'));
+
+test('the 3D Tokens built in code include the basketball, tennis ball, beer and bento box', () => {
+  expect(SOLID.map((t) => t.name)).toEqual(expect.arrayContaining(['basketball', 'tennis ball', 'beer', 'bento box']));
+});
+
+for (const { name, src } of SOLID) {
+  test(`the ${name} 3D Token fits its 1-unit box and cleans up after itself`, async () => {
+    const THREE = await import('three');
+    const { createToken } = await import(file(fileName(src)).href);
+    const token = createToken(THREE);
+    // Measured from the real points (precise), so a tipped ball isn't boxed as bigger than it is
+    const box = new THREE.Box3().setFromObject(token.object, true);
+    for (const axis of ['x', 'y', 'z']) {
+      expect(Math.max(-box.min[axis], box.max[axis])).toBeLessThanOrEqual(0.55);
+    }
+    token.update?.(16, { target: null, turn: 0 });
+    expect(() => token.dispose()).not.toThrow();
+  });
+}
+
+test('opening the About Reveal loads the 3D Tokens\' own code', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) errors.push(m.text()); });
+  const loaded = [];
+  page.on('response', (r) => { if (/tokens\/about\/[\w-]+\.js$/.test(r.url()) && r.ok()) loaded.push(fileName(r.url())); });
+  await page.goto('./');
+  await page.locator('.title .portal[data-dest="about"] a').click();
+  await expect(page.locator('html')).toHaveAttribute('data-reveal-phase', 'open');
+  await expect(page.locator('canvas')).toHaveCount(1);
+  expect(loaded.sort()).toEqual(SOLID.map((t) => fileName(t.src)).sort());
+  expect(errors).toEqual([]);
+});
 
 test('the Flamengo sticker uses the official crest, undistorted', async () => {
   const crest = await read('flamengo.svg');

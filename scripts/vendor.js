@@ -23,6 +23,8 @@ const THREE_PARTS = [
   'LatheGeometry',
   // The About book: its open pages drawn at their size on screen, crisp (no mipmaps)
   'LinearFilter',
+  // The tennis ball's curved seam: a tube along a smooth closed curve
+  'TubeGeometry', 'CatmullRomCurve3',
 ];
 
 await mkdir(OUT, { recursive: true });

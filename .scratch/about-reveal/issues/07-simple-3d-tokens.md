@@ -4,11 +4,11 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Four 3D Tokens built in code, soft realistic look
-- [ ] Each fits its box and disposes cleanly (Token contract test extended to About)
-- [ ] About block points each at its module
+- [x] Four 3D Tokens built in code, soft realistic look
+- [x] Each fits its box and disposes cleanly (Token contract test extended to About)
+- [x] About block points each at its module
 
 ## Manual checks (Antonio)
 
