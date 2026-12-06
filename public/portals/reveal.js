@@ -9,8 +9,8 @@
 // The current state is published on <html> as data attributes, so tests (and CSS)
 // can see it: data-reveal-phase, data-reveal-destination, data-reveal-fallback.
 //
-// Two versions of the Reveal share the same HTML stage (close button, word, card,
-// Enter control):
+// Two versions of the Reveal share the same HTML stage (close button, word, card
+// or, for a book Destination like About, the spread slot, and the Enter control):
 //   3D:     a Three.js scene under the stage plays the full choreography (scene.js).
 //   simple: brown background, word, card, quick fade. Used for reduced motion, or
 //           when the 3D one can't run (libraries didn't load, no WebGL).
@@ -127,6 +127,7 @@ function createSceneFor(libs, dest, letters) {
     tokens: dest.tokens.map((t, i) => ({ ...t, model: libs.models[i] })),
     hero: libs.hero,
     heroColor: dest.accent,
+    heroSpins: dest.hero.spin !== false,
     stage,
     P: TIMINGS,
     mode: GRAVITY_MODE,
@@ -177,7 +178,10 @@ function leave() {
 function launch() {
   if (phase === 'leaving') return; // already launching (a second press, key repeat)
   if (phase !== 'open') { lever?.reset(); return; }
-  const url = destinationFor(current).url;
+  const { url, enter } = destinationFor(current);
+  // "New tab" launch (About): open the Destination next to this page and stay
+  // open. Called straight from the press, so popup blockers allow it.
+  if (enter.newTab) { window.open(url, '_blank', 'noopener'); return; }
   leave();
   // 3D: the Hero shoots off-screen along its arrow first
   scene?.launch();
@@ -252,24 +256,34 @@ function buildStage(name, dest, onRequestClose) {
   el.dataset.dest = name;
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
-  el.setAttribute('aria-label', dest.card.title);
+  el.setAttribute('aria-label', dest.title);
   el.style.setProperty('--reveal-bg', dest.color);
   el.style.setProperty('--reveal-accent', dest.accent);
   el.style.setProperty('--reveal-shade', dest.shade);
   el.innerHTML = `
     <button class="reveal-close" type="button" aria-label="Close">✕</button>
     <div class="reveal-hero" aria-hidden="true"></div>
-    <p class="reveal-word" aria-hidden="true"></p>
-    <section class="reveal-card">
-      <p class="reveal-kicker"></p>
-      <h2></h2>
-      <p class="reveal-summary"></p>
-    </section>`;
+    <p class="reveal-word" aria-hidden="true"></p>`;
+  // A card, or (a book Destination) the spread slot: the open book's pages
+  if (dest.spread) {
+    el.classList.add('is-book');
+    el.append(buildSpread(dest.spread));
+  } else el.append(buildCard(dest.card));
   // The Enter control is its own big object next to the card, not inside it
   if (dest.enter?.kind === 'lever') {
     const control = buildLever(dest.enter.label);
     el.append(control);
     lever = wireLever(control.querySelector('.lever'), launch);
+  }
+  // The ribbon hangs from the bottom of the book (tap, Enter or Space fire it)
+  if (dest.enter?.kind === 'ribbon') {
+    const ribbon = document.createElement('button');
+    ribbon.className = 'ribbon';
+    ribbon.type = 'button';
+    ribbon.setAttribute('aria-label', dest.enter.label);
+    ribbon.innerHTML = '<span class="ribbon-tail" aria-hidden="true"></span>';
+    ribbon.addEventListener('click', launch);
+    el.querySelector('.reveal-spread').append(ribbon);
   }
   // The word spells out letter by letter (in the 3D Reveal)
   const word = el.querySelector('.reveal-word');
@@ -280,24 +294,57 @@ function buildStage(name, dest, onRequestClose) {
     s.textContent = c;
     word.append(s);
   });
-  el.querySelector('.reveal-kicker').textContent = dest.card.kicker;
-  el.querySelector('h2').textContent = dest.card.title;
-  el.querySelector('.reveal-summary').textContent = dest.card.summary;
 
   el.querySelector('.reveal-close').addEventListener('click', onRequestClose);
   // Tokens are grabbed on the stage (mouse and touch events). A press on the
-  // close button, the card or the lever is theirs: it never grabs a Token too,
+  // close button, the card (or spread) or the lever is theirs: it never grabs a Token too,
   // and the end of a tap stays theirs (the physics would cancel its click).
   // (Of the lever, only its red ball takes presses, see reveal.css.)
-  el.querySelectorAll('.reveal-close, .reveal-card, .lever-ball').forEach((part) => {
+  el.querySelectorAll('.reveal-close, .reveal-card, .reveal-spread, .lever-ball').forEach((part) => {
     ['mousedown', 'touchstart', 'touchend'].forEach((n) => part.addEventListener(n, (e) => e.stopPropagation(), { passive: true }));
   });
   // A click or tap during the intro only skips to the end (it doesn't also
-  // press the lever, say)
+  // press the lever or the ribbon, say)
+  let skipped = false; // this press skipped the intro: its click is not a press either
   el.addEventListener('pointerdown', (e) => {
-    if (phase !== 'intro') return;
+    skipped = phase === 'intro';
+    if (!skipped) return;
     skip();
     e.stopPropagation();
   }, true);
+  el.addEventListener('click', (e) => {
+    // Keyboard clicks (detail 0) are never a skip; ✕ still closes even mid-intro
+    if (skipped && e.detail > 0 && !e.target.closest('.reveal-close')) e.stopPropagation();
+    skipped = false;
+  }, true);
+  return el;
+}
+
+function buildCard(card) {
+  const el = document.createElement('section');
+  el.className = 'reveal-card';
+  el.innerHTML = '<p class="reveal-kicker"></p><h2></h2><p class="reveal-summary"></p>';
+  el.querySelector('.reveal-kicker').textContent = card.kicker;
+  el.querySelector('h2').textContent = card.title;
+  el.querySelector('.reveal-summary').textContent = card.summary;
+  return el;
+}
+
+// The open book: two pages (side by side on wide screens, top and bottom on phones).
+// For now one spread: the trading-card stat block, then the hello.
+function buildSpread(spread) {
+  const el = document.createElement('section');
+  el.className = 'reveal-spread';
+  el.innerHTML = `
+    <div class="book-page page-left"><dl class="stats"></dl></div>
+    <div class="book-page page-right"><h2></h2><p></p></div>`;
+  const stats = el.querySelector('.stats');
+  for (const [term, value] of spread.bio) {
+    const row = document.createElement('div');
+    row.append(Object.assign(document.createElement('dt'), { textContent: term }), Object.assign(document.createElement('dd'), { textContent: value }));
+    stats.append(row);
+  }
+  el.querySelector('h2').textContent = spread.hello;
+  el.querySelector('.page-right p').textContent = spread.paragraph;
   return el;
 }

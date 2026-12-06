@@ -3,6 +3,8 @@
 
 // Art files live next to this module (relative paths, so the site works under a subpath)
 const art = (path) => new URL(path, import.meta.url).href;
+// A Token whose own art or code isn't made yet shows this sticker
+const STAND_IN = art('tokens/about/stand-in.svg');
 
 export const DESTINATIONS = {
   norte: {
@@ -10,6 +12,8 @@ export const DESTINATIONS = {
     letterIndex: 1,
     // The word spelled out during the Reveal
     word: 'NORTE',
+    // Read by screen readers as the Reveal's name
+    title: 'Norte: a VC map',
     // Burst / background colour, plus the accent colours used by the word and card
     color: '#4a2700',
     accent: '#f2c200',
@@ -45,6 +49,50 @@ export const DESTINATIONS = {
     enter: { kind: 'lever', label: 'Enter Norte: a VC map' },
     // Destination link: relative, no leading slash
     url: 'vc-map/',
+  },
+  about: {
+    letterIndex: 0, // the first A of ANTONIO
+    word: 'ABOUT',
+    color: '#b79ae6', // lilac burst
+    accent: '#d6232c', // red book
+    shade: '#8e2a9c', // purple
+    // Read by screen readers as the Reveal's name
+    title: 'About Antonio',
+    // Tokens in title-letter order (N T O N I O B E N T O). Until each one's art
+    // or code is made, all of them show the stand-in sticker.
+    tokens: [
+      { name: 'basketball', kind: 'model', src: STAND_IN },
+      { name: 'tennis ball', kind: 'model', src: STAND_IN },
+      { name: 'speargun + fish', kind: 'sticker', src: STAND_IN },
+      { name: 'beer', kind: 'model', src: STAND_IN },
+      { name: 'Djavan vinyl', kind: 'model', src: STAND_IN },
+      { name: 'Flamengo crest', kind: 'sticker', src: STAND_IN },
+      { name: 'laptop', kind: 'sticker', src: STAND_IN },
+      { name: 'portal swirl', kind: 'sticker', src: STAND_IN },
+      { name: 'Hermeto bobblehead', kind: 'model', src: STAND_IN },
+      { name: 'hang glider', kind: 'sticker', src: STAND_IN },
+      { name: 'bento box', kind: 'model', src: STAND_IN },
+    ],
+    // Hero: the book (a closed stand-in for now). It lands in the spread slot
+    // and, unlike Norte's, does not spin there.
+    hero: { src: art('heroes/about-book.js'), spin: false },
+    // The book's open spread (in place of a card): its pages. Placeholder text
+    // until content.md is copied in (ticket 02 adds the other spreads).
+    spread: {
+      bio: [
+        ['Name', 'Antonio Bento'],
+        ['Age', '—'],
+        ['Height', '1.95 m'],
+        ['Weight', '99 kg'],
+        ['Lives in', 'Rio de Janeiro'],
+      ],
+      hello: "Hi, I'm Antonio.",
+      paragraph: 'Placeholder: a short, simple paragraph about who I am and what I love goes here.',
+    },
+    // Enter control: the bookmark ribbon. It opens the URL in a new tab and the
+    // Reveal stays open.
+    enter: { kind: 'ribbon', newTab: true, label: "Antonio's LinkedIn (opens in a new tab)" },
+    url: 'https://www.linkedin.com/in/antonio-bento-pereira/',
   },
 };
 

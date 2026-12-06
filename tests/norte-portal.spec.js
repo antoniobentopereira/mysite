@@ -446,12 +446,11 @@ test.describe('idle charge', () => {
   }
   const charged = (page) => page.evaluate(() => window.charged);
 
-  test('only the N (a Portal letter) gets idle charges, now and then', async ({ page }) => {
+  test('only the Portal letters (A and N) get idle charges, now and then', async ({ page }) => {
     await watchCharges(page);
-    await page.clock.runFor(30_000);
+    await page.clock.runFor(120_000); // long enough for both to get a turn
     const letters = await charged(page);
-    expect(letters.length).toBeGreaterThan(0);
-    expect(new Set(letters)).toEqual(new Set(['N']));
+    expect(new Set(letters)).toEqual(new Set(['A', 'N']));
     await expect(page.locator('.title .line > span:not(.portal)[data-charge]')).toHaveCount(0);
   });
 

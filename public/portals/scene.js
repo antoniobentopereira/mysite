@@ -74,10 +74,10 @@ function buildStudio(THREE, renderer, color) {
  *     a 3D Token's module ({ createToken }, see tokens/norte/compass.js), else null
  *   hero: the Hero's module ({ createHero, letterBounds, BOX, TILT, ARROW_DIR },
  *     see heroes/norte-3d.js); its objects are built in a square box BOX.size wide
- *   heroColor: its colour
+ *   heroColor: its colour; heroSpins: false keeps it still once landed
  *   stage: the Reveal's HTML layer (over the canvas): Tokens are grabbed on it,
- *     its Hero slot is where the Hero lands (and then spins), and its word, card
- *     and lever become solid once it has
+ *     its Hero slot (or a book's spread slot) is where the Hero lands (and then
+ *     spins), and its word, card (or spread) and lever become solid once it has
  *   atEnd: skip the intro (direct #norte links, Back from the Destination)
  *   onFirstFrame: called once the scene covers the title (time to hide it)
  * Returns { canvas, launchMs, finish(), launch(), land(), close() -> Promise, destroy() },
@@ -86,10 +86,11 @@ function buildStudio(THREE, renderer, color) {
  * Resizing the window (or rotating a phone) re-lays everything out to the new
  * screen. While the tab is hidden the scene and its physics are paused.
  */
-export function createScene(libs, { color, letters, heroIndex, tokens: tokenList, hero: heroModule, heroColor, stage, P, mode, atEnd, onFirstFrame }) {
+export function createScene(libs, { color, letters, heroIndex, tokens: tokenList, hero: heroModule, heroColor, heroSpins = true, stage, P, mode, atEnd, onFirstFrame }) {
   const { THREE, Matter } = libs;
   const { createHero, letterBounds, BOX: HERO_BOX, TILT: HERO_TILT, ARROW_DIR } = heroModule;
-  const heroSlot = stage.querySelector('.reveal-hero');
+  // Where the Hero lands: the Hero slot, or a book's spread slot (About)
+  const heroSlot = stage.querySelector('.reveal-spread') ?? stage.querySelector('.reveal-hero');
   let W = innerWidth, H = innerHeight;
   const S = Math.max(54, Math.min(112, Math.min(W, H) * 0.14)); // Token size, px
   const tl = timeline(P, tokenList.length);
@@ -322,6 +323,7 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   let spinFrom = null; // intro time (ms) the spin starts at; null: not yet
   const SPIN_EASE_MS = 1200;
   function spinFrame(t, dt) {
+    if (!heroSpins) return; // a book Hero stays facing the visitor
     if (spinFrom === null && t >= tl.spinAt) spinFrom = t;
     if (spinFrom === null || t < spinFrom || launchAt) return;
     const ease = easeInOut(clamp01((t - spinFrom) / SPIN_EASE_MS));
@@ -406,7 +408,8 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
       const ball = layoutBox(part('.lever-ball'));
       shapes.push({ cx: ball.x + ball.w / 2, cy: ball.y + ball.h / 2, r: ball.w / 2 });
     }
-    const card = part('.reveal-card'), c = layoutBox(card);
+    if (part('.ribbon')) shapes.push(layoutBox(part('.ribbon'))); // the ribbon stays reachable
+    const card = part('.reveal-card') ?? part('.reveal-spread'), c = layoutBox(card);
     shapes.push({ x: c.x + inset, y: c.y + inset, w: c.w - 2 * inset, h: c.h - 2 * inset, radius: radiusOf(card) - inset });
     world.setSolids(shapes);
   }

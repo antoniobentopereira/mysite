@@ -144,11 +144,17 @@ body:has(.sr-nav a[data-dest="norte"]:focus-visible) .portal[data-dest="norte"] 
   outline-offset: 2px;
   border-radius: 0.1em;
 }
+body:has(.sr-nav a[data-dest="about"]:focus-visible) .portal[data-dest="about"] {
+  outline: 4px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 0.1em;
+}
 
 /* Idle charge: now and then a Portal letter does one soft, cute move
    (idle.js picks when and which). It runs on the letter's link, so it never
    fights the letter's own pop-in and hover wiggle. */
 .title .portal { --charge: var(--blue); }
+.title .portal[data-dest="about"] { --charge: var(--red); }
 .title .portal a { display: inline-block; transform-origin: 50% 100%; }
 .title .portal[data-charge="hop"] a    { animation: charge-hop 1.1s cubic-bezier(0.45, 0, 0.3, 1); }
 .title .portal[data-charge="glow"] a   { animation: charge-glow 1.6s ease-in-out; }

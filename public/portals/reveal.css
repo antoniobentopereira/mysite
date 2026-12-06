@@ -221,3 +221,74 @@
   .reveal.is-3d .lever-wrap { grid-row: 2; grid-column: 2; }
   .reveal.is-3d .reveal-card { grid-row: 3; grid-column: 2; }
 }
+
+/* ---------- Book Destinations (About): the spread slot ----------
+   No card: the word sits above the open book's spread, centred. On phones the
+   two pages are stacked like a notepad (top + bottom), on wide screens side by
+   side. The 3D Hero lands on the spread slot (scene.js). The ribbon (the Enter
+   control) hangs from the book's bottom edge. */
+.reveal.is-book { grid-template-rows: 1fr auto auto 1fr; grid-template-columns: 1fr; }
+.reveal.is-book .reveal-hero { display: none; }
+.reveal.is-book .reveal-word { grid-row: 2; grid-column: 1; align-self: end; font-size: min(16vw, 10dvh); margin: 0 0 1rem; }
+
+.reveal-spread {
+  grid-row: 3;
+  grid-column: 1;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 4.5rem; /* room for the ribbon hanging below */
+  display: grid;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--k);
+  border-radius: 10px;
+  box-shadow: 8px 8px 0 var(--k);
+}
+.book-page { padding: 1rem 1.1rem; }
+.book-page + .book-page { border-top: 2px dashed var(--muted); } /* the notepad's fold */
+
+/* Trading-card stat block */
+.stats { margin: 0; border: 3px solid var(--k); border-radius: 8px; overflow: hidden; }
+.stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.4rem 0.7rem; }
+.stats div + div { border-top: 2px solid var(--k); }
+.stats div:nth-child(odd) { background: color-mix(in srgb, var(--reveal-bg) 30%, var(--paper)); }
+.stats dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stats dd { margin: 0; font-weight: 800; }
+.page-right h2 { margin: 0 0 0.5em; font-size: 1.7rem; line-height: 1; font-weight: 800; color: var(--reveal-accent); }
+.page-right p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+
+/* The ribbon: a bookmark ribbon sewn into the book, hanging below it. The button
+   itself is see-through (so its focus ring isn't clipped); its tail is the ribbon. */
+.ribbon {
+  position: absolute;
+  top: 100%;
+  right: 22%;
+  width: 30px;
+  height: 4rem;
+  margin-top: 3px; /* below the book's border */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ribbon-tail {
+  position: absolute;
+  inset: 0;
+  background: var(--reveal-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); /* the forked end */
+}
+.ribbon:focus-visible { outline: 4px solid var(--reveal-shade); outline-offset: 4px; }
+
+@media (min-width: 761px) {
+  .reveal.is-book .reveal-word { font-size: min(9vw, 14dvh); }
+  .reveal-spread { grid-template-columns: 1fr 1fr; max-width: 820px; }
+  .book-page { padding: 1.6rem 1.8rem; min-height: 260px; }
+  .book-page + .book-page { border-top: 0; border-left: 3px solid var(--k); } /* the spine */
+}
+
+/* 3D Reveal: the spread appears on cue, like the card */
+.reveal.is-3d .reveal-spread { opacity: 0; transform: translateY(16px); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.reveal.is-3d.is-open .reveal-spread { opacity: 1; transform: none; }
