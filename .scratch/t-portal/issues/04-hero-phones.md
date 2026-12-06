@@ -4,14 +4,20 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (built; waiting for Antonio's manual checks)
 
-- [ ] Two lines on narrow screens, one line on wide ones; resize switches cleanly
-- [ ] Hitbox matches the layout in use
-- [ ] "The case." is in the page as real text
-- [ ] Case portal test still passes
+- [x] Two lines on narrow screens, one line on wide ones; resize switches cleanly
+- [x] Hitbox matches the layout in use
+- [x] "The case." is in the page as real text
+- [x] Case portal test still passes
 
 ## Manual checks (Antonio)
 
 - [ ] On a narrow window (phone size) the two lines are big and readable
 - [ ] The card and progress bar still fit under the heading on a phone-sized window
+
+## Notes (agent, 2026-12-06)
+
+- `heroes/case-heading.js` has two layouts; `fit()` picks whichever makes the letters bigger in the Hero slot, and moves the letters, the T's start spot and the hitbox with it. Resize re-picks (checked 390x844 two lines, 1280x800 one line, 360x640 two lines).
+- The real-text heading already existed (ticket 01); the Case test now also checks it in the 3D Reveal.
+- No hysteresis: at the exact width where both layouts are equal, a resize could flip it. Unlikely in practice.

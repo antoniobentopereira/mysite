@@ -49,6 +49,8 @@ test('clicking T opens The Case (#case), and Esc closes it', async ({ page }) =>
   await expect(revealState(page)).toHaveAttribute('data-reveal-fallback', 'false');
   const dialog = page.getByRole('dialog', { name: 'The Case: Bash' });
   await expect(dialog.getByRole('heading', { name: 'Bash, 2035.' })).toBeVisible();
+  // The 3D heading is also real text (visually hidden), for screen readers
+  await expect(dialog.getByRole('heading', { name: 'The case.' })).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
   await expect(page).not.toHaveURL(/#case/);

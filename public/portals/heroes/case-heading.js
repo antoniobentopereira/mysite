@@ -10,9 +10,13 @@
 //   object       a Three.js group, its units a square box BOX.size wide around
 //                the whole heading (x right, y up, the middle of the box at 0, 0)
 //   setGrow(g)   0 = the T alone, 1 = "The case." complete (letters in order)
-//   fit(slot)    how big the box is drawn to fill its slot ({ width, height } px)
+//   fit(slot)    how big the box is drawn to fill its slot ({ width, height } px).
+//                It also picks the layout, one line or two (The / case.):
+//                whichever makes the letters bigger in that slot's shape
+//   letterBounds(), bounds()   as below, for the layout fit() last picked
 //   dispose(), setColor(c)
-// letterBounds() is the T alone, so the flight starts from the title's T. SOLID:
+// letterBounds() is the T alone, so the flight starts from the title's T (the
+// exported one is the one-line T, the contract's fallback). SOLID:
 // the landed heading is a hitbox (bounds() is the box round it), so Tokens bump into it.
 import { LETTERS } from './case-glyphs.js';
 
@@ -37,17 +41,38 @@ const glyphs = LETTERS.filter((l) => l.d).map((l) => {
   for (const { n } of cmds) for (let i = 0; i < n.length; i += 2) { xs.push(l.x + n[i]); ys.push(-n[i + 1]); }
   return { ...l, cmds, ink: { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) } };
 });
-const ink = {
-  left: Math.min(...glyphs.map((g) => g.ink.left)), right: Math.max(...glyphs.map((g) => g.ink.right)),
-  top: Math.min(...glyphs.map((g) => g.ink.top)), bottom: Math.max(...glyphs.map((g) => g.ink.bottom)),
-};
+const around = (boxes) => ({
+  left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)),
+  top: Math.min(...boxes.map((b) => b.top)), bottom: Math.max(...boxes.map((b) => b.bottom)),
+});
+const ink = around(glyphs.map((g) => g.ink)); // the one-line heading
 /** The Hero's box, in drawing units: its size and its middle ({ size, cx, cy }). */
 export const BOX = {
   size: Math.max(ink.right - ink.left, ink.bottom - ink.top) * 1.02,
   cx: (ink.left + ink.right) / 2, cy: (ink.top + ink.bottom) / 2,
 };
-/** Where the T sits, in drawing units (y down), to fit it over the title's T. */
-export const letterBounds = () => ({ ...glyphs[0].ink });
+
+// The two layouts. Each moves every letter by { dx, dy } (drawing units) from its
+// place in the one-line heading, and centres the whole heading on the box's middle.
+// Two lines: "case." starts under the T, LINE_GAP lower (no descenders or
+// ascenders meet there, so the lines sit close, like a heavy page title).
+const LINE_GAP = 760; // baseline to baseline, drawing units (a capital is ~660)
+const SECOND_LINE_START = glyphs.findIndex((g) => g.char === 'c'); // the c of "case."
+const moved = (b, o) => ({ left: b.left + o.dx, right: b.right + o.dx, top: b.top + o.dy, bottom: b.bottom + o.dy });
+function layout(lines) {
+  const raw = glyphs.map((g, i) => (lines === 2 && i >= SECOND_LINE_START
+    ? { dx: glyphs[0].ink.left - glyphs[SECOND_LINE_START].ink.left, dy: LINE_GAP } : { dx: 0, dy: 0 }));
+  const b = around(glyphs.map((g, i) => moved(g.ink, raw[i])));
+  const shift = { dx: BOX.cx - (b.left + b.right) / 2, dy: BOX.cy - (b.top + b.bottom) / 2 };
+  const offsets = raw.map((o) => ({ dx: o.dx + shift.dx, dy: o.dy + shift.dy }));
+  const inks = glyphs.map((g, i) => moved(g.ink, offsets[i]));
+  return { offsets, inks, ink: around(inks) };
+}
+const LAYOUTS = [layout(1), layout(2)];
+const scaleIn = (L, { width, height }) => Math.min(width / ((L.ink.right - L.ink.left) * ROOM), height / ((L.ink.bottom - L.ink.top) * ROOM));
+
+/** Where the T sits (one line), in drawing units (y down), to fit it over the title's T. */
+export const letterBounds = () => ({ ...LAYOUTS[0].inks[0] });
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeOutBack = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
@@ -77,10 +102,19 @@ export function createHero(THREE, { color }) {
     geometry.translate(0, 0, -(DEPTH - 2 * BEVEL) / 2); // centred on z = 0, so it turns round its middle
     const mesh = new THREE.Mesh(geometry, [face, side]);
     mesh.renderOrder = 2;
-    mesh.position.set(mx - BOX.cx, BOX.cy - my, 0);
+    mesh.userData.middle = { x: mx, y: my };
     object.add(mesh);
     return mesh;
   });
+  let current = null; // the layout in use
+  function use(L) {
+    current = L;
+    letters.forEach((mesh, i) => {
+      const { x, y } = mesh.userData.middle, o = L.offsets[i];
+      mesh.position.set(x + o.dx - BOX.cx, BOX.cy - (y + o.dy), 0);
+    });
+  }
+  use(LAYOUTS[0]);
   // The letters after the T, in order, each popping in over its own part of the typing
   const typed = letters.slice(1), step = (1 - GROW_STEP) / Math.max(1, typed.length - 1);
 
@@ -93,12 +127,17 @@ export function createHero(THREE, { color }) {
         mesh.scale.setScalar(Math.max(0.001, easeOutBack(u)));
       });
     },
-    // The heading is wide: it fills the slot's width, or its height if that is tighter
-    fit({ width, height }) {
-      return BOX.size * Math.min(width / ((ink.right - ink.left) * ROOM), height / ((ink.bottom - ink.top) * ROOM));
+    // One line or two, whichever is bigger in this slot; it fills the slot's width,
+    // or its height if that is tighter
+    fit(slot) {
+      const best = LAYOUTS.reduce((a, b) => (scaleIn(b, slot) > scaleIn(a, slot) ? b : a));
+      if (best !== current) use(best);
+      return BOX.size * scaleIn(best, slot);
     },
-    /** The whole heading's outline, in drawing units (its hitbox). */
-    bounds: () => ({ ...ink }),
+    /** Where the T sits in the layout in use (drawing units, y down). */
+    letterBounds: () => ({ ...current.inks[0] }),
+    /** The box round the whole heading in the layout in use (its hitbox). */
+    bounds: () => ({ ...current.ink }),
     setColor(c) {
       face.color.set(c);
       side.color.set(c).lerp(new THREE.Color('#ffffff'), SIDE_LIFT);

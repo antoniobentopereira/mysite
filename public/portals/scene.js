@@ -354,6 +354,7 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
       fold: { width: parseFloat(fold[`border${side}Width`]), style: fold[`border${side}Style`], color: fold[`border${side}Color`] },
     };
   }
+  // (End first: fit() can change the Hero's layout, and with it where its T sits)
   let heroEnd = heroEndNow(), heroStart = heroStartFor(heroLetter);
   // spin: its turn around its upright axis once it has landed (radians, keeps growing)
   const hero = { pose: { ...heroStart, ry: 0, s: 1, back: false, turn: HERO_TURN_START }, grow: 0, spin: 0 };
