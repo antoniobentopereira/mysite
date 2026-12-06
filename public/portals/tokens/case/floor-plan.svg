@@ -1,0 +1,18 @@
+<!-- Case Token: venue floor plan with exit arrows (Bash keeps every event safe). Sticker style: white die-cut edge, soft shadow, 3 px navy outline, Bash palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<rect id="plan" x="10" y="10" width="72" height="72" rx="2"/>
+<path id="exits" d="M46 76V91M76 60H91"/>
+<g id="cut" stroke-linejoin="round" stroke-linecap="round"><use href="#plan" stroke-width="9"/><use href="#exits" fill="none" stroke-width="15"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#0E1632" stroke="#0E1632" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#0E1632" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#plan" fill="#C3D3EC"/>
+<path d="M39 82.5H53M82.5 53V67" stroke="#C3D3EC" stroke-width="5" stroke-linecap="butt"/>
+<path d="M10 46H34M58 46H82M46 10V30" fill="none" stroke-width="2.5"/>
+<rect x="16" y="16" width="24" height="14" rx="1.5" fill="#E0193F" stroke-width="2.5"/>
+<g fill="#4C97DE" stroke-width="2"><circle cx="60" cy="22" r="4.5"/><circle cx="72" cy="34" r="4.5"/><circle cx="20" cy="58" r="4.5"/><circle cx="32" cy="70" r="4.5"/><circle cx="64" cy="66" r="4.5"/></g>
+<path d="M46 56V88M40 82L46 88L52 82M58 60H88M82 54L88 60L82 66" fill="none" stroke="#E0193F" stroke-width="3.5"/>
+</g>
+</svg>

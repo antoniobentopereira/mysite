@@ -1,0 +1,17 @@
+<!-- Case Token: voice-note bubble with a sound wave (Bash plans events from a voice note). Sticker style: white die-cut edge, soft shadow, 3 px navy outline, Bash palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<path id="bubble" d="M22 20H78Q90 20 90 32V58Q90 70 78 70H38L18 86L22 70Q10 70 10 58V32Q10 20 22 20Z"/>
+<g id="cut" stroke-width="9" stroke-linejoin="round"><use href="#bubble"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#0E1632" stroke="#0E1632" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#0E1632" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#bubble" fill="#C3D3EC"/>
+<circle cx="28" cy="45" r="11" fill="#E0193F"/>
+<path d="M25 39.5V50.5L33.5 45Z" fill="#fff" stroke-width="2"/>
+<path d="M45 42V48M50 36V54M55 39V51M60 32V58M65 38V52M70 41V49M75 35V55M80 42V48" fill="none" stroke-width="3.2"/>
+<path d="M45 42V48M50 36V54M55 39V51" fill="none" stroke="#E0193F" stroke-width="3.2"/>
+<circle cx="57.5" cy="62" r="2.4" fill="#4C97DE" stroke-width="1.5"/>
+</g>
+</svg>

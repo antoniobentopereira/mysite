@@ -1,0 +1,21 @@
+<!-- Case Token: tennis trophy (Antonio's tennis). Sticker style: white die-cut edge, soft shadow, 3 px navy outline, Bash palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<path id="cup" d="M28 14H72V34C72 50 62 60 50 60C38 60 28 50 28 34Z"/>
+<path id="handles" d="M28 22H18C13 22 13 40 29 44M72 22H82C87 22 87 40 71 44"/>
+<path id="base" d="M44 60H56V68H64Q67 68 67 71V86H33V71Q33 68 36 68H44Z"/>
+<g id="cut" stroke-linejoin="round" stroke-linecap="round"><use href="#cup" stroke-width="9"/><use href="#handles" fill="none" stroke-width="13"/><use href="#base" stroke-width="9"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#0E1632" stroke="#0E1632" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#0E1632" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#handles" fill="none" stroke-width="7"/>
+<use href="#handles" fill="none" stroke="#C3D3EC" stroke-width="2.5"/>
+<use href="#base" fill="#0E1632"/>
+<path d="M40 77H60" fill="none" stroke="#E0193F" stroke-width="3"/>
+<use href="#cup" fill="#C3D3EC"/>
+<path d="M34 22V34C34 40 36 45 39 48" fill="none" stroke="#fff" stroke-width="3"/>
+<circle cx="52" cy="35" r="10" fill="#E0193F"/>
+<path d="M44 29C49 32 49 38 44 41M60 29C55 32 55 38 60 41" fill="none" stroke="#fff" stroke-width="2"/>
+</g>
+</svg>

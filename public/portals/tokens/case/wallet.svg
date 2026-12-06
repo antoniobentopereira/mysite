@@ -1,0 +1,25 @@
+<!-- Case Token: wallet with a padlock (Bash keeps the money safe). Sticker style: white die-cut edge, soft shadow, 3 px navy outline, Bash palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<rect id="wallet" x="8" y="32" width="70" height="50" rx="8"/>
+<rect id="card" x="16" y="22" width="40" height="18" rx="3"/>
+<path id="shackle" d="M67 56V48A9 9 0 0 1 85 48V56"/>
+<rect id="lock" x="60" y="54" width="32" height="28" rx="5"/>
+<g id="cut" stroke-linejoin="round" stroke-linecap="round"><use href="#wallet" stroke-width="9"/><use href="#card" stroke-width="9"/><use href="#shackle" fill="none" stroke-width="15"/><use href="#lock" stroke-width="9"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#0E1632" stroke="#0E1632" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#0E1632" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#card" fill="#C3D3EC"/>
+<path d="M18 29H54" stroke="#4C97DE" stroke-width="4" stroke-linecap="butt"/>
+<use href="#wallet" fill="#4C97DE"/>
+<path d="M8 44H78" fill="none" stroke-width="2.5"/>
+<rect x="13" y="49" width="60" height="28" rx="4" fill="none" stroke="#C3D3EC" stroke-width="1.5" stroke-dasharray="3 3"/>
+<use href="#shackle" fill="none" stroke-width="7"/>
+<use href="#shackle" fill="none" stroke="#C3D3EC" stroke-width="2.5"/>
+<use href="#lock" fill="#E0193F"/>
+<circle cx="76" cy="65" r="3.5" fill="#0E1632" stroke="none"/>
+<path d="M76 66V74" stroke-width="3.5"/>
+<path d="M64 60V66" fill="none" stroke="#ffc2cf" stroke-width="2"/>
+</g>
+</svg>

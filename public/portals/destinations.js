@@ -130,20 +130,20 @@ export const DESTINATIONS = {
     // No spelled-out word: the Hero is the word. The heading is also real text
     // (visually hidden in the 3D Reveal, shown in the simple version).
     heading: 'The case.',
-    // Tokens in title-letter order (A N O N I O B E N T O). Stand-ins for now:
-    // existing stickers, swapped for Bash's own art in later tickets.
+    // Tokens in title-letter order (A N O N I O B E N T O). The 3D slots still
+    // hold stand-in stickers until their own tickets.
     tokens: [
-      { name: 'neon "bash" sign', kind: 'sticker', src: art('tokens/norte/lightbulb.svg') },
+      { name: 'neon "bash" sign', kind: 'sticker', src: art('tokens/case/neon-sign.svg') },
       { name: 'agent robot', kind: 'model', src: art('tokens/about/laptop.svg') },
-      { name: 'voice note', kind: 'sticker', src: art('tokens/norte/term-sheet.svg') },
+      { name: 'voice note', kind: 'sticker', src: art('tokens/case/voice-note.svg') },
       { name: 'disco ball', kind: 'model', src: art('tokens/about/portal-swirl.svg') },
       { name: 'event ticket', kind: 'model', src: art('tokens/norte/rising-arrow.svg') },
       { name: 'wedding cake', kind: 'model', src: art('tokens/norte/unicorn.svg') },
-      { name: 'venue floor plan', kind: 'sticker', src: art('tokens/norte/folded-map.svg') },
-      { name: 'Guardian headset', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
-      { name: 'wallet with padlock', kind: 'sticker', src: art('tokens/norte/founders-graph.svg') },
-      { name: 'Sugarloaf', kind: 'sticker', src: art('tokens/norte/sao-paulo-flag.svg') },
-      { name: 'tennis trophy', kind: 'sticker', src: art('tokens/about/speargun.svg') },
+      { name: 'venue floor plan', kind: 'sticker', src: art('tokens/case/floor-plan.svg') },
+      { name: 'Guardian headset', kind: 'sticker', src: art('tokens/case/headset.svg') },
+      { name: 'wallet with padlock', kind: 'sticker', src: art('tokens/case/wallet.svg') },
+      { name: 'Sugarloaf', kind: 'sticker', src: art('tokens/case/sugarloaf.svg') },
+      { name: 'tennis trophy', kind: 'sticker', src: art('tokens/case/trophy.svg') },
     ],
     // Hero: "The case." in black 3D letters. The T flies in, the rest types in;
     // landed, it sways gently (no spin) and Tokens bump into it.
