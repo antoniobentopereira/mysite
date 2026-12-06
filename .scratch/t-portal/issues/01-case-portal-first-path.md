@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-human (agent work done; manual checks left)
+**Status:** done
 
 - [x] Case Destination block exists (letter index 2, id `case`, lime burst, 11 Token entries in letter order, card content, URL `bash/`)
 - [x] Without JS, T is a link to `bash/`; a hidden "The Case: Bash" link sits in the screen-reader nav
@@ -17,7 +17,7 @@
 
 ## Manual checks (Antonio)
 
-- [ ] The burst, flip and explosion feel like the other portals, in lime
-- [ ] The card looks like the application's "YOUR MOVE" box, without copying its branding
-- [ ] The T's yellow idle glow looks right on the homepage
-- [ ] Back, ✕ and a shared `#case` link work
+- [x] The burst, flip and explosion feel like the other portals, in lime
+- [x] The card looks like the application's "YOUR MOVE" box, without copying its branding
+- [x] The T's yellow idle glow looks right on the homepage
+- [x] Back, ✕ and a shared `#case` link work
