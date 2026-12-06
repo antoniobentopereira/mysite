@@ -356,7 +356,7 @@
   .reveal.is-book .reveal-word { font-size: min(9vw, 14dvh); }
   .reveal-spread { max-width: 820px; }
   .spread { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
-  .book-page { padding: 1.6rem 1.8rem; min-height: 260px; }
+  .book-page { padding: 1.6rem 1.8rem; min-height: 340px; }
   .spreads::after { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 3px solid var(--k); margin-left: -1.5px; } /* the spine */
 }
 

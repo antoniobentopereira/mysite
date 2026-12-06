@@ -282,6 +282,7 @@ test.describe('spreads and page turning', () => {
         await expect(spot.locator('.tape')).toHaveCount(4); // one strip per corner
         tilts.push(await spot.evaluate((s) => getComputedStyle(s).rotate));
       }
+      await expect(dialog(page).getByText('Hunting my lunch.')).toBeVisible(); // a caption
       for (const t of tilts) expect(Math.abs(parseFloat(t))).toBeGreaterThan(0); // slightly tilted...
       for (const t of tilts) expect(Math.abs(parseFloat(t))).toBeLessThanOrEqual(6); // ...not wonky
       expect(new Set(tilts).size).toBeGreaterThan(1); // not all the same way
@@ -296,7 +297,7 @@ test.describe('spreads and page turning', () => {
       const { buildBook } = await import('./portals/book.js');
       const { DESTINATIONS } = await import('./portals/destinations.js');
       const content = structuredClone(DESTINATIONS.about.spread);
-      content.photos[1].caption = 'On the boat';
+      content.photos.forEach((p, i) => { p.caption = i === 1 ? 'On the boat' : ''; });
       return [...buildBook(content).el.querySelectorAll('.photo-spot')].map((s) => s.querySelector('figcaption')?.textContent ?? null);
     });
     expect(captions).toEqual([null, 'On the boat', null, null]);

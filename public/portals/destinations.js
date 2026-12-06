@@ -91,10 +91,10 @@ export const DESTINATIONS = {
       // Four photos, two per page, taped in (WebP, about 40–60 KB each). They load
       // when the Reveal opens. Captions are optional: blank shows nothing.
       photos: [
-        { src: art('tokens/about/photo-1.webp'), alt: 'Antonio taking a sunny selfie on a boat, with friends and family squeezed in behind him.', caption: '' },
-        { src: art('tokens/about/photo-2.webp'), alt: 'A kitesurfer riding choppy green sea under a huge blue sky.', caption: '' },
-        { src: art('tokens/about/photo-3.webp'), alt: 'Spearfishing day: the catch, the sea off Rio, Antonio in a red wetsuit holding a fish, and a speargun on the boat.', caption: '' },
-        { src: art('tokens/about/photo-4.webp'), alt: 'A Brazilian flag on a bamboo pole on an empty white-sand beach under a deep blue sky.', caption: '' },
+        { src: art('tokens/about/photo-1.webp'), alt: 'Antonio taking a sunny selfie on a buggy ride, with friends squeezed in behind him.', caption: 'Buggy ride with some friends.' },
+        { src: art('tokens/about/photo-2.webp'), alt: 'A kitesurfer riding choppy green sea under a huge blue sky.', caption: "I'm still learning that." },
+        { src: art('tokens/about/photo-3.webp'), alt: 'Spearfishing day: the catch, the sea off Rio, Antonio in a red wetsuit holding a fish, and a speargun on the boat.', caption: 'Hunting my lunch.' },
+        { src: art('tokens/about/photo-4.webp'), alt: 'A Brazilian flag on a bamboo pole on an empty white-sand beach under a deep blue sky.', caption: 'The most beautiful place on earth, São Conrado.' },
       ],
       // Five one-line cool facts
       facts: [
