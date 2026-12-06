@@ -1,0 +1,9 @@
+<!-- About Token stand-in: basketball (a sticker until its 3D Token is built). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<circle cx="51.5" cy="52.5" r="43" fill="#1d1a10" opacity=".22"/>
+<circle class="sticker-edge" cx="50" cy="50" r="43" fill="#fff"/>
+<g stroke="#1d1a10" stroke-width="3" stroke-linecap="round" fill="none">
+<circle cx="50" cy="50" r="38" fill="#f08a1c"/>
+<path d="M50 12V88M12 50H88M24 22Q40 50 24 78M76 22Q60 50 76 78"/>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<!-- About Token stand-in: beer (a sticker until its 3D Token is built). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<rect id="glass" x="24" y="26" width="42" height="62" rx="5"/>
+<path id="handle" d="M66 38H76Q84 38 84 46V64Q84 72 76 72H66"/>
+<path id="foam" d="M22 30Q18 18 30 18Q34 10 44 14Q52 8 60 14Q72 12 70 24Q74 32 66 32H26Q22 32 22 30Z"/>
+<g id="cut" stroke-width="9" stroke-linejoin="round"><use href="#glass"/><use href="#handle" stroke-width="17" fill="none"/><use href="#foam"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#1d1a10" stroke="#1d1a10" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#1d1a10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#handle" fill="none" stroke-width="9"/>
+<use href="#handle" fill="none" stroke="#fff8e0" stroke-width="3"/>
+<use href="#glass" fill="#f2b705"/>
+<path d="M34 42V78M46 48V80M56 40V74" fill="none" stroke="#fff8e0" stroke-width="2.5"/>
+<use href="#foam" fill="#fffdf5"/>
+</g>
+</svg>

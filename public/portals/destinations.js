@@ -3,8 +3,6 @@
 
 // Art files live next to this module (relative paths, so the site works under a subpath)
 const art = (path) => new URL(path, import.meta.url).href;
-// A Token whose own art or code isn't made yet shows this sticker
-const STAND_IN = art('tokens/about/stand-in.svg');
 
 export const DESTINATIONS = {
   norte: {
@@ -58,20 +56,21 @@ export const DESTINATIONS = {
     shade: '#8e2a9c', // purple
     // Read by screen readers as the Reveal's name
     title: 'About Antonio',
-    // Tokens in title-letter order (N T O N I O B E N T O). Until each one's art
-    // or code is made, all of them show the stand-in sticker.
+    // Tokens in title-letter order (N T O N I O B E N T O). The 3D ones ('model')
+    // show a stand-in sticker of the same object until their code is written.
     tokens: [
-      { name: 'basketball', kind: 'model', src: STAND_IN },
-      { name: 'tennis ball', kind: 'model', src: STAND_IN },
-      { name: 'speargun + fish', kind: 'sticker', src: STAND_IN },
-      { name: 'beer', kind: 'model', src: STAND_IN },
-      { name: 'Djavan vinyl', kind: 'model', src: STAND_IN },
-      { name: 'Flamengo crest', kind: 'sticker', src: STAND_IN },
-      { name: 'laptop', kind: 'sticker', src: STAND_IN },
-      { name: 'portal swirl', kind: 'sticker', src: STAND_IN },
-      { name: 'Hermeto bobblehead', kind: 'model', src: STAND_IN },
-      { name: 'hang glider', kind: 'sticker', src: STAND_IN },
-      { name: 'bento box', kind: 'model', src: STAND_IN },
+      { name: 'basketball', kind: 'model', src: art('tokens/about/basketball.svg') },
+      { name: 'tennis ball', kind: 'model', src: art('tokens/about/tennis-ball.svg') },
+      { name: 'speargun + fish', kind: 'sticker', src: art('tokens/about/speargun.svg') },
+      { name: 'beer', kind: 'model', src: art('tokens/about/beer.svg') },
+      { name: 'Djavan vinyl', kind: 'model', src: art('tokens/about/djavan-vinyl.svg') },
+      // The official crest (flamengo.svg) wrapped in the sticker look
+      { name: 'Flamengo crest', kind: 'sticker', src: art('tokens/about/flamengo-crest.svg') },
+      { name: 'laptop', kind: 'sticker', src: art('tokens/about/laptop.svg') },
+      { name: 'portal swirl', kind: 'sticker', src: art('tokens/about/portal-swirl.svg') },
+      { name: 'Hermeto bobblehead', kind: 'model', src: art('tokens/about/hermeto-bobblehead.svg') },
+      { name: 'hang glider', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
+      { name: 'bento box', kind: 'model', src: art('tokens/about/bento-box.svg') },
     ],
     // Hero: the book (a closed stand-in for now). It lands in the spread slot
     // and, unlike Norte's, does not spin there.

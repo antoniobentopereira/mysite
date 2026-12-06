@@ -1,0 +1,18 @@
+<!-- About Token: laptop showing </> (Antonio builds things). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<rect id="lid" x="16" y="16" width="68" height="48" rx="5"/>
+<path id="base" d="M12 66H88L96 78Q97 82 93 82H7Q3 82 4 78Z"/>
+<g id="cut" stroke-width="9" stroke-linejoin="round"><use href="#lid"/><use href="#base"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#1d1a10" stroke="#1d1a10" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#1d1a10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#lid" fill="#8e2a9c"/>
+<rect x="22" y="22" width="56" height="36" rx="2" fill="#1d1a10" stroke="none"/>
+<path d="M39 32L30 40L39 48M61 32L70 40L61 48" fill="none" stroke="#f2b705" stroke-width="4"/>
+<path d="M54 29L46 51" fill="none" stroke="#b79ae6" stroke-width="4"/>
+<use href="#base" fill="#e4e6e0"/>
+<path d="M42 73H58" fill="none" stroke="#8e2a9c" stroke-width="3"/>
+</g>
+</svg>

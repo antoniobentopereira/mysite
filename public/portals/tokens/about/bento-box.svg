@@ -1,0 +1,14 @@
+<!-- About Token stand-in: bento box (a sticker until its 3D Token is built). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<rect x="11.5" y="18.5" width="80" height="68" rx="7" fill="#1d1a10" opacity=".22"/>
+<rect class="sticker-edge" x="10" y="16" width="80" height="68" rx="7" fill="#fff"/>
+<g stroke="#1d1a10" stroke-width="3" stroke-linejoin="round">
+<rect x="14" y="20" width="72" height="60" rx="5" fill="#d6232c"/>
+<rect x="19" y="25" width="34" height="50" rx="2" fill="#fffdf5"/>
+<rect x="57" y="25" width="24" height="23" rx="2" fill="#f08a1c"/>
+<rect x="57" y="52" width="24" height="23" rx="2" fill="#14803c"/>
+<circle cx="36" cy="50" r="5" fill="#d6232c" stroke-width="2"/>
+<path d="M61 33H77M61 40H77" fill="none" stroke="#fffdf5" stroke-width="2"/>
+<path d="M62 64Q66 57 70 64Q74 57 77 64" fill="none" stroke="#7ed957" stroke-width="2"/>
+</g>
+</svg>

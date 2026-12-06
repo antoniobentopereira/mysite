@@ -1,7 +1,0 @@
-<!-- About Token stand-in, until each Token's own art is made. Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
-<circle cx="52" cy="53" r="38" fill="#1d1a10" opacity="0.25"/>
-<circle class="sticker-edge" cx="50" cy="50" r="40" fill="#fff"/>
-<circle cx="50" cy="50" r="33" fill="#d6232c" stroke="#1d1a10" stroke-width="3"/>
-<text x="50" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="34" fill="#fffdf5">A</text>
-</svg>

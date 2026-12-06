@@ -1,0 +1,13 @@
+<!-- About Token stand-in: Djavan vinyl (a sticker until its 3D Token is built). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<circle cx="51.5" cy="52.5" r="45" fill="#1d1a10" opacity=".22"/>
+<circle class="sticker-edge" cx="50" cy="50" r="45" fill="#fff"/>
+<circle cx="50" cy="50" r="40" fill="#2a2618" stroke="#1d1a10" stroke-width="3"/>
+<g fill="none" stroke="#4a4636" stroke-width="1.2">
+<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="19"/>
+</g>
+<path d="M28 30Q36 22 46 20" fill="none" stroke="#8a8572" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="13" fill="#d6232c" stroke="#1d1a10" stroke-width="2"/>
+<path d="M42 47H58M44 53H56" stroke="#fffdf5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="2" fill="#1d1a10"/>
+</svg>

@@ -1,0 +1,8 @@
+<!-- About Token stand-in: tennis ball (a sticker until its 3D Token is built). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, tennis-ball yellow. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<circle cx="51.5" cy="52.5" r="39" fill="#1d1a10" opacity=".22"/>
+<circle class="sticker-edge" cx="50" cy="50" r="39" fill="#fff"/>
+<circle cx="50" cy="50" r="34" fill="#d4e157" stroke="#1d1a10" stroke-width="3"/>
+<path d="M22 30Q42 50 22 70M78 30Q58 50 78 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M22 30Q42 50 22 70M78 30Q58 50 78 70" fill="none" stroke="#9e9d24" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

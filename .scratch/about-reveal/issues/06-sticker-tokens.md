@@ -4,13 +4,13 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Five sticker SVGs following the recipe
-- [ ] Flamengo sticker uses the official crest, undistorted
-- [ ] Six stand-in stickers for the 3D Tokens
-- [ ] About block lists all 11 in letter order (N T O N I O B E N T O)
-- [ ] Sticker checks (size, recipe) extended to About, as in the Norte Tokens test
+- [x] Five sticker SVGs following the recipe
+- [x] Flamengo sticker uses the official crest, undistorted
+- [x] Six stand-in stickers for the 3D Tokens
+- [x] About block lists all 11 in letter order (N T O N I O B E N T O)
+- [x] Sticker checks (size, recipe) extended to About, as in the Norte Tokens test
 
 ## Manual checks (Antonio)
 

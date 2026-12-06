@@ -1,0 +1,20 @@
+<!-- About Token: hang glider (flying over São Conrado). Sticker style: white die-cut edge, soft shadow, 3 px ink outline, About palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<defs>
+<path id="wing" d="M6 52Q30 22 50 18Q70 22 94 52Q72 42 50 40Q28 42 6 52Z"/>
+<path id="frame" d="M50 40L36 70H64Z"/>
+<rect id="pilot" x="36" y="56" width="26" height="9" rx="4.5"/>
+<g id="cut" stroke-width="9" stroke-linejoin="round"><use href="#wing"/><use href="#frame"/><use href="#pilot"/><circle cx="66" cy="60" r="5"/></g>
+</defs>
+<use href="#cut" transform="translate(1.5 2.5)" fill="#1d1a10" stroke="#1d1a10" opacity=".22"/>
+<use href="#cut" class="sticker-edge" fill="#fff" stroke="#fff"/>
+<g stroke="#1d1a10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#wing" fill="#f2b705"/>
+<path d="M50 19Q60 24 64 41Q57 40 50 40Q43 40 36 41Q40 24 50 19Z" fill="#d6232c" stroke="none"/>
+<path d="M50 19V40M30 30Q34 36 34 42M70 30Q66 36 66 42" fill="none" stroke-width="2"/>
+<use href="#wing" fill="none"/>
+<use href="#frame" fill="none" stroke-width="2.5"/>
+<use href="#pilot" fill="#8e2a9c"/>
+<circle cx="66" cy="60" r="5" fill="#d6232c"/>
+</g>
+</svg>
