@@ -642,5 +642,6 @@ test('a broken #hash does not stop the portal from working', async ({ page }) =>
 test('the title is still announced as "Antonio Bento"', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('h1')).toHaveAccessibleName('Antonio Bento');
-  await expect(page.locator('h1')).toHaveText(/ANTONIO\s*BENTO/i);
+  // The letters themselves (the handwritten notes in the title are not letters)
+  await expect(page.locator('h1 .line > span')).toHaveText([...'ANTONIOBENTO']);
 });

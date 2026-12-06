@@ -1,6 +1,6 @@
 # Handoff: T Reveal (Norte Ventures case study)
 
-Status: grilled 2026-12-06. Decisions below; next step is the spec.
+Status: closed 2026-12-06 (pending only Antonio's final walkthrough in ticket 09). The Case is built and on the T (spec: `spec.md`, tickets 01-09 in `issues/`).
 
 Starting point for a future `/mattpocock-skills:grill-with-docs` session on the **T Reveal**: the "T" of ANTONIO becomes a Portal letter that leads to Antonio's Norte Ventures case study (landing page + working demo platform). Same family as the Norte (N) Reveal and the About (A) Reveal.
 
@@ -50,17 +50,19 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 
 ## How to connect (checklist for later)
 
-- [ ] Project finished and its output works as static files under a subpath (relative paths, no leading slash).
-- [ ] Output synced into `public/<name>/` (check size, tell Antonio first if it adds a lot to the repo; vc-map is 8.2 MB).
-- [ ] New block in `public/portals/destinations.js` (`letterIndex: 2`, colours, Tokens, Hero, card, Enter control, `url`).
-- [ ] Letter markup in `public/index.html`: T's span gets `class="portal" data-dest="<name>"` and wraps `<a href="<name>/" tabindex="-1">`; matching hidden link in `.sr-nav`.
-- [ ] Focus ring + idle charge colour rules for the T in `public/style.css`.
-- [ ] Token art and Hero code, only if they need new Three.js parts: add to `THREE_PARTS` in `scripts/vendor.js`, then `npm run vendor`.
-- [ ] Row in the Projects table in `STATUS.md`, plus open items updated.
-- [ ] A way back to the homepage from the case study (a small link), if it has none.
-- [ ] Antonio's manual checks as tickable `- [ ]` boxes in the tickets.
+- [x] Project finished and its output works as static files under a subpath (relative paths, no leading slash).
+- [x] Output synced into `public/<name>/` (check size, tell Antonio first if it adds a lot to the repo; vc-map is 8.2 MB).
+- [x] New block in `public/portals/destinations.js` (`letterIndex: 2`, colours, Tokens, Hero, card, Enter control, `url`).
+- [x] Letter markup in `public/index.html`: T's span gets `class="portal" data-dest="<name>"` and wraps `<a href="<name>/" tabindex="-1">`; matching hidden link in `.sr-nav`.
+- [x] Focus ring + idle charge colour rules for the T in `public/style.css`.
+- [x] Token art and Hero code, only if they need new Three.js parts: add to `THREE_PARTS` in `scripts/vendor.js`, then `npm run vendor`.
+- [x] Row in the Projects table in `STATUS.md`, plus open items updated.
+- [x] ~~A way back to the homepage from the case study~~: not added, Antonio's call (Bash is not changed).
+- [x] Antonio's manual checks as tickable `- [ ]` boxes in the tickets.
 
 ## Change log
+
+- 2026-12-06: closed. All 9 tickets built; The Case is on the T. Only the final walkthrough (09) is left for Antonio.
 
 - 2026-12-06: grilled; decisions recorded above.
 
