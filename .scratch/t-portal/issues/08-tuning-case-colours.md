@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (built; waiting for Antonio's manual checks)
+**Status:** done
 
 - [x] Case section with three pickers, applied live
 - [x] Saved locally; absent on a non-local hostname
@@ -12,8 +12,8 @@
 
 ## Manual checks (Antonio)
 
-- [ ] Picking colours locally changes The Case as expected
-- [ ] My picks survive a reload
+- [x] Picking colours locally changes The Case as expected
+- [x] My picks survive a reload
 
 ## Notes (agent, 2026-12-06)
 
