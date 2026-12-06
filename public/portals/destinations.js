@@ -76,18 +76,28 @@ export const DESTINATIONS = {
     // Hero: the book (a closed stand-in for now). It lands in the spread slot
     // and, unlike Norte's, does not spin there.
     hero: { src: art('heroes/about-book.js'), spin: false },
-    // The book's open spread (in place of a card): its pages. Placeholder text
-    // until content.md is copied in (ticket 02 adds the other spreads).
+    // The book's pages (in place of a card): three spreads, built by book.js.
+    // Text from .scratch/about-reveal/content.md; placeholders where it is still blank.
     spread: {
-      bio: [
-        ['Name', 'Antonio Bento'],
-        ['Age', '—'],
-        ['Height', '1.95 m'],
-        ['Weight', '99 kg'],
-        ['Lives in', 'Rio de Janeiro'],
+      hi: {
+        name: 'Antonio Bento de Rabello Pereira',
+        born: '2000-01-20', // the page works out the age
+        height: '1.95 m',
+        weight: '99 kg',
+        livesIn: 'São Conrado, Rio de Janeiro, RJ',
+        hello: "Hi, I'm Antonio.",
+        paragraph: "I'm endlessly curious and hungry to experience great things, whether it's a live solo, a perfect plate of fish, or a place I haven't been yet. The moments that make me feel completely present are usually rare, like the three-pointer that goes in, a small miracle for a big man. I spend my time looking for more of those, and for ways to make them common instead of rare.",
+      },
+      // Four photos, two per page (ticket 03 adds the pictures). Captions are optional.
+      photos: [{ caption: '' }, { caption: '' }, { caption: '' }, { caption: '' }],
+      // Five one-line cool facts
+      facts: [
+        'Placeholder: cool fact one.',
+        'Placeholder: cool fact two.',
+        'Placeholder: cool fact three.',
+        'Placeholder: cool fact four.',
+        'Placeholder: cool fact five.',
       ],
-      hello: "Hi, I'm Antonio.",
-      paragraph: 'Placeholder: a short, simple paragraph about who I am and what I love goes here.',
     },
     // Enter control: the bookmark ribbon. It opens the URL in a new tab and the
     // Reveal stays open.

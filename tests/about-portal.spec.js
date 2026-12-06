@@ -189,8 +189,108 @@ test.describe('the ribbon (Enter control)', () => {
   });
 });
 
+test.describe('spreads and page turning', () => {
+  const spreadIs = (page, name) => expect(revealState(page)).toHaveAttribute('data-reveal-spread', name);
+  const dialog = (page) => page.getByRole('dialog', { name: 'About Antonio' });
+  const next = (page) => dialog(page).getByRole('button', { name: 'Next page' });
+  const prev = (page) => dialog(page).getByRole('button', { name: 'Previous page' });
+  const dot = (page, name) => dialog(page).getByRole('button', { name, exact: true });
+
+  test('starts on Hi; › and ‹ move through Photos and Cool facts, without wrapping', async ({ page }) => {
+    await openAbout(page);
+    await spreadIs(page, 'hi');
+    await expect(dialog(page).getByText('Lives in')).toBeVisible();
+    await next(page).click();
+    await spreadIs(page, 'photos');
+    await expect(dialog(page).locator('.photo-spot:visible')).toHaveCount(4);
+    await next(page).click();
+    await spreadIs(page, 'facts');
+    await expect(dialog(page).getByRole('heading', { name: 'Cool facts' })).toBeVisible();
+    await expect(dialog(page).locator('.facts li:visible')).toHaveCount(5);
+    await expect(next(page)).toHaveAttribute('aria-disabled', 'true'); // the last spread: no wrapping
+    await page.keyboard.press('ArrowRight');
+    await spreadIs(page, 'facts');
+    await prev(page).click();
+    await spreadIs(page, 'photos');
+    await prev(page).click();
+    await spreadIs(page, 'hi');
+    await expect(prev(page)).toHaveAttribute('aria-disabled', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await spreadIs(page, 'hi');
+    await expect(dialog(page).getByRole('heading', { name: "Hi, I'm Antonio." })).toBeVisible();
+  });
+
+  test('turning plays a page flip, which then goes away', async ({ page }) => {
+    await openAbout(page);
+    await next(page).click();
+    await expect(page.locator('.leaf')).toHaveCount(1);
+    await expect(page.locator('.leaf')).toHaveCount(0);
+  });
+
+  test('→ and ← turn pages', async ({ page }) => {
+    await openAbout(page);
+    await page.keyboard.press('ArrowRight');
+    await spreadIs(page, 'photos');
+    await page.keyboard.press('ArrowRight');
+    await spreadIs(page, 'facts');
+    await page.keyboard.press('ArrowLeft');
+    await spreadIs(page, 'photos');
+  });
+
+  test('the dots jump to a spread and mark the current one', async ({ page }) => {
+    await openAbout(page);
+    await expect(dot(page, 'Hi')).toHaveAttribute('aria-current', 'true');
+    await dot(page, 'Cool facts').click();
+    await spreadIs(page, 'facts');
+    await expect(dot(page, 'Cool facts')).toHaveAttribute('aria-current', 'true');
+    await expect(dot(page, 'Hi')).not.toHaveAttribute('aria-current', 'true');
+    await dot(page, 'Photos').click();
+    await spreadIs(page, 'photos');
+  });
+
+  test('the spread resets to Hi when the Reveal opens again', async ({ page }) => {
+    await openAbout(page);
+    await page.keyboard.press('ArrowRight');
+    await spreadIs(page, 'photos');
+    await page.keyboard.press('Escape');
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+    await expect(revealState(page)).toHaveAttribute('data-reveal-spread', '');
+    await portalA(page).click();
+    await spreadIs(page, 'hi');
+  });
+
+  test('the controls stay on screen and clear of the ribbon', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await openAbout(page);
+      const r = await ribbon(page).boundingBox();
+      for (const b of [await prev(page).boundingBox(), await next(page).boundingBox()]) {
+        expect(b.y + b.height).toBeLessThanOrEqual(viewport.height);
+        expect(b.x + b.width <= r.x || b.x >= r.x + r.width).toBe(true);
+      }
+      await page.keyboard.press('Escape');
+      await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+    }
+  });
+});
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
+
+  test('pages turn at once, and the age is worked out from the birth date', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-01-19T12:00:00'));
+    await openAbout(page);
+    const age = page.locator('.stats div', { hasText: 'Age' }).locator('dd');
+    await expect(age).toHaveText('25');
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(revealState(page)).toHaveAttribute('data-reveal-spread', 'photos');
+    await expect(page.locator('.leaf')).toHaveCount(0); // no flip animation
+    await page.clock.setFixedTime(new Date('2026-01-20T12:00:00'));
+    await page.keyboard.press('Escape');
+    await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
+    await portalA(page).click();
+    await expect(age).toHaveText('26');
+  });
 
   test('uses the simple Reveal: lilac, ABOUT, the spread and a working ribbon, no 3D canvas', async ({ page, context }) => {
     await openAbout(page);

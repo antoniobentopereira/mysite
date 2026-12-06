@@ -7,7 +7,8 @@
 //   closing: going back to the homepage
 //
 // The current state is published on <html> as data attributes, so tests (and CSS)
-// can see it: data-reveal-phase, data-reveal-destination, data-reveal-fallback.
+// can see it: data-reveal-phase, data-reveal-destination, data-reveal-fallback, and
+// for a book Destination (About) data-reveal-spread: hi, photos or facts (hi on each open).
 //
 // Two versions of the Reveal share the same HTML stage (close button, word, card
 // or, for a book Destination like About, the spread slot, and the Enter control):
@@ -18,6 +19,7 @@ import { destinationFor } from './destinations.js';
 import { buildLever, wireLever } from './lever.js';
 import { TIMINGS, timeline, CLOSE_MS } from './choreography.js';
 import { loadLibs } from './libs.js';
+import { buildBook } from './book.js';
 
 const FADE_MS = 220; // keep in sync with the transition in reveal.css
 const LAUNCH_MS = 300; // simple Reveal: the lever's push is seen before the page goes to the Destination
@@ -37,6 +39,7 @@ let fallback = false; // using the simple Reveal
 let timers = [];
 let closing = null; // promise while closing
 let lever = null; // the open Reveal's Enter control
+let book = null; // a book Destination's open pages (book.js)
 let onClose = () => {}; // the open Reveal's close-button handler (kept for replay)
 
 publish();
@@ -48,6 +51,7 @@ function publish() {
   root.dataset.revealPhase = phase;
   root.dataset.revealDestination = current || '';
   root.dataset.revealFallback = String(current ? fallback : false);
+  root.dataset.revealSpread = book ? book.current() : ''; // a book Destination's open spread
   root.classList.toggle('revealing', phase !== 'rest');
 }
 
@@ -227,6 +231,8 @@ function teardown() {
   stage.remove();
   stage = null;
   lever = null;
+  book = null;
+  document.removeEventListener('keydown', onBookKey);
   current = null;
   fallback = false;
   document.querySelector('main')?.removeAttribute('inert');
@@ -267,7 +273,9 @@ function buildStage(name, dest, onRequestClose) {
   // A card, or (a book Destination) the spread slot: the open book's pages
   if (dest.spread) {
     el.classList.add('is-book');
-    el.append(buildSpread(dest.spread));
+    book = buildBook(dest.spread, { onTurn: publish });
+    el.append(book.el);
+    document.addEventListener('keydown', onBookKey);
   } else el.append(buildCard(dest.card));
   // The Enter control is its own big object next to the card, not inside it
   if (dest.enter?.kind === 'lever') {
@@ -330,21 +338,12 @@ function buildCard(card) {
   return el;
 }
 
-// The open book: two pages (side by side on wide screens, top and bottom on phones).
-// For now one spread: the trading-card stat block, then the hello.
-function buildSpread(spread) {
-  const el = document.createElement('section');
-  el.className = 'reveal-spread';
-  el.innerHTML = `
-    <div class="book-page page-left"><dl class="stats"></dl></div>
-    <div class="book-page page-right"><h2></h2><p></p></div>`;
-  const stats = el.querySelector('.stats');
-  for (const [term, value] of spread.bio) {
-    const row = document.createElement('div');
-    row.append(Object.assign(document.createElement('dt'), { textContent: term }), Object.assign(document.createElement('dd'), { textContent: value }));
-    stats.append(row);
-  }
-  el.querySelector('h2').textContent = spread.hello;
-  el.querySelector('.page-right p').textContent = spread.paragraph;
-  return el;
+// ← → turn the open book's pages (not while typing in a field, e.g. the tuning panel)
+function onBookKey(e) {
+  if (!book || phase !== 'open' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (e.key === 'ArrowRight') book.turn(1);
+  else if (e.key === 'ArrowLeft') book.turn(-1);
+  else return;
+  e.preventDefault();
 }

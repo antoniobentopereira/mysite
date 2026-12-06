@@ -409,6 +409,7 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
       shapes.push({ cx: ball.x + ball.w / 2, cy: ball.y + ball.h / 2, r: ball.w / 2 });
     }
     if (part('.ribbon')) shapes.push(layoutBox(part('.ribbon'))); // the ribbon stays reachable
+    if (part('.book-nav')) shapes.push(layoutBox(part('.book-nav'))); // so do the page-turn controls
     const card = part('.reveal-card') ?? part('.reveal-spread'), c = layoutBox(card);
     shapes.push({ x: c.x + inset, y: c.y + inset, w: c.w - 2 * inset, h: c.h - 2 * inset, radius: radiusOf(card) - inset });
     world.setSolids(shapes);
