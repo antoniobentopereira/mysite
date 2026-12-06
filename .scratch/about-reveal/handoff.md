@@ -19,7 +19,43 @@ Read first: `GLOSSARY.md`, `docs/adr/`, `.scratch/letter-portals/` (Norte spec +
 - **Colours**: About uses the site palette at full strength (prototype burst: lilac, book: red).
 - Everything shared with Norte applies: Reveal choreography (burst, chain flip in place, hold, explosion, Hero fly-in), Gravity mode (Zero-g default, Toy box hidden), toon vs. realistic look (chosen: soft realistic), reduced-motion / no-WebGL fallback, Back-button and resize behaviour, manual checklists (Chrome only for now).
 
-## Open questions to grill
+## Decided in the grilling session (2026-12-06)
+
+- Text lives in an HTML card styled as a book page (Norte's card slot). The 3D book is the Hero and shows only decorative pages.
+- Without JS, A links to LinkedIn. With JS, it opens the About Reveal.
+- Three book pages, in this order: Hi, I'm Antonio / Photos / Cool facts.
+- 3D Tokens: basketball, tennis ball, beer, bento box, Hermeto bobblehead (built in code; sticker stand-in first, own ticket). The rest are stickers.
+- Djavan cover: the exact original art, front and back, supplied by Antonio in `public/portals/tokens/about/`.
+- Sound: holding Hermeto or the Djavan vinyl plays a whole song (Antonio supplies the files and has the rights). It fades out on release, resumes where it stopped, loops at the end, plays one song at a time (grabbing the other switches) and stops when the Reveal closes.
+- Djavan vinyl is a 3D Token (sleeve with front and back art, disc peeking out). This overrides "LPs stay 2D".
+- Flamengo crest: official file from Antonio, given the sticker look.
+- Colours: lilac burst, red book, purple shade. The tuning panel (T) gets colour options to try others.
+- Ribbon pull: LinkedIn opens in a new tab; the book stays put with a flutter; the ribbon springs back; the Reveal stays open.
+- The book does not spin: it stays open, facing the visitor, with a gentle float.
+- Page turning: ‹ › arrows, swipe, ← → keys, 3 dots. The 3D book flips a page to match.
+- Photos page: 4 photos of Antonio (`photo-1` to `photo-4` in `public/portals/tokens/about/`), converted to WebP at about 40–60 KB each; the originals are replaced, not kept next to them. Look: taped into the book with 4 small strips of tape on the corners, each photo slightly tilted so it looks casual.
+- Art files received: `djavan-front.jpeg`, `djavan-back.webp`, `flamengo.svg` (same folder). The Djavan images get shrunk when the vinyl is built.
+- Facts page: 5 one-line facts written by Antonio.
+- Hi page: simple and inspirational, starting from the prototype draft. Includes a small bio: full name, age, height, weight, lives in.
+- Bio values and all page text live in `.scratch/about-reveal/content.md` (birth date 20/01/2000, 1.95 m, 99 kg). The age is worked out from the birth date. Bio shown as a trading-card stat block.
+- Songs saved: `public/portals/tokens/about/djavan.mp3` (3.6 MB), `hermeto.mp3` (2.3 MB). A song downloads on the first grab only.
+- While playing: Hermeto's head wobbles; the Djavan disc slides halfway out of the sleeve's side and spins.
+- Tuning panel (T): About colour presets plus pickers, and page layout options.
+- The book opens to a two-page spread; each section (Hi / Photos / Facts) is one spread, so 3 spreads. **This replaces the separate card.**
+- Handoff: the 3D book flies in, lands centred and opens; once flat and open, an HTML spread takes over in exactly the same spot (3D book hidden behind it). Page turns and the gentle float happen on the HTML spread. On close it switches back to 3D, closes and flies away.
+- Phones: the book opens upward like a notepad (top page + bottom page).
+- Default spreads (left / right): Hi = stat block / "Hi, I'm Antonio." + paragraph; Photos = 2 taped photos / 2 taped photos; Facts = title + facts 1–2 / facts 3–5.
+- Tuning panel: 2–3 layout variants per spread (e.g. stats side, photo arrangement and tilt amount, list vs handwritten notes) plus paper choice (plain, lined, dotted).
+- ABOUT is on the front cover as the book flies in, then spells out above the open book, like NORTE.
+- Turning: the right page flips over to the left (on phones the bottom page flips up).
+- Idle charge colour for the A: red.
+- The open spread is a solid for the Tokens, like Norte's card: Tokens never go behind it but may clip slightly into its edges.
+- The 3D-to-HTML handoff is recorded in `docs/adr/0003-about-book-hands-off-to-html.md`.
+- Grilling done (2026-12-06). Waiting on Antonio: only the blanks in `content.md` (all art, photos and songs received). Spec written: `.scratch/about-reveal/spec.md` (2026-12-06). 12 tickets written in `.scratch/about-reveal/issues/` (2026-12-06). Next: build ticket 01.
+- The ribbon hangs from the bottom of the book, like a bookmark ribbon sewn into a real book.
+- Simple version (reduced motion / no 3D): lilac background, the book's spreads, the ribbon; no Tokens, no music.
+
+## Open questions to grill (all answered on 2026-12-06, see above)
 
 - How visitors move between book pages (turn by click / swipe / arrows?) and how many pages.
 - Photos: which, how many, size budget, who supplies them.

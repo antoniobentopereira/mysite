@@ -13,7 +13,7 @@ A letter of the homepage title that leads to a Destination.
 _Avoid_: Active letter, link letter
 
 **Destination**:
-The page or experiment a Portal letter leads to (e.g. About, Norte).
+The page or experiment a Portal letter leads to (e.g. About, Norte). For now, About's Destination is Antonio's LinkedIn profile, opened in a new tab; the About Reveal itself is the About.
 _Avoid_: Target, project page
 
 **Reveal**:
