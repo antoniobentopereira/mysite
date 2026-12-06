@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-human (manual checks below)
+**Status:** done
 
 - [x] Four 3D Tokens built in code, soft realistic look
 - [x] Each fits its box and disposes cleanly (Token contract test extended to About)
@@ -12,4 +12,4 @@
 
 ## Manual checks (Antonio)
 
-- [ ] Each one is recognisable while tumbling and when grabbed
+- [x] Each one is recognisable while tumbling and when grabbed
