@@ -490,6 +490,57 @@
 .reveal[data-dest="case"] .reveal-kicker { color: var(--reveal-bg); font-weight: 800; letter-spacing: 0.18em; }
 .reveal[data-dest="case"] .reveal-card h2 { color: var(--reveal-bg); font-size: 2.4rem; letter-spacing: -0.02em; }
 .reveal[data-dest="case"] .reveal-summary { margin-bottom: 1.1em; }
+/* Padding as variables, so the video stub can reach the card's edges */
+.reveal[data-dest="case"] .reveal-card { --px: 1.1rem; --pb: 1rem; padding: 1rem var(--px) var(--pb); }
+@media (min-width: 761px) {
+  .reveal[data-dest="case"] .reveal-card { --px: 1.4rem; --pb: 1.25rem; padding: 1.25rem var(--px) var(--pb); }
+}
+/* The video link: a lime tear-off stub at the bottom of the black card, like a
+   ticket's, with a perforated line and a big play button */
+.reveal-video {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.2rem calc(-1 * var(--px)) calc(-1 * var(--pb));
+  padding: 1.15rem var(--px) 1rem;
+  background: var(--reveal-bg);
+  color: var(--reveal-shade);
+  text-decoration: none;
+  border-radius: 0 0 10px 10px;
+}
+.reveal-video::before { /* the perforation */
+  content: "";
+  position: absolute;
+  inset: 0.35rem 0.6rem auto;
+  border-top: 3px dashed var(--reveal-shade);
+  opacity: 0.35;
+}
+.reveal-video-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--reveal-shade);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reveal-video-play::after { /* the triangle */
+  content: "";
+  margin-left: 0.25rem;
+  border-style: solid;
+  border-width: 0.7rem 0 0.7rem 1.15rem;
+  border-color: transparent transparent transparent var(--reveal-bg);
+}
+.reveal-video-text { display: flex; flex-direction: column; gap: 0.2rem; }
+.reveal-video strong { font-size: 1.35rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+.reveal-video small { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.7; }
+.reveal-video:hover .reveal-video-play { transform: scale(1.12) rotate(-6deg); }
+.reveal-video:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-video-play { transition: none; }
+}
 /* The progress bar (the Enter control), lime on the black card: Questions ✓,
    Case ② (the only control), then three dashed, inert steps. Drag the line end
    into the Case box, or tap it: the check stamps in and the line goes solid. */

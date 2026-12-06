@@ -164,6 +164,12 @@ export const DESTINATIONS = {
       opening: 'Opening Bash…',
     },
     url: 'bash/',
+    // A big link at the bottom of the card to my YouTube video about the case (new tab)
+    video: {
+      href: 'https://youtu.be/b-p-B6L-StU',
+      title: 'Watch me explain the case',
+      note: 'YouTube · opens in a new tab',
+    },
   },
 };
 

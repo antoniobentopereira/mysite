@@ -335,6 +335,8 @@ function buildStage(name, dest, onRequestClose) {
     el.querySelector('.reveal-card').append(control);
     enterControl = wireProgress(control, launch);
   }
+  // A video link as a tear-off stub at the bottom of the card (The Case)
+  if (dest.video && !dest.spread) el.querySelector('.reveal-card').append(buildVideo(dest.video));
   // A Destination whose Hero is its word (The Case) has a real heading instead:
   // visually hidden while the 3D Hero shows it, plain text in the simple version
   if (dest.heading) {
@@ -392,6 +394,18 @@ function buildCard(card) {
   el.querySelector('h2').textContent = card.title;
   el.querySelector('.reveal-summary').textContent = card.summary;
   return el;
+}
+
+function buildVideo(video) {
+  const a = document.createElement('a');
+  a.className = 'reveal-video';
+  a.href = video.href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.innerHTML = '<span class="reveal-video-play" aria-hidden="true"></span><span class="reveal-video-text"><strong></strong><small></small></span>';
+  a.querySelector('strong').textContent = video.title;
+  a.querySelector('small').textContent = video.note;
+  return a;
 }
 
 // ← → turn the open book's pages (not while typing in a field, e.g. the tuning panel)
