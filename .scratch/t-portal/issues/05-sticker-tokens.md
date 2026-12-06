@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (built; waiting for Antonio's manual checks)
+**Status:** done
 
 - [x] Seven SVGs in their letter-order slots, each under 30 KB, following the recipe
 - [x] Bash colours (navy, neon pink, mist, world blue)
@@ -12,9 +12,9 @@
 
 ## Manual checks (Antonio)
 
-- [ ] Each sticker is recognisable at Token size
-- [ ] They stand out on the lime background and feel like Bash
-- [ ] They match the sticker style of the N and A Reveals
+- [x] Each sticker is recognisable at Token size
+- [x] They stand out on the lime background and feel like Bash
+- [x] They match the sticker style of the N and A Reveals
 
 ## Notes (agent, 2026-12-06)
 
