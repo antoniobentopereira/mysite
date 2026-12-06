@@ -4,7 +4,7 @@
 
 **Blocked by:** 08
 
-**Status:** ready-for-human (manual checks below)
+**Status:** done
 
 - [x] Grab → plays (fade in); release → fades out and pauses; re-grab resumes from the same spot
 - [x] Loops at the end; only one song at a time; close stops everything
@@ -17,8 +17,8 @@
 
 ## Manual checks (Antonio)
 
-- [ ] Grab and release the vinyl: the fade in and out feels right
-- [ ] Switching between the vinyl and Hermeto switches songs
-- [ ] Closing the Reveal stops the music
-- [ ] The disc sliding out and spinning looks good (including the new printed line on the label)
-- [ ] On a phone: grabbing the vinyl plays sound (iPhones are strict about when sound may start)
+- [x] Grab and release the vinyl: the fade in and out feels right
+- [x] Switching between the vinyl and Hermeto switches songs
+- [x] Closing the Reveal stops the music
+- [x] The disc sliding out and spinning looks good (including the new printed line on the label)
+- [x] On a phone: grabbing the vinyl plays sound (iPhones are strict about when sound may start)
