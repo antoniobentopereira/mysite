@@ -4,20 +4,21 @@
 
 **Blocked by:** 08
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Grab → plays (fade in); release → fades out and pauses; re-grab resumes from the same spot
-- [ ] Loops at the end; only one song at a time; close stops everything
-- [ ] Song files not requested until the first grab (test)
-- [ ] Published playing state
-- [ ] Token contract gains the `playing` flag without breaking Norte Tokens
-- [ ] Vinyl disc slides halfway out and spins while playing, slides back after
-- [ ] Automated grab test if reliable in headless Chrome; otherwise a manual check
-- [ ] No sound in the simple version (no Tokens)
+- [x] Grab → plays (fade in); release → fades out and pauses; re-grab resumes from the same spot
+- [x] Loops at the end; only one song at a time; close stops everything
+- [x] Song files not requested until the first grab (test)
+- [x] Published playing state (`data-reveal-song`)
+- [x] Token contract gains the `playing` flag without breaking Norte Tokens
+- [x] Vinyl disc slides halfway out and spins while playing, slides back after (a small printed line on the label shows the spin)
+- [x] Automated grab test if reliable in headless Chrome; otherwise a manual check (tests/about-music.spec.js)
+- [x] No sound in the simple version (no Tokens)
 
 ## Manual checks (Antonio)
 
 - [ ] Grab and release the vinyl: the fade in and out feels right
 - [ ] Switching between the vinyl and Hermeto switches songs
 - [ ] Closing the Reveal stops the music
-- [ ] The disc sliding out and spinning looks good
+- [ ] The disc sliding out and spinning looks good (including the new printed line on the label)
+- [ ] On a phone: grabbing the vinyl plays sound (iPhones are strict about when sound may start)

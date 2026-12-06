@@ -66,6 +66,28 @@ test('the Djavan vinyl\'s disc peeks out of the sleeve\'s side and slides out on
   token.dispose();
 });
 
+test('while its song plays the vinyl slides its disc out and spins it, then slides it back', async () => {
+  const THREE = await import('three');
+  const { createToken } = await import(file('djavan-vinyl.js').href);
+  const token = createToken(THREE);
+  const right = () => new THREE.Box3().setFromObject(token.object, true).max.x;
+  const resting = right();
+  const spinOf = () => { // the disc's turn, read from its label mark's direction
+    const mark = token.object.getObjectByName('label-mark');
+    const p = mark.getWorldPosition(new THREE.Vector3()), c = mark.parent.getWorldPosition(new THREE.Vector3());
+    return Math.atan2(p.y - c.y, p.x - c.x);
+  };
+  const play = (ms, playing) => { for (let t = 0; t < ms; t += 16) token.update(16, { target: null, turn: 0, playing }); };
+  play(100, true);
+  const spin = spinOf();
+  play(1500, true);
+  expect(right()).toBeGreaterThan(resting + 0.2); // halfway out
+  expect(spinOf()).not.toBeCloseTo(spin, 2); // turning
+  play(2000, false);
+  expect(right()).toBeCloseTo(resting, 2); // back in its sleeve
+  token.dispose();
+});
+
 for (const { name, src } of SOLID) {
   test(`the ${name} 3D Token fits its 1-unit box and cleans up after itself`, async () => {
     const THREE = await import('three');
@@ -76,7 +98,8 @@ for (const { name, src } of SOLID) {
     for (const axis of ['x', 'y', 'z']) {
       expect(Math.max(-box.min[axis], box.max[axis])).toBeLessThanOrEqual(0.55);
     }
-    token.update?.(16, { target: null, turn: 0 });
+    token.update?.(16, { target: null, turn: 0, playing: false });
+    token.update?.(16, { target: null, turn: 0, playing: true }); // a Token with a song hears it is playing
     expect(() => token.dispose()).not.toThrow();
   });
 }

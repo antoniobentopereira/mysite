@@ -1,7 +1,9 @@
 // About Token: the Djavan (1978) vinyl, built in code. A thin square sleeve with
 // the real album front cover on one side and the real back cover on the other,
 // and the black disc peeking out of the open side (the right, seen from the front).
-// slideDisc(amount) slides the disc out: 0 resting, 1 halfway out (ticket 09).
+// While its song plays (aim.playing) the disc slides halfway out and spins like
+// a record; after, it stops and slides back in. slideDisc(amount) sets the slide
+// directly: 0 resting, 1 halfway out.
 // Follows the 3D Token contract described in tokens/norte/compass.js.
 
 const SIZE = 0.84; // sleeve width and height
@@ -11,6 +13,9 @@ const DISC = 0.008; // disc thickness
 const PEEK = 0.1; // how far the disc sticks out of the sleeve when resting
 const REST = SIZE / 2 + PEEK - R; // disc centre x when resting
 const OUT = SIZE / 2; // disc centre x when halfway out
+const SLIDE_MS = 220; // how quickly the disc slides out or back (time constant)
+const SPIN = (33.3 / 60) * 2 * Math.PI; // 33⅓ rpm, in radians per second
+const SPIN_MS = 350; // how quickly it gets up to speed, or stops
 
 export function createToken(THREE) {
   const object = new THREE.Group();
@@ -44,6 +49,7 @@ export function createToken(THREE) {
   const vinyl = mat(new THREE.MeshPhysicalMaterial({ color: '#0c0b08', roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 }));
   const groove = mat(new THREE.MeshStandardMaterial({ color: '#2b2920', roughness: 0.35 }));
   const label = mat(new THREE.MeshStandardMaterial({ color: '#d9822b', roughness: 0.6 }));
+  const ink = mat(new THREE.MeshStandardMaterial({ color: '#5a2a0c', roughness: 0.7 }));
 
   const record = new THREE.Group();
   record.rotation.set(-0.12, -0.28, 0); // turned a little so the sleeve's edge and the disc show
@@ -62,14 +68,26 @@ export function createToken(THREE) {
     for (const r of [0.37, 0.3, 0.23]) add(disc, new THREE.TorusGeometry(r, 0.0025, 4, 96), groove, [0, 0, z]);
     const l = add(disc, new THREE.CircleGeometry(0.13, 48), label, [0, 0, z]);
     if (side < 0) l.rotation.y = Math.PI; // face the back
+    // A printed line on the label, so you can see the disc turn
+    const mark = add(disc, new THREE.PlaneGeometry(0.14, 0.022), ink, [0, 0.065, z + side * 0.0005]);
+    if (side < 0) mark.rotation.y = Math.PI;
+    else mark.name = 'label-mark';
     const hole = add(disc, new THREE.CircleGeometry(0.012, 16), vinyl, [0, 0, z + side * 0.001]);
     if (side < 0) hole.rotation.y = Math.PI;
   }
 
+  const slideDisc = (amount) => { disc.position.x = REST + Math.min(Math.max(amount, 0), 1) * (OUT - REST); };
+  let out = 0, speed = 0; // how far out (0 to 1), and how fast it spins (rad/s)
+
   return {
     object,
-    slideDisc(amount) {
-      disc.position.x = REST + Math.min(Math.max(amount, 0), 1) * (OUT - REST);
+    slideDisc,
+    update(dt, { playing = false } = {}) {
+      const ease = (ms) => 1 - Math.exp(-dt / ms);
+      out += ((playing ? 1 : 0) - out) * ease(SLIDE_MS);
+      speed += ((playing ? SPIN : 0) - speed) * ease(SPIN_MS);
+      slideDisc(out);
+      disc.rotation.z -= speed * (dt / 1000); // clockwise, seen from the front
     },
     dispose() {
       images.forEach((img) => { img.onload = null; });

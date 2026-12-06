@@ -8,7 +8,8 @@
 //
 // The current state is published on <html> as data attributes, so tests (and CSS)
 // can see it: data-reveal-phase, data-reveal-destination, data-reveal-fallback, and
-// for a book Destination (About) data-reveal-spread: hi, photos or facts (hi on each open).
+// for a book Destination (About) data-reveal-spread: hi, photos or facts (hi on each open),
+// and data-reveal-song: the song playing (djavan, hermeto) or empty.
 //
 // Two versions of the Reveal share the same HTML stage (close button, word, card
 // or, for a book Destination like About, the spread slot, and the Enter control):
@@ -21,6 +22,7 @@ import { buildRibbon, wireRibbon } from './ribbon.js';
 import { TIMINGS, timeline, CLOSE_MS } from './choreography.js';
 import { loadLibs } from './libs.js';
 import { buildBook } from './book.js';
+import { createMusic } from './music.js';
 
 const FADE_MS = 220; // keep in sync with the transition in reveal.css
 const LAUNCH_MS = 300; // simple Reveal: the lever's push is seen before the page goes to the Destination
@@ -41,6 +43,7 @@ let timers = [];
 let closing = null; // promise while closing
 let enterControl = null; // the open Reveal's Enter control (the lever, or a book's ribbon)
 let book = null; // a book Destination's open pages (book.js)
+let music = null; // the open Reveal's songs (held Tokens play theirs)
 let onClose = () => {}; // the open Reveal's close-button handler (kept for replay)
 
 publish();
@@ -53,6 +56,7 @@ function publish() {
   root.dataset.revealDestination = current || '';
   root.dataset.revealFallback = String(current ? fallback : false);
   root.dataset.revealSpread = book ? book.current() : ''; // a book Destination's open spread
+  root.dataset.revealSong = music?.playing() ?? '';
   root.classList.toggle('revealing', phase !== 'rest');
 }
 
@@ -71,6 +75,7 @@ export function open(name, { instant = false, onRequestClose = () => {} } = {}) 
   onClose = onRequestClose;
   phase = 'intro';
   fallback = reduced.matches;
+  music = createMusic({ onChange: publish });
   stage = buildStage(name, dest, onRequestClose);
   stage.classList.toggle('is-3d', !fallback);
   document.body.append(stage);
@@ -124,6 +129,7 @@ function startScene(libs, dest) {
 }
 
 function createSceneFor(libs, dest, letters) {
+  const songOf = (i) => dest.tokens[i]?.song;
   // scene.js comes with the libraries, so the Rest state never downloads it
   return libs.createScene(libs, {
     color: dest.color,
@@ -143,6 +149,10 @@ function createSceneFor(libs, dest, letters) {
     },
     // A book: the HTML spread takes over from the open 3D book, or (closing) hands back
     onHandoff: (open) => stage?.classList.toggle('is-handed', open),
+    // A Token with a song plays it while held
+    onGrab: (i) => { const song = songOf(i); if (song) music?.play(song); },
+    onRelease: (i) => { const song = songOf(i); if (song) music?.release(song.id); },
+    isPlaying: (i) => !!songOf(i) && music?.playing() === songOf(i).id,
   });
 }
 
@@ -150,6 +160,7 @@ function createSceneFor(libs, dest, letters) {
 function useFallback() {
   if (!stage || fallback || phase === 'closing') return;
   fallback = true;
+  music?.stop(); // the simple Reveal has no Tokens, so no music
   scene?.destroy();
   scene = null;
   root.classList.remove('reveal-live');
@@ -220,6 +231,7 @@ export function close() {
   if (phase === 'rest') return Promise.resolve();
   if (closing) return closing;
   clearTimers();
+  music?.stop();
   phase = 'closing';
   publish();
   stage.classList.remove('is-word', 'is-open');
@@ -245,6 +257,8 @@ function teardown() {
   stage = null;
   enterControl = null;
   book = null;
+  music?.stop();
+  music = null;
   document.removeEventListener('keydown', onBookKey);
   current = null;
   fallback = false;

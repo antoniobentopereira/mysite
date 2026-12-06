@@ -37,7 +37,7 @@ for (const { name, src } of SOLID) {
     for (const axis of ['x', 'y', 'z']) {
       expect(Math.max(-box.min[axis], box.max[axis])).toBeLessThanOrEqual(0.55);
     }
-    token.update?.(16, { target: null, turn: 0 });
+    token.update?.(16, { target: null, turn: 0, playing: false }); // Norte Tokens have no song: the flag is always false
     expect(() => token.dispose()).not.toThrow();
   });
 }

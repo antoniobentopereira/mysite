@@ -82,13 +82,16 @@ function buildStudio(THREE, renderer, color) {
  *   onFirstFrame: called once the scene covers the title (time to hide it)
  *   onHandoff(open): a book Hero (About) lies open and flat (true): the HTML spread
  *     shows in its place and the 3D book hides; false: closing, the 3D book is back (ADR 0003)
+ *   onGrab(i) / onRelease(i): Token i (index in `tokens`) was grabbed / let go, heard
+ *     during the press itself (so a song may start)
+ *   isPlaying(i): is Token i's song playing? 3D Tokens hear it as aim.playing
  * Returns { canvas, launchMs, finish(), launch(), land(), close() -> Promise, destroy() },
  * or null without WebGL.
  *
  * Resizing the window (or rotating a phone) re-lays everything out to the new
  * screen. While the tab is hidden the scene and its physics are paused.
  */
-export function createScene(libs, { color, letters, heroIndex, tokens: tokenList, hero: heroModule, heroColor, heroSpins = true, stage, P, mode, atEnd, onFirstFrame, onHandoff }) {
+export function createScene(libs, { color, letters, heroIndex, tokens: tokenList, hero: heroModule, heroColor, heroSpins = true, stage, P, mode, atEnd, onFirstFrame, onHandoff, onGrab, onRelease, isPlaying = () => false }) {
   const { THREE, Matter } = libs;
   const { createHero, letterBounds, BOX: HERO_BOX, TILT: HERO_TILT, ARROW_DIR } = heroModule;
   // How it lands (a book: spins in, ends facing the visitor), else it lands turned
@@ -283,11 +286,11 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
     ball ??= stage.querySelector('.lever-ball');
     const r = ball?.getBoundingClientRect();
     const at = r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
-    for (const tk of tokens) {
-      if (!tk.solid?.model.update || !tk.pose.back) continue;
+    tokens.forEach((tk, i) => {
+      if (!tk.solid?.model.update || !tk.pose.back) return;
       const p = tk.pose;
-      tk.solid.model.update(dt, { target: at && Math.atan2(at.y - p.y, at.x - p.x), turn: p.rz });
-    }
+      tk.solid.model.update(dt, { target: at && Math.atan2(at.y - p.y, at.x - p.x), turn: p.rz, playing: isPlaying(i) });
+    });
   }
 
   // ---------- Hero: the clicked letter becomes a solid 3D object ----------
@@ -424,7 +427,12 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   }
 
   // ---------- Physics ----------
-  const world = createWorld(Matter, P, { mode, element: stage });
+  const tokenOf = (body) => tokens.findIndex((tk) => tk.body === body);
+  const world = createWorld(Matter, P, {
+    mode, element: stage,
+    onGrab: (body) => onGrab?.(tokenOf(body)),
+    onRelease: (body) => onRelease?.(tokenOf(body)),
+  });
   let exploded = false, solid = false;
   // Where an element of the stage sits, without its transform (the card still
   // slides in when it becomes solid). The stage is fixed at the top left.

@@ -8,6 +8,8 @@
 //
 // Visitors grab and fling Tokens with mouse or finger on `element` (the Reveal's
 // stage). Only Tokens can be grabbed, never the walls or the hitboxes.
+// onGrab(body) and onRelease(body) hear about it during the press and the
+// release themselves, so they may start sound (browsers want a press for that).
 
 const STEP = 1000 / 60; // fixed physics step (ms); speeds are in px per step
 const MAX_SPEED = 40;
@@ -15,8 +17,8 @@ const WALL = 400; // wall thickness, so fast Tokens can't tunnel out
 const TOKEN = 0x0002; // collision category of Tokens (walls and hitboxes keep the default, 1)
 const MOUSE_EVENTS = ['mousemove', 'mousedown', 'mouseup', 'touchmove', 'touchstart', 'touchend', 'wheel', 'mousewheel', 'DOMMouseScroll'];
 
-export function createWorld(Matter, P, { mode = 'zerog', element } = {}) {
-  const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Query, Vertices } = Matter;
+export function createWorld(Matter, P, { mode = 'zerog', element, onGrab, onRelease } = {}) {
+  const { Engine, Bodies, Body, Composite, Events, Mouse, MouseConstraint, Query, Vertices } = Matter;
   const engine = Engine.create();
   // Gravity and drag are read every update, so the tuning panel changes them live
   const gravity = () => (mode === 'toy' ? P.gravity : 0);
@@ -76,10 +78,17 @@ export function createWorld(Matter, P, { mode = 'zerog', element } = {}) {
       constraint: { stiffness: 0.15, damping: 0.1, render: { visible: false } },
     });
     Composite.add(engine.world, grab);
+    Events.on(grab, 'startdrag', (e) => onGrab?.(e.body));
+    Events.on(grab, 'enddrag', (e) => onRelease?.(e.body));
   }
-  // Matter only hears a release on the stage: one outside the window lets go too
-  const releaseOutside = (e) => { if (!element.contains(e.target)) mouse.mouseup(e); };
-  if (element) addEventListener('mouseup', releaseOutside);
+  // Matter picks up or lets go at its next step; do it right away instead, inside
+  // the press or release (listened to after Matter's own, so the mouse has moved)
+  const pickNow = () => MouseConstraint.update(grab, Composite.allBodies(engine.world));
+  const PRESS_EVENTS = ['mousedown', 'touchstart', 'mouseup', 'touchend'];
+  if (element) PRESS_EVENTS.forEach((n) => element.addEventListener(n, pickNow));
+  // Matter only hears a release on the stage: one outside it lets go too
+  const releaseOutside = (e) => { if (!element.contains(e.target)) { mouse.mouseup(e); pickNow(); } };
+  if (element) ['mouseup', 'touchend'].forEach((n) => addEventListener(n, releaseOutside));
 
   return {
     /**
@@ -175,8 +184,9 @@ export function createWorld(Matter, P, { mode = 'zerog', element } = {}) {
           element.removeEventListener(n, mouse.mousedown);
           element.removeEventListener(n, mouse.mouseup);
         });
+        PRESS_EVENTS.forEach((n) => element.removeEventListener(n, pickNow));
         element.style.cursor = '';
-        removeEventListener('mouseup', releaseOutside);
+        ['mouseup', 'touchend'].forEach((n) => removeEventListener(n, releaseOutside));
       }
       Composite.clear(engine.world, false);
       Engine.clear(engine);

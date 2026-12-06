@@ -58,17 +58,18 @@ export const DESTINATIONS = {
     title: 'About Antonio',
     // Tokens in title-letter order (N T O N I O B E N T O). A 3D Token ('model')
     // whose code isn't written yet shows a stand-in sticker of the same object.
+    // A Token with a song plays it while it is held (music.js; downloaded at the first grab).
     tokens: [
       { name: 'basketball', kind: 'model', src: art('tokens/about/basketball.js') },
       { name: 'tennis ball', kind: 'model', src: art('tokens/about/tennis-ball.js') },
       { name: 'speargun + fish', kind: 'sticker', src: art('tokens/about/speargun.svg') },
       { name: 'beer', kind: 'model', src: art('tokens/about/beer.js') },
-      { name: 'Djavan vinyl', kind: 'model', src: art('tokens/about/djavan-vinyl.js') },
+      { name: 'Djavan vinyl', kind: 'model', src: art('tokens/about/djavan-vinyl.js'), song: { id: 'djavan', src: art('tokens/about/djavan.mp3') } },
       // The official crest (flamengo.svg) wrapped in the sticker look
       { name: 'Flamengo crest', kind: 'sticker', src: art('tokens/about/flamengo-crest.svg') },
       { name: 'laptop', kind: 'sticker', src: art('tokens/about/laptop.svg') },
       { name: 'portal swirl', kind: 'sticker', src: art('tokens/about/portal-swirl.svg') },
-      { name: 'Hermeto bobblehead', kind: 'model', src: art('tokens/about/hermeto-bobblehead.svg') },
+      { name: 'Hermeto bobblehead', kind: 'model', src: art('tokens/about/hermeto-bobblehead.svg'), song: { id: 'hermeto', src: art('tokens/about/hermeto.mp3') } },
       { name: 'hang glider', kind: 'sticker', src: art('tokens/about/hang-glider.svg') },
       { name: 'bento box', kind: 'model', src: art('tokens/about/bento-box.js') },
     ],

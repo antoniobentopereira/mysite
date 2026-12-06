@@ -8,7 +8,9 @@
 //                     flips, tumbles and lights it
 //     update(dt, aim) optional, every frame it is shown: dt ms; aim.target is the
 //                     screen angle (radians, y down) from the Token to the lever's
-//                     ball (null: none), aim.turn how far it is spun on screen
+//                     ball (null: none), aim.turn how far it is spun on screen,
+//                     aim.playing whether its song is playing (always false
+//                     for a Token without one)
 //     dispose()
 import { createNeedle } from '../../needle.js';
 
