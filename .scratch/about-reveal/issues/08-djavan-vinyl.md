@@ -4,13 +4,17 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (manual checks below)
 
-- [ ] Sleeve shows the exact front and back art as it tumbles
-- [ ] Disc peeks out of one side
-- [ ] Textures are small (roughly 30–60 KB each); originals replaced
-- [ ] Fits its box and disposes cleanly (Token contract test)
-- [ ] Any new Three.js parts added to the trimmed build
+- [x] Sleeve shows the exact front and back art as it tumbles
+- [x] Disc peeks out of one side
+- [x] Textures are small (roughly 30–60 KB each); originals replaced (512 px WebP: front 35 KB, back 26 KB)
+- [x] Fits its box and disposes cleanly (Token contract test)
+- [x] Any new Three.js parts added to the trimmed build (`Texture`, +14 bytes)
+
+For 09: the Token has `slideDisc(amount)` (0 resting, 1 halfway out of the sleeve). Spin the disc in `update`.
+
+Budget: the covers took the first About Reveal to ~492 KB compressed, so its limit was raised from 450 to 520 KB (Antonio's call; spec and test updated).
 
 ## Manual checks (Antonio)
 

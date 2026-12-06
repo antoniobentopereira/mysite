@@ -39,8 +39,31 @@ for (const { name, kind, src } of TOKENS.filter((t) => t.src.endsWith('.svg'))) 
 // createToken contract (see tokens/norte/compass.js)
 const SOLID = TOKENS.filter((t) => t.kind === 'model' && t.src.endsWith('.js'));
 
-test('the 3D Tokens built in code include the basketball, tennis ball, beer and bento box', () => {
-  expect(SOLID.map((t) => t.name)).toEqual(expect.arrayContaining(['basketball', 'tennis ball', 'beer', 'bento box']));
+test('the 3D Tokens built in code include the basketball, tennis ball, beer, bento box and Djavan vinyl', () => {
+  expect(SOLID.map((t) => t.name)).toEqual(expect.arrayContaining(['basketball', 'tennis ball', 'beer', 'bento box', 'Djavan vinyl']));
+});
+
+test('the Djavan covers are small WebP textures and the big originals are gone', async () => {
+  const { stat } = await import('node:fs/promises');
+  for (const side of ['front', 'back']) {
+    const { size } = await stat(file(`djavan-${side}.webp`));
+    expect(size).toBeLessThan(60 * 1024);
+    expect(size).toBeGreaterThan(15 * 1024); // still sharp enough to read
+  }
+  await expect(stat(file('djavan-front.jpeg'))).rejects.toThrow();
+});
+
+test('the Djavan vinyl\'s disc peeks out of the sleeve\'s side and slides out on demand', async () => {
+  const THREE = await import('three');
+  const { createToken } = await import(file('djavan-vinyl.js').href);
+  const token = createToken(THREE);
+  const right = () => new THREE.Box3().setFromObject(token.object, true).max.x;
+  const resting = right();
+  token.slideDisc(1); // halfway out of the sleeve (ticket 09 plays it like this)
+  expect(right()).toBeGreaterThan(resting + 0.2);
+  token.slideDisc(0);
+  expect(right()).toBeCloseTo(resting, 5);
+  token.dispose();
 });
 
 for (const { name, src } of SOLID) {
@@ -63,12 +86,18 @@ test('opening the About Reveal loads the 3D Tokens\' own code', async ({ page })
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) errors.push(m.text()); });
   const loaded = [];
-  page.on('response', (r) => { if (/tokens\/about\/[\w-]+\.js$/.test(r.url()) && r.ok()) loaded.push(fileName(r.url())); });
+  const covers = [];
+  page.on('response', (r) => {
+    if (/tokens\/about\/[\w-]+\.js$/.test(r.url()) && r.ok()) loaded.push(fileName(r.url()));
+    if (/tokens\/about\/djavan-\w+\.webp$/.test(r.url()) && r.ok()) covers.push(fileName(r.url()));
+  });
   await page.goto('./');
   await page.locator('.title .portal[data-dest="about"] a').click();
   await expect(page.locator('html')).toHaveAttribute('data-reveal-phase', 'open');
   await expect(page.locator('canvas')).toHaveCount(1);
   expect(loaded.sort()).toEqual(SOLID.map((t) => fileName(t.src)).sort());
+  // The vinyl's sleeve shows both real covers
+  await expect.poll(() => covers.sort()).toEqual(['djavan-back.webp', 'djavan-front.webp']);
   expect(errors).toEqual([]);
 });
 

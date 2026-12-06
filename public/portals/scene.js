@@ -653,7 +653,8 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
       tokens.forEach((tk) => tk.solid?.model.dispose());
       studio.dispose();
       textures.forEach((t) => t.dispose());
-      scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+      // A mesh may have one material or a list (one per face, like the vinyl's sleeve)
+      scene.traverse((o) => { o.geometry?.dispose(); [o.material ?? []].flat().forEach((m) => m.dispose()); });
       renderer.dispose();
       canvas.remove();
     },

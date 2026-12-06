@@ -63,7 +63,7 @@ export const DESTINATIONS = {
       { name: 'tennis ball', kind: 'model', src: art('tokens/about/tennis-ball.js') },
       { name: 'speargun + fish', kind: 'sticker', src: art('tokens/about/speargun.svg') },
       { name: 'beer', kind: 'model', src: art('tokens/about/beer.js') },
-      { name: 'Djavan vinyl', kind: 'model', src: art('tokens/about/djavan-vinyl.svg') },
+      { name: 'Djavan vinyl', kind: 'model', src: art('tokens/about/djavan-vinyl.js') },
       // The official crest (flamengo.svg) wrapped in the sticker look
       { name: 'Flamengo crest', kind: 'sticker', src: art('tokens/about/flamengo-crest.svg') },
       { name: 'laptop', kind: 'sticker', src: art('tokens/about/laptop.svg') },

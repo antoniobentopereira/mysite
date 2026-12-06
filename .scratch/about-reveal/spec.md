@@ -125,7 +125,7 @@ The first A of ANTONIO becomes a **Portal letter** to About. Clicking it starts 
 - **Published state**: next to `data-reveal-phase / -destination / -fallback`, the controller publishes the current spread (`hi`, `photos`, `facts`) and the playing song (`djavan`, `hermeto` or none) on the page.
 - **Tuning panel (local only)**: a new About section: colour presets and three pickers (background, book, shade), 2–3 layout variants per spread, photo tilt amount, and paper (plain, lined, dotted). Saved in localStorage locally only; Antonio's final picks are then written into the About block. Replay replays the open Reveal (About included).
 - **Simple version**: reduced motion, no WebGL or failed library load → lilac background, ABOUT, the HTML spread with page turning and the ribbon, quick fade; no Tokens, no physics, no music.
-- **Loading budget**: the first About Reveal stays under about 450 KB compressed, not counting songs (libraries if not yet loaded, Token art, Djavan textures, photos). Photos load when the Reveal opens; songs on first grab.
+- **Loading budget**: the first About Reveal stays under about 520 KB compressed (raised from 450 KB at ticket 08, when the Djavan covers took it to ~504 KB), not counting songs (libraries if not yet loaded, Token art, Djavan textures, photos). Photos load when the Reveal opens; songs on first grab.
 - **Dependencies**: none new. If image conversion needs a tool, it is a free, dev-only one and Antonio is told what it is.
 
 ## Testing Decisions

@@ -25,6 +25,8 @@ const THREE_PARTS = [
   'LinearFilter',
   // The tennis ball's curved seam: a tube along a smooth closed curve
   'TubeGeometry', 'CatmullRomCurve3',
+  // The Djavan vinyl's sleeve: the real album covers as image textures
+  'Texture',
 ];
 
 await mkdir(OUT, { recursive: true });

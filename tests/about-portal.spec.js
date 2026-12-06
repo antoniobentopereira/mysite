@@ -437,7 +437,7 @@ test.describe('reduced motion', () => {
   });
 });
 
-test('the first About Reveal downloads under ~450 KB compressed, songs not counted', async ({ page, baseURL }) => {
+test('the first About Reveal downloads under ~520 KB compressed, songs not counted', async ({ page, baseURL }) => {
   const { gzipSync } = await import('node:zlib');
   const bodies = []; // everything from our site but songs: the homepage, then the Reveal with its photos
   page.on('response', (r) => {
@@ -452,7 +452,7 @@ test('the first About Reveal downloads under ~450 KB compressed, songs not count
   // Our test server doesn't compress; Cloudflare does (gzip or better)
   const total = (await Promise.all(bodies)).reduce((sum, b) => sum + gzipSync(b).length, 0);
   console.log(`first About Reveal: ${(total / 1024).toFixed(0)} KB compressed`);
-  expect(total).toBeLessThanOrEqual(450 * 1024);
+  expect(total).toBeLessThanOrEqual(520 * 1024);
 });
 
 test('Ctrl-click on A is left to the browser (a new tab), and the homepage stays at rest', async ({ page }) => {
