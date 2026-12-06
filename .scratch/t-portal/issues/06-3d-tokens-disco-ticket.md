@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (built; waiting for Antonio's manual checks)
+**Status:** done
 
 - [x] Both fit their 1-unit box, tumble and can be grabbed and flung
 - [x] Both clean up on dispose (no leaks on repeated open/close)
@@ -12,8 +12,8 @@
 
 ## Manual checks (Antonio)
 
-- [ ] The disco ball reads as a disco ball and catches the light
-- [ ] The ticket reads as an event ticket
+- [x] The disco ball reads as a disco ball and catches the light
+- [x] The ticket reads as an event ticket
 
 ## Notes (agent, 2026-12-06)
 
