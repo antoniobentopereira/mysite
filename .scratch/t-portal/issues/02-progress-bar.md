@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human (agent work done; manual checks left)
+**Status:** done
 
 - [x] Five steps shown; only Case is focusable and operable
 - [x] Drag, tap, Enter and Space all fire it
@@ -14,8 +14,8 @@
 
 ## Manual checks (Antonio)
 
-- [ ] The drag feels playful and the stamp satisfying
-- [ ] The bar looks like the application's progress steps, without copying them exactly
-- [ ] "tick the case →" makes it obvious what to do
-- [ ] At rest the line from Questions into Case is dashed with a short solid end to drag (it goes fully solid when ticked). Is that right, or should it start solid?
-- [ ] The current step (2) is an outlined box with the number; ticked, it fills with the check. Happy with that?
+- [x] The drag feels playful and the stamp satisfying
+- [x] The bar looks like the application's progress steps, without copying them exactly
+- [x] "tick the case →" makes it obvious what to do
+- [x] At rest the line from Questions into Case is dashed with a short solid end to drag (it goes fully solid when ticked). Is that right, or should it start solid?
+- [x] The current step (2) is an outlined box with the number; ticked, it fills with the check. Happy with that?
