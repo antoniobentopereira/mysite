@@ -466,6 +466,23 @@
   .spreads::after { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 3px solid var(--k); margin-left: -1.5px; } /* the spine */
 }
 
+/* Phones: a smaller notepad, so the whole book, its word and its ribbon fit on screen */
+@media (max-width: 760px) {
+  .reveal.is-book .reveal-word { font-size: min(13vw, 8dvh); margin-bottom: 0.6rem; }
+  .reveal-spread { max-width: 330px; margin-bottom: 4rem; --rule: 18px; --sit: 4px; --sit-title: -7px; }
+  .book-page { padding: 0.55rem 0.8rem; }
+  .book-page h2 { font-size: 1.25rem; }
+  .book-page p { font-size: 0.78rem; }
+  .stats div { padding: 0.2rem 0.55rem; }
+  .stats dt { font-size: 0.6rem; }
+  .stats dd { font-size: 0.8rem; }
+  .photos { gap: 0.8rem; padding-inline: 1.6rem; }
+  .photos .photo-spot { width: 76%; justify-self: center; }
+  .facts { font-size: 0.74rem; line-height: 1.25; }
+  [data-facts="notes"] .facts { gap: 0.4em; }
+  [data-facts="notes"] .facts li { padding: 0.3em 0.6em; }
+}
+
 /* 3D Reveal: the 3D book flies in and opens; once it lies open and flat, the HTML
    spread takes its place at once (is-handed, ADR 0003). Its ink (text, photos),
    page controls and ribbon then fade in: the 3D book's pages are blank. (Open

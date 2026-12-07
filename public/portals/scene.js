@@ -465,7 +465,15 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   function makeSolid() {
     solid = true;
     const shapes = [];
-    stage.querySelectorAll('.reveal-word .w').forEach((el) => shapes.push(layoutBox(el)));
+    const letters = [...stage.querySelectorAll('.reveal-word .w')].map(layoutBox);
+    if (innerWidth <= 760 && letters.length) {
+      // Phones: Tokens are big next to the word, so it gets one box round the whole
+      // word with a margin: no Token ever drifts over its letters
+      const pad = S * 0.2;
+      const x = Math.min(...letters.map((b) => b.x)) - pad, y = Math.min(...letters.map((b) => b.y)) - pad;
+      const r = Math.max(...letters.map((b) => b.x + b.w)) + pad, btm = Math.max(...letters.map((b) => b.y + b.h)) + pad;
+      shapes.push({ x, y, w: r - x, h: btm - y, radius: pad });
+    } else shapes.push(...letters);
     const part = (sel) => stage.querySelector(sel);
     const inset = P.solidInset;
     if (heroModule.SOLID) {
