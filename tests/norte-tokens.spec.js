@@ -51,7 +51,7 @@ test('opening the Reveal loads the 3D Tokens\' own code (compass, coin stack, ro
   await page.goto('./');
   await page.locator('.title a[href="vc-map/"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-reveal-phase', 'open');
-  await expect(page.locator('canvas')).toHaveCount(1); // the 3D Reveal, not the simple one
+  await expect(page.locator('.reveal-canvas')).toHaveCount(1); // the 3D Reveal, not the simple one
   expect(loaded.sort()).toEqual(SOLID.map((t) => t.src.split('/').pop()).sort());
   expect(errors).toEqual([]);
 });

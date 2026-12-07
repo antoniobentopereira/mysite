@@ -31,6 +31,9 @@ const THREE_PARTS = [
   'ShapePath',
   // The disco ball's mirror tiles: hundreds of little flat tiles built as one shape
   'BufferGeometry', 'Float32BufferAttribute',
+  // The Norte lever as a 3D arcade joystick: a straight-on camera that lines up
+  // with the HTML lever, film-like light, soft shadows, a tiled grain texture
+  'OrthographicCamera', 'NeutralToneMapping', 'PCFShadowMap', 'RepeatWrapping',
 ];
 
 await mkdir(OUT, { recursive: true });

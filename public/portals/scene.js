@@ -43,7 +43,7 @@ function flipPose(u, dur) {
 // map once: a dark room with a big softbox up left in front, a tall strip light on
 // the right, a thin one above, and a warm glow from the floor in the burst colour.
 // Returns the render target holding it (its .texture goes on scene.environment).
-function buildStudio(THREE, renderer, color) {
+export function buildStudio(THREE, renderer, color) {
   const env = new THREE.Scene();
   const things = [];
   const add = (geometry, material) => { const m = new THREE.Mesh(geometry, material); things.push(m); env.add(m); return m; };

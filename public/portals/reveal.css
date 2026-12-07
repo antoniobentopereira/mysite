@@ -161,6 +161,27 @@
   background: var(--red);
   border: calc(3px * var(--lv)) solid var(--k);
 }
+/* The 3D joystick (joystick3d.js) drawn over the lever: bigger than the button
+   (the ball swings out right, the cabinet's shadow falls on the card). Its sizes
+   match CANVAS there. Once it has drawn, the flat parts stay in place, see-through:
+   they still take the presses and shape the hitboxes. */
+.lever-3d {
+  position: absolute;
+  left: calc(-10px * var(--lv));
+  bottom: calc(-14px * var(--lv));
+  width: calc(160px * var(--lv));
+  height: calc(130px * var(--lv));
+}
+.lever.has-3d .lever-box,
+.lever.has-3d .lever-stick,
+.lever.has-3d .lever-ball {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+.lever.has-3d .lever-box::before,
+.lever.has-3d .lever-box::after { display: none; }
 .lever-label {
   font-weight: 800;
   font-size: 1rem;

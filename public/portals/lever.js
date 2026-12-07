@@ -20,14 +20,34 @@ export function buildLever(label) {
   return el;
 }
 
-/** Wire a lever button. onFire is called once per push; reset() puts it back upright. */
+/**
+ * Wire a lever button. onFire is called once per push; reset() puts it back upright.
+ * dress(THREE): the 3D Reveal is running, so draw the lever as a 3D joystick
+ * (joystick3d.js) over the flat CSS one, which stays as is otherwise (simple Reveal,
+ * no WebGL). destroy() drops that 3D view.
+ */
 export function wireLever(lever, onFire) {
-  const tilt = (amount) => lever.style.setProperty('--tilt', `${amount * MAX_TILT}deg`);
-  return wireDrag(lever, {
+  let view = null, gone = false, last = 0;
+  const held = () => lever.classList.contains('dragging');
+  const tilt = (amount) => {
+    last = amount;
+    lever.style.setProperty('--tilt', `${amount * MAX_TILT}deg`);
+    view?.set(amount, held());
+  };
+  const dress = (THREE) => {
+    if (view || gone) return;
+    import('./joystick3d.js')
+      .then(({ mountJoystick }) => mountJoystick(lever, THREE))
+      .then((v) => { if (gone) v?.destroy(); else { view = v; view?.set(last, held()); } })
+      .catch(() => { /* the CSS lever stays */ });
+  };
+  const destroy = () => { gone = true; view?.destroy(); view = null; };
+  const control = wireDrag(lever, {
     // Forward = to the right; going up or down on the way helps either way
     progress: (dx, dy) => (dx > 0 ? dx + Math.abs(dy) : 0) / (lever.offsetWidth * THROW),
     show: tilt,
     fire: () => { tilt(1); onFire(); },
     fireMidDrag: true, // the lever fires the moment it is fully pushed
   });
+  return { ...control, dress, destroy };
 }

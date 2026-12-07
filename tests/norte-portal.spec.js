@@ -43,11 +43,11 @@ test.describe('opening the Norte Reveal', () => {
     await expect(revealState(page)).toHaveAttribute('data-reveal-destination', 'norte');
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'intro');
     await expect(revealState(page)).toHaveAttribute('data-reveal-fallback', 'false');
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(1);
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open', { timeout: 10_000 });
     // Still the 3D Reveal at the end (building the scene didn't fail and switch to the simple one)
     await expect(revealState(page)).toHaveAttribute('data-reveal-fallback', 'false');
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(1);
     const dialog = page.getByRole('dialog', { name: 'Norte: a VC map' });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('NORTE', { exact: true })).toBeVisible();
@@ -61,7 +61,7 @@ test.describe('opening the Norte Reveal', () => {
     page.on('request', (r) => seen.push({ url: r.url(), loaded: loadedYet }));
     await page.goto('./');
     await portalN(page).click();
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(1);
     const scripts = seen.filter((r) => /\.m?js(\?|$)/.test(r.url));
     expect(scripts.every((r) => r.url.startsWith(new URL('./', page.url()).origin))).toBe(true); // no CDN
     const libs = seen.filter((r) => r.url.includes('/portals/vendor/'));
@@ -75,9 +75,9 @@ test.describe('opening the Norte Reveal', () => {
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open', { timeout: 10_000 });
     await page.keyboard.press('Escape');
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'closing');
-    await expect(page.locator('canvas')).toHaveCount(1); // the reassembly plays in the scene
+    await expect(page.locator('.reveal-canvas')).toHaveCount(1); // the reassembly plays in the scene
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');
-    await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(0);
     await expect(page.locator('.title')).toBeVisible();
   });
 
@@ -126,7 +126,7 @@ test.describe('reduced motion', () => {
     await portalN(page).click();
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
     await expect(revealState(page)).toHaveAttribute('data-reveal-fallback', 'true');
-    await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(0);
   });
 
   test('never downloads the 3D or physics libraries', async ({ page }) => {
@@ -146,7 +146,7 @@ test.describe('when the 3D Reveal cannot run', () => {
     await portalN(page).click();
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
     await expect(revealState(page)).toHaveAttribute('data-reveal-fallback', 'true');
-    await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Norte: a VC map' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Enter Norte: a VC map' })).toBeVisible();
   };
@@ -222,7 +222,7 @@ test('rotating or resizing an open Reveal re-lays it out to the new screen', asy
   await portalN(page).click();
   await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
   await page.setViewportSize({ width: 390, height: 844 }); // a phone, upright
-  const canvas = page.locator('canvas');
+  const canvas = page.locator('.reveal-canvas');
   await expect(canvas).toHaveAttribute('width', '390'); // the scene now draws at the new size
   await expect(canvas).toHaveAttribute('height', '844');
   await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
@@ -246,7 +246,7 @@ test('the first Reveal downloads at most ~300 KB compressed', async ({ page, bas
   await page.goto('./');
   await portalN(page).click();
   await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
-  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect(page.locator('.reveal-canvas')).toHaveCount(1);
   // Our test server doesn't compress; Cloudflare does (gzip or better)
   const total = (await Promise.all(bodies)).reduce((sum, b) => sum + gzipSync(b).length, 0);
   console.log(`first Reveal: ${(total / 1024).toFixed(0)} KB compressed`);
@@ -606,7 +606,7 @@ test.describe('the tuning panel (Antonio only)', () => {
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
     await panel(page).getByRole('button', { name: 'Replay' }).click();
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'intro');
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('.reveal-canvas')).toHaveCount(1);
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'open');
     await page.keyboard.press('Escape'); // still closes as normal
     await expect(revealState(page)).toHaveAttribute('data-reveal-phase', 'rest');

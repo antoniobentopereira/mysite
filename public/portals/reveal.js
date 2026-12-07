@@ -122,6 +122,7 @@ function startScene(libs, dest) {
   }
   if (!scene) { useFallback(); return; }
   stage.before(scene.canvas);
+  enterControl?.dress?.(libs.THREE); // the Norte lever becomes a 3D joystick
   if (phase !== 'intro') return;
   const tl = timeline(TIMINGS, dest.tokens.length);
   later(() => stage.classList.add('is-word'), tl.arriveAt);
@@ -162,6 +163,7 @@ function useFallback() {
   if (!stage || fallback || phase === 'closing') return;
   fallback = true;
   music?.stop(); // the simple Reveal has no Tokens, so no music
+  enterControl?.destroy?.(); // and a flat lever
   scene?.destroy();
   scene = null;
   root.classList.remove('reveal-live');
@@ -257,6 +259,7 @@ function teardown() {
   stage.remove();
   stage = null;
   enterControl?.reset(); // drop a tick still waiting to launch
+  enterControl?.destroy?.(); // the lever's 3D view lets go of its WebGL
   enterControl = null;
   book = null;
   music?.stop();
