@@ -128,28 +128,42 @@ body {
   text-decoration: none;
 }
 
-/* Hidden portal links: invisible, but focusable and read by screen readers */
-.sr-nav a {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* Visible portal links under the intro: same doors as the letters.
+   Each is underlined in its letter's colour, so the link and the letter pair up. */
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  margin-top: 0.6rem;
+  font-weight: 500;
 }
+.doors-label { font-weight: 400; }
+.doors a {
+  --door: var(--blue);
+  padding-block: 0.25rem; /* taller tap target, same look */
+  color: var(--ink);
+  text-decoration: underline 2px var(--door);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness 0.15s ease;
+}
+.doors a[data-dest="about"] { --door: var(--red); }
+.doors a[data-dest="case"]  { --door: var(--yellow); }
+.doors a:hover { text-decoration-thickness: 4px; }
+.doors a:focus-visible { outline: 2px solid var(--door); outline-offset: 3px; border-radius: 2px; }
 
-/* When a hidden portal link has keyboard focus, ring its letter */
-body:has(.sr-nav a[data-dest="norte"]:focus-visible) .portal[data-dest="norte"] {
+/* When a portal link has keyboard focus, ring its letter too */
+body:has(.doors a[data-dest="norte"]:focus-visible) .portal[data-dest="norte"] {
   outline: 4px solid var(--blue);
   outline-offset: 2px;
   border-radius: 0.1em;
 }
-body:has(.sr-nav a[data-dest="about"]:focus-visible) .portal[data-dest="about"] {
+body:has(.doors a[data-dest="about"]:focus-visible) .portal[data-dest="about"] {
   outline: 4px solid var(--red);
   outline-offset: 2px;
   border-radius: 0.1em;
 }
-body:has(.sr-nav a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
+body:has(.doors a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
   outline: 4px solid var(--yellow);
   outline-offset: 2px;
   border-radius: 0.1em;
@@ -283,6 +297,13 @@ body:has(.sr-nav a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
   .bottom-right {
     justify-self: start;
   }
+}
+
+/* Very short screens (phone on its side): no room for everything at the
+   bottom, so the hint goes; the Doors line already does its job */
+@media (max-height: 450px) {
+  .bottom-left .hint { display: none; }
+  .doors { margin-top: 0.3rem; }
 }
 
 /* People who prefer less motion get no animations */

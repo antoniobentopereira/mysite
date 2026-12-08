@@ -213,7 +213,7 @@ export function start() {
 // Play the open Reveal (Norte, About or The Case) again from the start; at rest, open Norte (as a visitor would)
 function replay() {
   if (reveal.replay()) return;
-  if (reveal.getPhase() === 'rest') document.querySelector('.sr-nav a[data-dest]')?.click();
+  if (reveal.getPhase() === 'rest') document.querySelector('.doors a[data-dest="norte"]')?.click();
 }
 
 // Write the values into choreography.js. They are then the defaults, so this
