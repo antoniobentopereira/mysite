@@ -250,8 +250,8 @@ body:has(.sr-nav a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
 /* Phones: no room on the left, so it sits under the A (left of BENTO's B),
    the arrow curling up into the A */
 @media (max-width: 600px) {
-  .note-a { right: auto; bottom: auto; left: 0; top: 96%; flex-direction: column-reverse; transform: rotate(-4deg); }
-  .note-a svg { align-self: flex-end; margin: 0 -0.2em 0.1em 0; transform: scaleY(-1); }
+  .note-a { right: auto; bottom: auto; left: -1em; top: 96%; flex-direction: column-reverse; transform: rotate(-4deg); }
+  .note-a svg { align-self: flex-end; margin: 0 0.4em 0.1em 0; transform: rotate(-50deg) scaleY(-1); }
 }
 /* VC Map: right above the N, with the "Veio da Norte?" question on top */
 .note-n { left: 24%; bottom: 96%; transform: translateX(-50%); }
