@@ -1,0 +1,10 @@
+# Cloudflare cache rules (read by Cloudflare, not served as a page).
+# Files in these folders are build output whose names change whenever their
+# content changes (e.g. index-DEaB8Rhl.js), so browsers may keep them for a year.
+# Never add a folder here whose file names stay the same when the content changes.
+
+/bash/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vc-map/assets/*
+  Cache-Control: public, max-age=31536000, immutable

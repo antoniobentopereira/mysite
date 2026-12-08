@@ -17,7 +17,7 @@ const hashDestination = () => {
   try { name = decodeURIComponent(location.hash.slice(1)); } catch { return null; } // broken #%xx
   return destinationFor(name) ? name : null;
 };
-const portalLink = (name) => document.querySelector(`.doors a[data-dest="${name}"]`);
+const portalLink = (name) => document.querySelector(`.sr-nav a[data-dest="${name}"]`);
 
 function openFromHash({ instant }) {
   const name = hashDestination();
@@ -55,7 +55,7 @@ function onPortalClick(e) {
   openedHere = true;
   location.hash = name; // the hashchange below opens it
 }
-document.querySelectorAll('.title .portal a, .doors a[data-dest]').forEach((a) => a.addEventListener('click', onPortalClick));
+document.querySelectorAll('.title .portal a, .sr-nav a[data-dest]').forEach((a) => a.addEventListener('click', onPortalClick));
 
 window.addEventListener('hashchange', () => {
   if (hashDestination()) {

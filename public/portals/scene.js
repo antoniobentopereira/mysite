@@ -111,8 +111,11 @@ export function createScene(libs, { color, letters, heroIndex, tokens: tokenList
   const probe = document.createElement('canvas').getContext('webgl2');
   if (!probe) return null;
   probe.getExtension('WEBGL_lose_context')?.loseContext(); // browsers allow only a few at once
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Phones (touch screens): fewer pixels and no edge smoothing. Their dense
+  // screens hide the difference, and each frame costs far less to draw.
+  const phone = matchMedia('(pointer: coarse)').matches;
+  const renderer = new THREE.WebGLRenderer({ antialias: !phone, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
   renderer.setSize(W, H);
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;

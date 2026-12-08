@@ -214,7 +214,9 @@ export function mountJoystick(lever, THREE) {
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    // Phones (touch screens): fewer pixels, cheaper frames. Edge smoothing stays
+    // on: the joystick is small, so it costs little and its edges stay clean.
+    renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
     renderer.setSize(w, h, false);
     draw();
   }

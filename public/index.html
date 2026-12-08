@@ -55,17 +55,17 @@
       </span>
     </h1>
 
-    <!-- Bottom-left: intro, the visible Portal links (same doors as the letters,
-         in letter order), then the hint line (gone once a portal was opened) -->
+    <!-- Portal links for keyboard and screen readers (visually hidden).
+         Focusing one draws a focus ring on its letter. -->
+    <nav class="sr-nav" aria-label="Portals">
+      <a href="vc-map/" data-dest="norte">Norte: a VC map</a>
+      <a href="https://www.linkedin.com/in/antonio-bento-pereira/" target="_blank" rel="noopener" data-dest="about">About Antonio</a>
+      <a href="bash/" data-dest="case">The Case: Bash</a>
+    </nav>
+
+    <!-- Bottom-left, with the hint line under it (gone once a portal was opened) -->
     <div class="corner bottom-left">
       <p>Computer science student in Rio, building small things to learn how to build bigger ones. Games, tools and experiments are coming. Pardon the dust.</p>
-      <!-- Focusing a link also draws a focus ring on its letter -->
-      <nav class="doors" aria-label="Portals">
-        <span class="doors-label">Doors:</span>
-        <a href="https://www.linkedin.com/in/antonio-bento-pereira/" target="_blank" rel="noopener" data-dest="about">About me</a>
-        <a href="vc-map/" data-dest="norte">VC Map</a>
-        <a href="bash/" data-dest="case">The Case</a>
-      </nav>
       <p class="hint">Hint: some letters are doors, try the wiggly ones</p>
     </div>
 

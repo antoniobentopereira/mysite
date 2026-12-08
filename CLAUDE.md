@@ -23,6 +23,10 @@ portfolio. Visitors should think: "curious, creative, actually builds things."
   automatically without asking me first. Complex does not mean expensive.
 - Never put API keys or secrets in code. This repo is public. Use
   Cloudflare environment secrets for anything private.
+- Heavy libraries (e.g. Three.js): keep the full library as a dev
+  dependency, but only deploy a trimmed copy with the parts the site uses
+  (see scripts/vendor.js). A test (tests/vendor-parts.spec.js) must fail if
+  code uses a part missing from the copy.
 - Keep the repo and the site reasonably light. Avoid huge files, and tell
   me before adding anything that makes the repo grow a lot.
 - Tell me in plain words when you add a dependency or tool: what it is,
