@@ -245,8 +245,14 @@ body:has(.sr-nav a[data-dest="case"]:focus-visible) .portal[data-dest="case"] {
   stroke-linejoin: round;
 }
 /* About me: up and to the left of the A, arrow curling into its side */
-.note-a { right: 99%; bottom: 40%; transform: rotate(-6deg); }
-.note-a svg { align-self: flex-end; margin-right: -1.2em; }
+.note-a { right: 100%; bottom: 40%; transform: rotate(-6deg); }
+.note-a svg { align-self: flex-end; margin-right: -0.7em; }
+/* Phones: no room on the left, so it sits under the A (left of BENTO's B),
+   the arrow curling up into the A */
+@media (max-width: 600px) {
+  .note-a { right: auto; bottom: auto; left: 0; top: 96%; flex-direction: column-reverse; transform: rotate(-4deg); }
+  .note-a svg { align-self: flex-end; margin: 0 -0.2em 0.1em 0; transform: scaleY(-1); }
+}
 /* VC Map: right above the N, with the "Veio da Norte?" question on top */
 .note-n { left: 24%; bottom: 96%; transform: translateX(-50%); }
 .note-n .hello { font-size: 1.15em; transform: rotate(-5deg) translateX(-30%); margin-bottom: 0.5em; }
