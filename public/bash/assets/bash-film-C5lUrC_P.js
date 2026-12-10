@@ -1,1 +1,0 @@
-var e=new URL(`bash-film-2rkNv0jM.mp4`,import.meta.url).href;export{e as default};
