@@ -1,4 +1,4 @@
-import{A as e,C as t,D as n,M as r,N as i,O as a,Ot as o,Tt as s,ft as c,k as l,ut as u}from"./index-DPjY32vX.js";import{n as d,t as f}from"./download-DTqtnT71.js";import{a as p,t as m}from"./ScenePieces-B60cRZSZ.js";var h=o(s(),1),g=`# Founding memo\r
+import{A as e,C as t,D as n,M as r,N as i,O as a,Ot as o,Tt as s,ft as c,k as l,ut as u}from"./index-CRGu122A.js";import{n as d,t as f}from"./download-B3Gn9s18.js";import{a as p,t as m}from"./ScenePieces-BQ4EFy1T.js";var h=o(s(),1),g=`# Founding memo\r
 \r
 All words for the Founding memo page and its PDF (ticket 67, stage 8), for Antonio to read and edit before the page is built (ticket 68). The page takes its words from here.\r
 \r
