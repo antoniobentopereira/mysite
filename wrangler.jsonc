@@ -1,0 +1,13 @@
+{
+  "name": "mysite",
+  "compatibility_date": "2026-11-01",
+  // worker.js only runs for video files, so Safari on iPhone can play them
+  // (it needs the server to send pieces of a file). Everything else is the
+  // static files in public/, served directly by Cloudflare.
+  "main": "worker.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/bash/assets/*.mp4"]
+  }
+}
